@@ -177,7 +177,8 @@ export default function FormBody({
       isOpened: (key) => opened.has(key),
     });
     const frame = cards
-      ? "rounded-xl border border-zinc-200 bg-white p-section dark:border-zinc-800 dark:bg-zinc-900"
+      ? // New layout: one surface, sections set apart by space and their headings rather than borders
+        `px-section ${plan.collapsed ? "py-3" : "py-6"} first:pt-section last:pb-section`
       : `${compact ? "py-field" : "p-section"} ${section.hideBorder ? "" : "border-b border-zinc-200 last:border-b-0 dark:border-zinc-800"}`;
     return (
       <FormSection
@@ -205,7 +206,7 @@ export default function FormBody({
   const tabErrors = (tab: string) => layout.sections.filter((s) => s.tab === tab).flatMap((s) => [...s.fields, ...s.childTables]).filter((f) => sectionHasError([f as DocField])).length;
 
   return (
-    <div className={compact ? "@container" : cards ? "@container space-y-stack" : "@container overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}>
+    <div className={compact ? "@container" : "@container overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}>
       {tabs.length > 1 && <FormTabs tabs={tabs} current={current} onSelect={setActiveTab} errors={tabErrors} cards={cards} compact={compact} shown={TABS_SHOWN} />}
       {shown.map((s, i) => (
         <Fragment key={s.fieldname}>{renderSection(s, shown[i + 1])}</Fragment>

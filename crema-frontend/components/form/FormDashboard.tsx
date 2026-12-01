@@ -59,7 +59,7 @@ export default function FormDashboard({ state }: { state: DashboardState }) {
   const sections = state.sections.filter((s) => !s.hidden);
   if (state.hidden || (!state.indicators.length && !state.progress.length && !sections.length)) return null;
   return (
-    <section aria-label="Dashboard" className="space-y-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+    <section aria-label="Dashboard" className="space-y-4 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
       {state.progress.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2">
           {state.progress.map((p) => (
