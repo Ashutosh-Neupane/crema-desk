@@ -2,6 +2,20 @@
 
 Newest entries on top. Each session: append what was done, what's verified, what's next.
 
+## 2026-12-01 — Phase 2 C2: Crema's tools for Claude
+- The crema app (pushed to its main) adds `crema.ai.tools.*`. Claude finds them with MCP `search_methods` and runs
+  them as the user:
+  - `match_lines`: barcode, supplier part no., item code, then item search; matched, unclear with 3 candidates, or
+    no match.
+  - `match_party`, and `price_and_stock` (ERPNext's own pricing).
+  - Five `draft_*` documents: drafts only, each with its Crema link and a warning for lines without a price.
+  - `reorder_suggestions`, `item_sales_trend`, `customer_slowdown` and `run_report`.
+- Reads are permission-checked (`frappe.get_list`), and lists stop at 50 rows with a total. Python tests: `crema/ai/test_tools.py`
+  (12, seeded data), plus C1's 14.
+- e2e `p2.ai.mcp` drives typed lines → supplier → prices → draft Purchase Order → AI log → reorder suggestions over MCP.
+- Not done here: the recorded real Claude session (needs a Claude account connected to a public site).
+- Next: 2c, 3c.
+
 ## 2026-11-27 — Desk parity: views, saved-form fields, print
 - View menu like Desk's `list_view_select.js`: one "View: …" dropdown; Report, Calendar, Gantt, Image and Tree only
   when the DocType qualifies; Kanban lists the boards, plus "New Kanban board".
