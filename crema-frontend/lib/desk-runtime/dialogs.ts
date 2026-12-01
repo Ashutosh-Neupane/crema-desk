@@ -279,8 +279,46 @@ export class DeskDialog {
     open = open.filter((d) => d !== this);
     emit();
   }
+  /**
+   * The dialog's DOM as scripts see it ($wrapper / wrapper). Nothing is a real node, so every call is a no-op that
+   * chains, except the one thing scripts use it for: clicking a grid's header checkbox
+   * (`dialog.wrapper.find(".grid-heading-row .grid-row-check").click()`, ERPNext's Sales Order → Purchase Order)
+   * ticks every row, as it does in Desk.
+   */
+  private domStub(): unknown {
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
+    const self = this;
+    const chain = (selector = ""): unknown =>
+      new Proxy(
+        {
+          length: 0,
+          find: (sel: string) => chain(sel),
+          click: () => {
+            if (/grid-heading-row/.test(selector) && /grid-row-check/.test(selector)) self.checkAllRows();
+            return chain(selector);
+          },
+        },
+        {
+          get(target, prop) {
+            if (typeof prop === "symbol" || prop in target) return Reflect.get(target, prop);
+            return () => chain(selector);
+          },
+        },
+      );
+    return chain();
+  }
+  private checkAllRows() {
+    for (const ctl of Object.values(this.fields_dict)) {
+      if (ctl.df.fieldtype !== "Table") continue;
+      for (const r of this.tableData(ctl.df)) r.__checked = true;
+    }
+    this.touch();
+  }
   get $wrapper() {
-    return { find: () => ({ length: 0 }), modal: () => {}, on: () => {} };
+    return this.domStub();
+  }
+  get wrapper() {
+    return this.domStub();
   }
   get_field(f: string) {
     return this.fields_dict[f];

@@ -33,11 +33,10 @@ export default function DialogTable({ d, df: shown }: { d: DeskDialog; df: Dialo
         <table className="w-full text-sm">
           <thead className="bg-zinc-100 dark:bg-zinc-800">
             <tr>
-              {canDelete && (
-                <th className="w-8 px-2 py-2">
-                  <input type="checkbox" aria-label="Select all rows" checked={rows.length > 0 && selected.length === rows.length} onChange={(e) => toggleAll(e.target.checked)} />
-                </th>
-              )}
+              {/* grid.js: rows are always selectable (get_selected_children), even when they can't be deleted */}
+              <th className="w-8 px-2 py-2">
+                <input type="checkbox" aria-label="Select all rows" checked={rows.length > 0 && selected.length === rows.length} onChange={(e) => toggleAll(e.target.checked)} />
+              </th>
               <th className="w-8 px-2 py-2 text-left text-xs font-medium text-zinc-500">No.</th>
               {cols.map((c) => (
                 <th key={c.fieldname} className="px-2 py-2 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -56,19 +55,17 @@ export default function DialogTable({ d, df: shown }: { d: DeskDialog; df: Dialo
             {rows.map((row: DialogRow) => (
               // tableData() gives every row a name (grid.js row names), so it is the stable key
               <tr key={String(row.name)} data-idx={row.idx} className="grid-row">
-                {canDelete && (
-                  <td className="px-2 py-1.5">
-                    <input
-                      type="checkbox"
-                      aria-label={`Select row ${row.idx}`}
-                      checked={!!row.__checked}
-                      onChange={(e) => {
-                        row.__checked = e.target.checked;
-                        grid?.refresh();
-                      }}
-                    />
-                  </td>
-                )}
+                <td className="px-2 py-1.5">
+                  <input
+                    type="checkbox"
+                    aria-label={`Select row ${row.idx}`}
+                    checked={!!row.__checked}
+                    onChange={(e) => {
+                      row.__checked = e.target.checked;
+                      grid?.refresh();
+                    }}
+                  />
+                </td>
                 <td className="px-2 py-1.5 text-xs text-zinc-500">{row.idx}</td>
                 {cols.map((c) => (
                   <td key={c.fieldname} className="min-w-28 px-1.5 py-1 align-top [&_label]:sr-only">
