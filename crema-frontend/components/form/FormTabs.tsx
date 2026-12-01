@@ -35,7 +35,7 @@ export default function FormTabs({
   const inMenu = new Set(overflow.map((t) => t.fieldname));
   const inBar = tabs.filter((t) => !inMenu.has(t.fieldname));
   return (
-    <div className={`flex items-center gap-1 overflow-x-auto border-b border-zinc-200 dark:border-zinc-800 ${compact ? "" : cards ? "px-1" : "px-3"}`} role="tablist">
+    <div className={`flex items-center gap-1 overflow-x-auto border-b border-zinc-200 dark:border-zinc-800 ${compact ? "" : "px-3"}`} role="tablist">
       {inBar.map((t) => {
         const n = errors(t.fieldname);
         return (
