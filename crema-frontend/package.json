@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "playwright test",
-    "test:install": "playwright install --with-deps chromium"
+    "test:install": "playwright install --with-deps chromium",
+    "test:unit": "node --test \"lib/**/*.test.mts\""
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.3",
