@@ -2,6 +2,24 @@
 
 Newest entries on top. Each session: append what was done, what's verified, what's next.
 
+## 2026-12-01 — Phase 2 2c: the home learns
+- Crema now records Route History like Desk's `router_history.js` (lib/navigation/routeHistory.ts).
+- The crema app (pushed to its main) adds `crema.api.home.get_profile`:
+  - usage from Route History and Version (14-day half-life over 90 days);
+  - the role prior (share of peers with the same roles; counts only);
+  - the role default (new DocType `Crema Home Default`);
+  - drafts Claude made that are still drafts.
+  `publish_role_default` / `remove_role_default` are for System Managers. Python tests: `crema/crema_home/test_home.py` (10).
+- Home:
+  - ranks with the server usage and role prior;
+  - keeps its order for 10 minutes and moves a card only by 2 or more places (lib/home/stableOrder.ts);
+  - applies role defaults under the user's own pins and hides, with "Publish my pins and hides for <role>" in edit mode;
+  - shows "Draft from Claude" items in Needs you.
+- Unit tests: `npm run test:unit` (node --test, 7 ranking / order tests), now in CI.
+- e2e `p2.home` covers Route History, server usage in Quick create and a role default. It strips the boot's `home_api` in
+  the browser, because the local bench's app supplies its own home.
+- Next: 3c (Customize Form in the builder), together with the DocType screen redesign the owner asked for.
+
 ## 2026-12-01 — Phase 2 C2: Crema's tools for Claude
 - The crema app (pushed to its main) adds `crema.ai.tools.*`. Claude finds them with MCP `search_methods` and runs
   them as the user:
