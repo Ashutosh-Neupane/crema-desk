@@ -46,7 +46,7 @@ export function getIndicator(meta: DocTypeMeta, doc: Doc, dirty: boolean): [stri
   return null;
 }
 
-export type PrimaryAction = { label: string; kind: "save" | "submit" | "cancel" };
+export type PrimaryAction = { label: string; kind: "save" | "submit" | "cancel" | "page"; run?: () => unknown };
 
 /** Desk toolbar.js set_primary_action: Save a draft / dirty doc, Submit a clean submittable draft, Cancel a submitted one */
 export function primaryAction(opts: {
@@ -103,6 +103,9 @@ export function formView(opts: {
   workflow: WorkflowDoc | null;
   styles?: Record<string, string>;
   hasTransitions: boolean;
+  /** a script's page.set_primary_action */
+  pagePrimary?: { label: string; action: () => unknown } | null;
+  pageTitle?: string | null;
 }) {
   const { doctype, meta, doc, dirty, overrides, isNew, perms, roles, workflow, styles } = opts;
   const saved = !isNewDoc(doc);
@@ -119,7 +122,7 @@ export function formView(opts: {
   const titleValue = titleField ? doc[titleField] : "";
   // Desk workflow setup_btn: transitions replace the primary/secondary buttons
   const showTransitions = opts.hasTransitions && !dirty && saved;
-  const primary = showTransitions ? null : primaryAction({ meta, doc, dirty, isNew, disableSave: !!overrides.__form?.disable_save, can });
+  const primary: PrimaryAction | null = opts.pagePrimary && docstatus === 0 ? { label: opts.pagePrimary.label, kind: "page", run: opts.pagePrimary.action } : showTransitions ? null : primaryAction({ meta, doc, dirty, isNew, disableSave: !!overrides.__form?.disable_save, can });
   const canAmend = docstatus === 2 && can("amend");
   return {
     saved,
@@ -130,7 +133,7 @@ export function formView(opts: {
     titleField,
     titleEditable,
     canRename: saved && can("write") && (!!meta.allow_rename || titleEditable),
-    title: !saved ? `New ${doctype}` : typeof titleValue === "string" && titleValue ? titleValue : doc.name,
+    title: opts.pageTitle ? opts.pageTitle : !saved ? `New ${doctype}` : typeof titleValue === "string" && titleValue ? titleValue : doc.name,
     showTransitions,
     primary,
     canAmend,

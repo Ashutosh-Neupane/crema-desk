@@ -179,10 +179,17 @@ export function useDocActions({
     const c = ctlRef.current;
     if (c && !(await (redo ? c.redo() : c.undo()))) toast(redo ? "Nothing left to redo" : "Nothing left to undo", { duration: 3000 });
   };
+  const saveKey = () => {
+    const snap = ctlRef.current?.snapshot();
+    if (snap?.pagePrimary) return snap.pagePrimary.action();
+    if (snap?.overrides.__form?.disable_save) return undefined;
+    return run("save", "Save");
+  };
   // Desk form shortcuts (frappe/public/js/frappe/form/toolbar.js, form.js)
   useShortcuts(
     [
-      { keys: "mod+s", description: "Save", group: "Form", allowInInput: true, action: () => docstatusNow() === 0 && void run("save", "Save") },
+      // a script that disabled Save (Customize Form) gets its own main button instead (Desk: page primary action)
+      { keys: "mod+s", description: "Save", group: "Form", allowInInput: true, action: () => docstatusNow() === 0 && void saveKey() },
       { keys: "mod+j", description: "Jump to field", group: "Form", allowInInput: true, action: () => setJumpOpen(true) },
       { keys: "mod+b", description: `New ${doctype}`, group: "Form", allowInInput: true, action: () => router.push(`${doctypeUrl(doctype)}/new`) },
       { keys: "shift+mod+d", description: "Delete", group: "Form", action: () => savedDoc() && docstatusNow() !== 1 && setConfirm("delete") },
