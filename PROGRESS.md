@@ -14,7 +14,9 @@ Newest entries on top. Each session: append what was done, what's verified, what
   itself). e2e `print.remember`.
 - Tabs left open across a deploy reload once instead of showing "Failed to load chunk".
 - Ask in Claude is a chat button at the bottom right; the login page is Crema's own.
-- Not done: Desk's "Address & Contact" tab on Sales Order. Next: print builder HTML editor, then C2.
+- Print builder: "Open editor" for Custom HTML blocks and the page CSS (large editor, fields and Jinja patterns
+  insert at the cursor); the canvas shows HTML blocks at full height. e2e `pfnative`.
+- Not done: Desk's "Address & Contact" tab on Sales Order. Next: C2 (Crema's own MCP tools).
 
 ## 2026-11-27 — Phase 2 C1: Connect Claude
 - The crema Frappe app (private repo `Ashutosh-Neupane/crema`) adds what the server has to do. Claude uses Frappe

@@ -36,10 +36,11 @@ function HtmlBody({ f }: BodyProps) {
     <div>
       <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-zinc-400">{String(f.label || "HTML")}</span>
       {html.trim() ? (
-        // the block's HTML as it will look (sanitized; Jinja tags show as written until the preview fills them)
-        <div className="max-h-40 overflow-hidden [&_img]:max-w-full" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
+        // the block's HTML as it will look, at full height like it prints (sanitized; Jinja tags show as written
+        // until the preview fills them)
+        <div className="overflow-x-auto [&_img]:max-w-full" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       ) : (
-        <span className="text-[11px] text-zinc-400">Empty HTML block — write it on the right</span>
+        <span className="text-[11px] text-zinc-400">Empty HTML block — write it on the right, or Open editor for more room</span>
       )}
     </div>
   );

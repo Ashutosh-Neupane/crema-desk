@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, Copy, Trash2, X } from "lucide-react";
 import { checkbox, input } from "@/components/print-builder/styles";
 import CodeField from "@/lib/crema-form/controls/CodeField";
+import { CodeStudio } from "@/components/print-builder/CodeStudio";
 import { fetchDoctypeMetaClient } from "@/lib/frappe/doctype";
 import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
 import { setColumnCount, tableColumnChoices, updateSection, type PFField, type PFLayout, type PFSection, type SectionKey, type TableColumn } from "@/lib/print-builder/layout";
@@ -143,10 +144,13 @@ function StaticTextSettings({ f, patch }: { f: PFField; patch: PatchField }) {
   return <Group title="Text"><textarea aria-label="Text" rows={4} className={`${input} h-auto py-1.5`} value={String(f.text ?? "")} onChange={(e) => patch({ text: e.target.value })} /></Group>;
 }
 
-function HtmlSettings({ f, patch }: { f: PFField; patch: PatchField }) {
+function HtmlSettings({ f, patch, meta }: { f: PFField; patch: PatchField; meta: DocTypeMeta | null }) {
   return (
     <Group title="HTML / Jinja">
-      <p className="text-xs text-zinc-500">Use <code>{"{{ doc.fieldname }}"}</code> for values.</p>
+      <div className="flex items-center gap-2">
+        <p className="min-w-0 flex-1 text-xs text-zinc-500">Use <code>{"{{ doc.fieldname }}"}</code> for values.</p>
+        <CodeStudio mode="html" title="Custom HTML" value={String(f.html ?? "")} meta={meta} onApply={(html) => patch({ html })} />
+      </div>
       <CodeField field={HTML_FIELD} value={String(f.html ?? "")} onChange={(v) => patch({ html: String(v ?? "") })} />
     </Group>
   );
@@ -278,6 +282,9 @@ function PageInspector({ settings, setSetting }: { settings: Record<string, unkn
         <Row label="Values" htmlFor="pfb-vc"><input id="pfb-vc" type="color" className="h-8 w-16 rounded border border-zinc-200 dark:border-zinc-700" value={String(settings.value_color || "#111827")} onChange={(e) => setSetting("value_color", e.target.value)} /></Row>
       </Group>
       <Group title="Custom CSS">
+        <div className="flex justify-end">
+          <CodeStudio mode="css" title="Custom CSS" value={String(settings.css ?? "")} onApply={(css) => setSetting("css", css)} />
+        </div>
         <CodeField field={CSS_FIELD} value={String(settings.css ?? "")} onChange={(v) => setSetting("css", String(v ?? ""))} />
       </Group>
       <p className="px-4 py-3 text-xs text-zinc-500">Click a section or field on the page to change it. Delete removes the selection, ⌘D duplicates a field, ⌘Z undoes.</p>
