@@ -1,11 +1,12 @@
 /**
- * Ranking for the dynamic home (docs/PHASE2_DESIGN.md § 4.1.4), the "reduced" version that runs without the Crema
- * Frappe app: the usage signals are the ones a normal user can read (documents opened in Crema, Desk's own
- * `frequently_visited_links`, open approvals / assignments, own drafts and edits). The Crema app will add the
- * server-side logs (Version, Route History, Activity Log) and the role prior with the same formula.
+ * Ranking for the dynamic home (docs/PHASE2_DESIGN.md § 4.1.4), from the usage signals a normal user
+ * can read (documents opened in Crema, Desk's own `frequently_visited_links`, open approvals / assignments, own
+ * drafts and edits). With the Crema Frappe app installed, the server adds the user's Route History and Version usage
+ * (already decayed) and the role prior (crema.api.home.get_profile).
  *
- *   usage(x) = Σ weight(e) · 0.5 ^ (age_days(e) / 14)
- *   prior(x) = 1 if x is a shortcut of the user's workspace + 1 if the user can submit x (a transaction, not a master)
+ *   usage(x) = Σ weight(e) · 0.5 ^ (age_days(e) / 14)        + the server's usage of x
+ *   prior(x) = share of peers (same roles) who used x in 30 days
+ *              + 1 if x is a shortcut of the user's workspace + 1 if the user can submit x (a transaction, not a master)
  *   λ        = min(1, events / 30)                 new users lean on the prior
  *   score(x) = λ · norm(usage) + (1 − λ) · norm(prior)
  *
@@ -35,6 +36,10 @@ export interface RankInput {
   canSubmit?: ReadonlySet<string>;
   /** doctypes on the user's workspace shortcuts */
   shortcuts?: Iterable<string>;
+  /** from the Crema app: decayed usage per DocType and how many events it came from */
+  server?: { usage: Record<string, number>; events: number } | null;
+  /** from the Crema app: share of peers with the same roles who used each DocType */
+  rolePrior?: Record<string, number> | null;
   now?: number;
 }
 
@@ -60,7 +65,7 @@ function normalise(m: Map<string, number>): Map<string, number> {
 }
 
 /** DocTypes the user works in, highest score first; ties keep the order they were first seen */
-export function rankDoctypes({ events, canRead, canSubmit = new Set(), shortcuts = [], now = Date.now() }: RankInput): Ranked[] {
+export function rankDoctypes({ events, canRead, canSubmit = new Set(), shortcuts = [], server, rolePrior, now = Date.now() }: RankInput): Ranked[] {
   const ok = (dt: string) => !!dt && canRead.has(dt) && !NOT_WORK.has(dt);
   const usage = new Map<string, number>();
   const order = new Map<string, number>();
@@ -72,7 +77,19 @@ export function rankDoctypes({ events, canRead, canSubmit = new Set(), shortcuts
     seen(e.doctype);
     usage.set(e.doctype, (usage.get(e.doctype) ?? 0) + WEIGHT[e.kind] * decay(e.at, now));
   }
+  // the server's usage is a decayed weight already; its events count towards leaving the cold start
+  for (const [dt, value] of Object.entries(server?.usage ?? {})) {
+    if (!ok(dt) || !(value > 0)) continue;
+    seen(dt);
+    usage.set(dt, (usage.get(dt) ?? 0) + value);
+  }
+  n += server?.events ?? 0;
   const prior = new Map<string, number>();
+  for (const [dt, share] of Object.entries(rolePrior ?? {})) {
+    if (!ok(dt) || !(share > 0)) continue;
+    seen(dt);
+    prior.set(dt, (prior.get(dt) ?? 0) + share);
+  }
   for (const dt of shortcuts) {
     if (!ok(dt)) continue;
     seen(dt);

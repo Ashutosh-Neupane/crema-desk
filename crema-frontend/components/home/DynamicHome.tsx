@@ -34,7 +34,8 @@ import { guessColour } from "@/lib/desk-runtime";
 import { EmptyNext, WorkSection } from "./WorkSection";
 import { WorkList } from "./WorkList";
 import { focusRing, type WorkItem } from "./data";
-import { useDynamicHome, useHomeLayout, type CardSize, type HomeCard } from "./useDynamicHome";
+import { PublishForRole } from "./PublishForRole";
+import { useDynamicHome, useHomeLayout, type CardSize, type HomeCard, type HomeLayout } from "./useDynamicHome";
 
 const noSubscribe = () => () => {};
 
@@ -90,9 +91,9 @@ const filterItems = (items: WorkItem[], q: string) =>
     : items;
 
 export default function DynamicHome() {
-  const { work, cards, loading } = useDynamicHome();
+  const { work, cards, loading, profile } = useDynamicHome();
   const { user, fullName } = work.session;
-  const { layout, togglePin, hide, restore, reset } = useHomeLayout(user);
+  const { layout, own, togglePin, hide, restore, reset } = useHomeLayout(user, profile?.role_default ?? null);
   const { data: nav } = useNavigation();
   const budget = useCardBudget();
   const [query, setQuery] = useState("");
@@ -131,7 +132,7 @@ export default function DynamicHome() {
         onEdit={() => setEditing((e) => !e)}
       />
 
-      {editing && <EditBanner onReset={reset} />}
+      {editing && <EditBanner onReset={reset} role={profile?.role_default?.role} publish={profile?.can_publish ? own : null} />}
 
       <div className="@container">
         {loading ? (
@@ -285,13 +286,17 @@ function HomeHeader({
   );
 }
 
-function EditBanner({ onReset }: { onReset: () => void }) {
+function EditBanner({ onReset, role, publish }: { onReset: () => void; role?: string; publish: HomeLayout | null }) {
   return (
     <div
       className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-[var(--outline-strong)] px-3 py-2 text-sm text-[var(--ink-muted)]"
       role="status"
     >
-      Pin a card to keep it near the top, or hide it. The rest follow what you use.
+      <span>
+        Pin a card to keep it near the top, or hide it. The rest follow what you use.
+        {role ? ` Your home starts from the ${role} default; your own pins and hides come first.` : ""}
+      </span>
+      {publish && <PublishForRole layout={publish} />}
       <button
         type="button"
         onClick={onReset}

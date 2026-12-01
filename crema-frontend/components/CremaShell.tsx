@@ -12,6 +12,7 @@ import { useStaleBuildListener } from "@/lib/ui/staleBuild";
 import CommandPalette from "@/components/CommandPalette";
 import DeskSidebar from "@/components/DeskSidebar";
 import DialogHost from "@/components/desk/DialogHost";
+import RouteHistoryRecorder from "@/components/desk/RouteHistoryRecorder";
 import MultiSelectHost from "@/components/desk/MultiSelectHost";
 import ShortcutsDialog from "@/components/desk/ShortcutsDialog";
 import SiteBanners from "@/components/desk/SiteBanners";
@@ -527,6 +528,7 @@ export default function CremaShell({ children }: { children: React.ReactNode }) 
           </div>
         </main>
         <AskClaude />
+        <RouteHistoryRecorder />
         <DialogHost />
         <MultiSelectHost />
         <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
