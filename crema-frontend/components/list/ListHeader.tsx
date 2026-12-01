@@ -80,7 +80,7 @@ function ListSettingsMenu({
       <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuItem
           onClick={() =>
-            router.push(`/desk/customize Form/Customize Form?doc_type=${enc(doctype)}`)
+            router.push(`/desk/customize-form?doc_type=${enc(doctype)}`)
           }
         >
           Customize

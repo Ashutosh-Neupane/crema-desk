@@ -64,7 +64,9 @@ function EmptyPanel({ count, cdt }: { count: number; cdt: string }) {
         the edge of a section for a new column beside it, or onto a tab.
       </p>
       <p className="text-xs">
-        Saved with the {cdt === "DocField" ? "DocType" : "form"} — press Save (⌘S) when done.
+        {cdt === "Customize Form Field"
+          ? "Changes are kept as customizations of this DocType: press Update (⌘S) when done."
+          : `Saved with the ${cdt === "DocField" ? "DocType" : "form"}: press Save (⌘S) when done.`}
       </p>
     </div>
   );
@@ -212,6 +214,8 @@ export default function FormBuilder({
               types={types}
               set={setProp}
               onDelete={act.removeSelected}
+              canDelete={act.canRemove(sel)}
+              customizing={act.customizing}
               onDuplicate={act.duplicateSelected}
               onClose={() => setSelected(null)}
               move={readOnly ? undefined : act.move}
