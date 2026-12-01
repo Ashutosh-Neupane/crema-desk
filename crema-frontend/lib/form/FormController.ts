@@ -45,6 +45,10 @@ export interface FormSnapshot {
   /** frm.dashboard / set_intro / layout.show_message output */
   dashboard: DashboardState;
   errors: Record<string, string>;
+  /** page.set_primary_action: a script's own main button, which replaces Save (Customize Form's "Update") */
+  pagePrimary: { label: string; action: () => unknown } | null;
+  /** page.set_title */
+  pageTitle: string | null;
   version: number;
 }
 
@@ -84,6 +88,9 @@ export class FormController {
   readonly undoManager = new UndoManager();
   private overrides: Record<string, Record<string, unknown>> = {};
   private buttons: CustomButton[] = [];
+  private pagePrimary: FormSnapshot["pagePrimary"] = null;
+  private pageTitle: string | null = null;
+  private refreshing = false;
   /** frm.dashboard (lib/form/dashboard.ts) */
   readonly dash: FormDashboard = new FormDashboard(
     () => this.emit(),
@@ -146,7 +153,7 @@ export class FormController {
   };
   snapshot = (): FormSnapshot => {
     if (!this.snap) {
-      this.snap = { doc: this.doc, dirty: this.dirty, overrides: this.overrides, buttons: this.buttons, dashboard: this.dash.state, errors: this.errors, version: this.version };
+      this.snap = { doc: this.doc, dirty: this.dirty, overrides: this.overrides, buttons: this.buttons, dashboard: this.dash.state, errors: this.errors, pagePrimary: this.pagePrimary, pageTitle: this.pageTitle, version: this.version };
     }
     return this.snap;
   };
@@ -788,11 +795,30 @@ export class FormController {
       fields_dict: fieldsDict,
       cscript: {},
       page: lenientObject({
-        set_primary_action: () => {},
+        set_primary_action: (label: string, action: () => unknown) => {
+          self.pagePrimary = {
+            label: String(label ?? ""),
+            action: () => {
+              try {
+                return action?.();
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : String(err));
+              }
+            },
+          };
+          self.emit();
+        },
+        set_title: (title: string) => {
+          self.pageTitle = title ? String(title) : null;
+          self.emit();
+        },
         set_secondary_action: () => {},
         add_menu_item: (label: string, action: () => unknown) => self.addButton({ label, action, group: "Menu" }),
         add_inner_button: () => {},
-        clear_primary_action: () => {},
+        clear_primary_action: () => {
+          self.pagePrimary = null;
+          self.emit();
+        },
         set_indicator: () => {},
         btn_primary: { removeClass() {}, addClass() {}, html() {} },
         wrapper: { find: () => ({ length: 0 }) },
@@ -804,7 +830,8 @@ export class FormController {
       get_value: (f: string) => self.doc[f],
       refresh_field: () => {},
       refresh_fields: () => {},
-      refresh: () => self.emit(),
+      // Desk frm.refresh(): the refresh handlers run again (Customize Form adds its buttons and Update that way)
+      refresh: () => self.refresh(),
       reload_doc: () => (self.onReload?.() ?? Promise.resolve()),
       save: (action?: string) => self.onSave?.(action),
       savesubmit: () => self.onSave?.("Submit"),
@@ -1088,9 +1115,25 @@ export class FormController {
     if (autoname === "naming_series:") show("naming_series", false);
   }
 
+  /** frm.refresh(): run the refresh handlers again; a call from inside one is ignored rather than looping */
+  async refresh() {
+    if (this.refreshing) return this.emit();
+    await this.runLoadEvents(false);
+  }
+
   /** Desk's load sequence: setup → onload → refresh → onload_post_render */
   async runLoadEvents(first: boolean) {
+    this.refreshing = true;
+    try {
+      await this.loadEvents(first);
+    } finally {
+      this.refreshing = false;
+    }
+  }
+
+  private async loadEvents(first: boolean) {
     this.buttons = [];
+    this.pagePrimary = null;
     // Desk refresh_header: layout.show_message() + dashboard.refresh() before the refresh handlers
     this.dash.reset();
     this.dash.clearHeadlines();

@@ -87,11 +87,32 @@ function MoveButtons({ move }: { move: MoveActions }) {
   );
 }
 
+/** Customize Form's allowed type changes for a standard field (customize_form.py ALLOWED_FIELDTYPE_CHANGE) */
+const TYPE_GROUPS = [
+  ["Currency", "Float", "Percent"],
+  ["Small Text", "Data"],
+  ["Text", "Data"],
+  ["Text", "Text Editor", "Code", "Signature", "HTML Editor"],
+  ["Data", "Select"],
+  ["Text", "Small Text", "Long Text"],
+  ["Text", "Data", "Barcode"],
+  ["Code", "Geolocation"],
+  ["Table", "Table MultiSelect"],
+];
+const OPTIONS_CHANGE = new Set(["Read Only", "HTML", "Data"]);
+function typeChangesFor(type: string): string[] {
+  const out = new Set([type]);
+  for (const g of TYPE_GROUPS) if (g.includes(type)) g.forEach((t) => out.add(t));
+  return [...out];
+}
+
 export function Properties({
   f,
   types,
   set,
   onDelete,
+  canDelete = true,
+  customizing = false,
   onDuplicate,
   onClose,
   move,
@@ -100,12 +121,18 @@ export function Properties({
   types: string[];
   set: SetProp;
   onDelete: () => void;
+  /** Customize Form: standard fields can't be deleted, only hidden */
+  canDelete?: boolean;
+  customizing?: boolean;
   onDuplicate: () => void;
   onClose: () => void;
   move?: MoveActions;
 }) {
   const [advanced, setAdvanced] = useState(false);
   const isNewField = String(f.name).startsWith("new-") || !!f.__islocal;
+  // Customize Form: a standard field changes type only within its group, and keeps its options (customize_form.py)
+  const standard = customizing && !f.is_custom_field;
+  const allowedTypes = standard ? typeChangesFor(f.fieldtype) : types;
   const layout = LAYOUT.has(f.fieldtype);
   const onLabel = (v: string) => {
     set("label", v);
@@ -118,13 +145,14 @@ export function Properties({
         title={layout ? f.fieldtype : "Field"}
         onDuplicate={onDuplicate}
         onDelete={onDelete}
+        canDelete={canDelete}
         onClose={onClose}
       />
       <LabelInput value={String(f.label ?? "")} onChange={onLabel} />
       {layout ? (
         <LayoutLooks f={f} set={set} />
       ) : (
-        <FieldEssentials f={f} types={types} isNewField={isNewField} set={set} move={move} />
+        <FieldEssentials f={f} types={allowedTypes} isNewField={isNewField && !customizing} set={set} move={move} lockOptions={standard && !OPTIONS_CHANGE.has(f.fieldtype)} limitTypes={standard} />
       )}
       <button
         type="button"
@@ -145,11 +173,13 @@ function PanelHeader({
   title,
   onDuplicate,
   onDelete,
+  canDelete,
   onClose,
 }: {
   title: string;
   onDuplicate: () => void;
   onDelete: () => void;
+  canDelete: boolean;
   onClose: () => void;
 }) {
   return (
@@ -166,8 +196,10 @@ function PanelHeader({
       <button
         type="button"
         onClick={onDelete}
+        disabled={!canDelete}
         aria-label="Delete field"
-        className="rounded p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
+        title={canDelete ? "Delete field" : "A standard field can't be deleted. Hide it instead."}
+        className="rounded p-1 text-red-500 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-red-950/40"
       >
         <Trash2 className="h-4 w-4" />
       </button>
@@ -200,17 +232,25 @@ function FieldEssentials({
   isNewField,
   set,
   move,
+  lockOptions = false,
+  limitTypes = false,
 }: {
   f: F;
   types: string[];
   isNewField: boolean;
   set: SetProp;
   move?: MoveActions;
+  lockOptions?: boolean;
+  limitTypes?: boolean;
 }) {
   return (
     <>
-      <TypeAndName f={f} types={types} isNewField={isNewField} set={set} />
-      {(!!OPTIONS_HELP[f.fieldtype] || !!f.options) && <OptionsInput f={f} set={set} />}
+      <TypeAndName f={f} types={types} isNewField={isNewField} set={set} limitTypes={limitTypes} />
+      {(!!OPTIONS_HELP[f.fieldtype] || !!f.options) && (
+        <fieldset disabled={lockOptions} title={lockOptions ? "Options of a standard field can't be changed here" : undefined} className="disabled:opacity-60">
+          <OptionsInput f={f} set={set} />
+        </fieldset>
+      )}
       {move && <MoveButtons move={move} />}
       <CommonFlags f={f} set={set} />
       <label className="block space-y-1">
@@ -248,11 +288,13 @@ function TypeAndName({
   types,
   isNewField,
   set,
+  limitTypes = false,
 }: {
   f: F;
   types: string[];
   isNewField: boolean;
   set: SetProp;
+  limitTypes?: boolean;
 }) {
   return (
     <div className="grid grid-cols-2 gap-2">
@@ -261,8 +303,17 @@ function TypeAndName({
         <select
           value={f.fieldtype}
           onChange={(e) => set("fieldtype", e.target.value)}
+          disabled={limitTypes && types.length < 2}
           className={inputCls}
         >
+          {limitTypes ? (
+            types.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))
+          ) : (
+          <>
           <optgroup label="Common">
             {COMMON_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -279,6 +330,8 @@ function TypeAndName({
                 </option>
               ))}
           </optgroup>
+          </>
+          )}
         </select>
       </label>
       <label className="block space-y-1">

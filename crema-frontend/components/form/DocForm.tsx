@@ -144,6 +144,8 @@ function DocFormView({
     workflow: wf.workflow,
     styles: wf.styles,
     hasTransitions: wf.transitions.length > 0,
+    pagePrimary: snap.pagePrimary,
+    pageTitle: snap.pageTitle,
   });
   const mainActions = mainActionsOf(view, wf, actions);
   const moreMenu = moreMenuOf({
@@ -380,7 +382,7 @@ function mainActionsOf(
     primary: view.primary,
     busy: !!actions.busy,
     onPrimary: (p) =>
-      p.kind === "save" ? void actions.run("save", "Save") : actions.setConfirm(p.kind),
+      p.kind === "page" ? void p.run?.() : p.kind === "save" ? void actions.run("save", "Save") : actions.setConfirm(p.kind),
   };
 }
 

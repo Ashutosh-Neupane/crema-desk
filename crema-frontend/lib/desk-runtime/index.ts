@@ -11,6 +11,7 @@
 import { markdownToHtml } from "@/lib/frappe/markdown";
 import { toast } from "sonner";
 import { deskCall } from "@/lib/frappe/form";
+import { fetchDoctypeMetaClient } from "@/lib/frappe/doctype";
 import type { DocTypeMeta, DocField } from "@/lib/frappe/types";
 import { MultiSelectDialog } from "./multiSelect";
 import { makeLenientJQuery } from "./jquery";
@@ -376,6 +377,18 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
       get_meta: (dt: string) => metas[dt],
     },
     model: {
+      /**
+       * model.js with_doctype: load a DocType's meta (so frappe.get_meta answers), then run the callback; returns a
+       * promise, which scripts chain on (customize_form.js refresh)
+       */
+      with_doctype: async (dt: string, callback?: () => unknown) => {
+        if (dt && !metas[dt]) {
+          const meta = await fetchDoctypeMetaClient(dt);
+          if (!meta) throw new Error(`DocType ${dt} not found`);
+          metas[dt] = meta;
+        }
+        await callback?.();
+      },
       round_floats_in: () => {},
       is_submittable: (dt: string) => !!metas[dt]?.is_submittable,
       get_value: () => undefined,
@@ -545,12 +558,19 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
   };
   globals.erpnext = lenient(provide("erpnext") as Record<string, unknown>);
 
+  // Inside `with (scope)` a bare call `setTimeout(fn)` runs with `this` = the scope, which the browser's own
+  // functions refuse ("Illegal invocation"): hand them out bound to the window. Only lower-case names (setTimeout,
+  // fetch, alert, …): constructors and namespaces (Date, Promise, Object) keep their statics unbound.
+  const bound = new Map<string | symbol, unknown>();
   const scope = new Proxy(globals, {
     has: () => true,
     get(target, prop) {
       if (prop === Symbol.unscopables) return undefined;
       if (prop in target) return target[prop as string];
-      return (globalThis as Record<string | symbol, unknown>)[prop];
+      const v = (globalThis as Record<string | symbol, unknown>)[prop];
+      if (typeof v !== "function" || typeof prop !== "string" || !/^[a-z]/.test(prop)) return v;
+      if (!bound.has(prop)) bound.set(prop, (v as (...a: unknown[]) => unknown).bind(globalThis));
+      return bound.get(prop);
     },
     set(target, prop, value) {
       target[prop as string] = value;

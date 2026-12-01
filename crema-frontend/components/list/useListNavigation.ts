@@ -2,7 +2,7 @@
 
 /** Where a list sends you: Singles and tree DocTypes elsewhere, ?new=1 and Add to the right New. */
 import { useEffect, useRef } from "react";
-import { redirect, RedirectType, useRouter } from "next/navigation";
+import { redirect, RedirectType, useRouter, useSearchParams } from "next/navigation";
 import type { DocTypeMeta } from "@/lib/frappe/types";
 import { canQuickEntry } from "@/components/form/QuickEntry";
 import { docHref, newDocHref, type ListSettings } from "@/components/list/listModel";
@@ -34,6 +34,7 @@ export function useListRedirects({
   wantNew: boolean;
 }) {
   const opened = useRef(false);
+  const query = useSearchParams().toString();
   const guided = guidedStart(doctype, useNewLayout());
   useEffect(() => {
     if (!wantNew || guided || opened.current || !hasPrimaryAction(settings)) return;
@@ -41,7 +42,8 @@ export function useListRedirects({
     (settings?.primary_action as () => unknown).call(settings);
   }, [wantNew, settings, guided]);
 
-  if (meta?.issingle) redirect(docHref(doctype, doctype), RedirectType.replace);
+  // keep the query: /desk/customize-form?doc_type=ToDo opens Customize Form on ToDo
+  if (meta?.issingle) redirect(`${docHref(doctype, doctype)}${query ? `?${query}` : ""}`, RedirectType.replace);
   if (meta?.is_tree && view !== "list")
     redirect(`${doctypeUrl(doctype)}/view/tree`, RedirectType.replace);
   if (wantNew && meta && settings !== undefined && (guided || !hasPrimaryAction(settings)))

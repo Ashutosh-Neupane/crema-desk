@@ -121,6 +121,7 @@ function FieldCard({ f, selected, onSelect }: { f: F; selected: boolean; onSelec
   return (
     <div
       ref={setNodeRef}
+      data-builder-field={f.fieldname}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       // the whole card drags with a pointer (a click still selects: the drag starts after 4px); the grip is the
       // keyboard handle (Space to lift, arrows to move)

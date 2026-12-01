@@ -5,6 +5,7 @@
  * Every edit works on a copy of the tree and writes the flattened rows back through the form controller.
  */
 import { useState } from "react";
+import { toast } from "sonner";
 import type { DragEndEvent, DragStartEvent } from "@dnd-kit/core";
 import type { FormController } from "@/lib/form/FormController";
 import { freshFieldname, paletteLabel } from "./builderChecks";
@@ -45,13 +46,16 @@ export function useBuilderActions({
   setSelected: (n: string | null) => void;
 }) {
   const [dragging, setDragging] = useState<F | null>(null);
+  // Customize Form (customize_form.js): what the builder adds is a Custom Field; standard fields can only be hidden
+  const customizing = ctl.meta.name === "Customize Form";
+  const customFlags = customizing ? { is_custom_field: 1, is_system_generated: 0 } : {};
   const commit = (next: Tab[]) =>
     void ctl.set_value(
       table,
       flatten(next).map((r) => ({ ...r }))
     );
   const newRow = (fieldtype: string, label = ""): F =>
-    ({ ...ctl.makeRow(table, { fieldtype, label, fieldname: label ? scrub(label) : "" }) }) as F;
+    ({ ...ctl.makeRow(table, { fieldtype, label, fieldname: label ? scrub(label) : "", ...customFlags }) }) as F;
   const colBreak = () => newRow("Column Break");
   /** a new field with a label and an unused field name */
   const freshField = (type: string, label = paletteLabel(type)): F => {
@@ -59,6 +63,8 @@ export function useBuilderActions({
     f.fieldname = freshFieldname(label, new Set(rows.map((r) => r.fieldname)));
     return f;
   };
+  /** Desk customize_form.js before_fields_remove: only custom fields can be deleted there */
+  const canRemove = (f: F) => !customizing || (!!f.is_custom_field && !f.is_system_generated);
   const edit = (fn: (next: Tab[]) => boolean | void) => {
     const next = cloneTabs(tabs);
     if (fn(next) !== false) commit(next);
@@ -92,6 +98,10 @@ export function useBuilderActions({
     });
   const removeSelected = () => {
     if (!sel) return;
+    if (!canRemove(sel)) {
+      toast.error("Cannot delete standard field. You can hide it instead.");
+      return;
+    }
     void ctl.set_value(
       table,
       rows.filter((r) => r.name !== sel.name)
@@ -110,7 +120,7 @@ export function useBuilderActions({
       "creation",
       "modified",
     ]);
-    Object.assign(copy, Object.fromEntries(Object.entries(sel).filter(([k]) => !skip.has(k))));
+    Object.assign(copy, Object.fromEntries(Object.entries(sel).filter(([k]) => !skip.has(k))), customFlags);
     const next = [...rows];
     next.splice(rows.findIndex((r) => r.name === sel.name) + 1, 0, copy);
     void ctl.set_value(table, next);
@@ -171,6 +181,8 @@ export function useBuilderActions({
       : undefined;
 
   return {
+    customizing,
+    canRemove,
     dragging,
     cancelDrag: () => setDragging(null),
     onDragStart,
