@@ -1,6 +1,7 @@
 // Claude over MCP with the Crema Frappe app (docs/PHASE2_DESIGN.md § 5.14, PR C1): a token of the "Claude" OAuth
 // client creates a draft (noted "Created via Claude" on its timeline, logged in AI activity) and is refused a delete
-// (drafts only). MCP is called on the bench directly, as Claude would; everything else goes through Crema.
+// (drafts only); Crema's tools (PR C2) are found with search_methods and turn typed lines into a draft Purchase Order.
+// MCP is called on the bench directly, as Claude would; everything else goes through Crema.
 // Skips (passes) when the crema app isn't installed or the bench isn't reachable.
 //   BASE=http://localhost:3001 FRAPPE_BACKEND_URL=http://localhost:8050 FRAPPE_SITE_NAME=<site> node e2e/p2.ai.mcp.mjs
 import crypto from "node:crypto";
@@ -70,6 +71,52 @@ try {
   check(!!(await api(`api/resource/ToDo/${todo}`)).data, "the ToDo is still there");
   const refused = await lastLog("delete_document");
   check(refused?.result === "Refused", `AI activity: delete_document ${refused?.result}`);
+
+  // ── C2: Crema's tools (crema.ai.tools.*), the typed-lines / photo-to-PO flow ──────────────────────────────────
+  step("Claude finds Crema's tools with search_methods");
+  const found = await mcp(accessToken, "search_methods", { query: "crema tools match lines" });
+  const foundText = JSON.stringify(found.body?.result ?? {});
+  check(foundText.includes("crema.ai.tools.match_lines"), "search_methods lists crema.ai.tools.match_lines");
+
+  const callTool = async (method, args) => {
+    const r = await mcp(accessToken, "call_method", { method, args });
+    const res = r.body?.result;
+    const sc = res?.structuredContent;
+    let value = sc?.result ?? sc;
+    if (value === undefined) value = JSON.parse(res?.content?.[0]?.text ?? "null");
+    return { error: res?.isError ? res.content?.map((c) => c.text).join(" ") : null, value };
+  };
+  const supplier = (await api(`api/resource/Supplier?fields=${encodeURIComponent('["name","supplier_name"]')}&filters=${encodeURIComponent('[["disabled","=",0]]')}&limit_page_length=1`)).data?.[0];
+  const buyable = (await api(`api/resource/Item?fields=${encodeURIComponent('["name","item_name"]')}&filters=${encodeURIComponent('[["disabled","=",0],["is_purchase_item","=",1],["is_stock_item","=",1]]')}&order_by=name%20asc&limit_page_length=2`)).data ?? [];
+  if (!supplier || buyable.length < 2) check(true, "skipped tools flow: no supplier or purchase items on this site");
+  else {
+    step("match the supplier and the lines (as read from a photo or typed)");
+    const party = await callTool("crema.ai.tools.match_party", { text: supplier.supplier_name, party_type: "Supplier" });
+    check(!party.error && party.value?.party === supplier.name, `match_party → ${party.value?.party ?? party.error}`);
+    const lines = [`2 x ${buyable[0].name}`, `${buyable[1].name} x 5`];
+    const matched = await callTool("crema.ai.tools.match_lines", { lines, supplier: supplier.name });
+    const mrows = matched.value?.rows ?? [];
+    check(!matched.error && mrows.length === 2 && mrows.every((r) => r.status === "matched"), `match_lines: ${mrows.map((r) => `${r.item_code}×${r.qty}`).join(", ") || matched.error}`);
+
+    step("prices and stock, then a draft Purchase Order");
+    const items = mrows.map((r) => ({ item_code: r.item_code, qty: r.qty }));
+    const prices = await callTool("crema.ai.tools.price_and_stock", { items, supplier: supplier.name });
+    check(!prices.error && (prices.value?.rows ?? []).every((r) => typeof r.projected_qty === "number"), "price_and_stock returns rates and projected stock");
+    const draft = await callTool("crema.ai.tools.draft_purchase_order", { supplier: supplier.name, items });
+    const po = draft.value?.name;
+    check(!draft.error && !!po && /\/desk\/purchase-order\//.test(draft.value?.crema_url ?? ""), `draft_purchase_order → ${po ?? draft.error}`);
+    if (po) {
+      const doc = (await api(`api/resource/Purchase Order/${encodeURIComponent(po)}`)).data;
+      check(doc?.docstatus === 0 && doc.items?.length === 2, "the Purchase Order is a draft with both lines");
+      await api(`api/method/frappe.client.delete`, { data: { doctype: "Purchase Order", name: po } }).catch(() => {});
+    }
+    const toolLog = (await api(`api/resource/Crema AI Log?fields=${encodeURIComponent('["result","method"]')}&filters=${encodeURIComponent(JSON.stringify([["method", "=", "crema.ai.tools.draft_purchase_order"]]))}&order_by=creation%20desc&limit_page_length=1`)).data?.[0];
+    check(toolLog?.result === "Success", `AI activity logs the tool call (${toolLog?.result})`);
+
+    step("what should I buy");
+    const reorder = await callTool("crema.ai.tools.reorder_suggestions", {});
+    check(!reorder.error && Array.isArray(reorder.value?.rows) && typeof reorder.value?.total === "number", `reorder_suggestions: ${reorder.value?.total} items to buy`);
+  }
 } finally {
   for (const name of created) await api(`api/method/frappe.client.delete`, { data: { doctype: "ToDo", name } }).catch(() => {});
   if (tokenName) await api(`api/method/frappe.client.delete`, { data: { doctype: "OAuth Bearer Token", name: tokenName } }).catch(() => {});
