@@ -15,7 +15,7 @@ Newest entries on top. Each session: append what was done, what's verified, what
   - keeps its order for 10 minutes and moves a card only by 2 or more places (lib/home/stableOrder.ts);
   - applies role defaults under the user's own pins and hides, with "Publish my pins and hides for <role>" in edit mode;
   - shows "Draft from Claude" items in Needs you.
-- Unit tests: `npm run test:unit` (node --test, 7 ranking / order tests), now in CI.
+- Unit tests: `npm run test:unit` (node --test, 7 ranking / order tests). Not in CI yet: adding the step to `ci.yml` needs a GitHub token with the `workflow` scope.
 - e2e `p2.home` covers Route History, server usage in Quick create and a role default. It strips the boot's `home_api` in
   the browser, because the local bench's app supplies its own home.
 - Next: 3c (Customize Form in the builder), together with the DocType screen redesign the owner asked for.
