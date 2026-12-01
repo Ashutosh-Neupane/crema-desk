@@ -1,6 +1,7 @@
 // Phase 2 dynamic home (docs/PHASE2_DESIGN.md § 4.1), New layout on: cards come from permissions and usage, Needs you
 // first, nothing outside the user's can_read; filter, pin / hide / restore / reset saved in user_settings
-// "Crema Home"; a stock-only user gets a different home; the switch off keeps the classic apps grid. Screenshots at
+// "Crema Home"; Route History written like Desk's; with the Crema app, server usage in Quick create and a role default
+// (Crema Home Default) applied under the user's own choices; a stock-only user gets a different home; the switch off keeps the classic apps grid. Screenshots at
 // 390 / 1280 / 1920 / 2560. Creates a test user and removes it at the end.
 //   BASE=http://localhost:3001 OUT=/tmp/shots node e2e/p2.home.mjs
 import { start, BASE } from "./lib.mjs";
@@ -11,14 +12,17 @@ const post = (method, data, p = page) => p.request.post(`${BASE}/api/frappe/api/
 const stamp = Date.now().toString(36);
 const STOCK_USER = `crema-home-${stamp}@example.com`;
 
-// a site whose apps supply their own home (frappe.boot.home_api) shows that instead: e2e/p2.providerhome.mjs
-await page.goto(`${BASE}/desk`, { waitUntil: "domcontentloaded" });
-if (await page.evaluate(async () => !!(await (await fetch("/api/desk/context")).json()).boot?.home_api).catch(() => false)) {
-  step("built-in home");
-  check(true, "this site's apps supply the home (p2.providerhome covers it)");
-  await t.finish();
-  process.exit(0);
+// a site whose apps supply their own home (frappe.boot.home_api) shows that instead (e2e/p2.providerhome.mjs); this
+// suite tests Crema's own home, so the browser is told there is none
+async function ownHome(p) {
+  await p.route("**/api/desk/context", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    if (body?.boot) delete body.boot.home_api;
+    await route.fulfill({ response: res, json: body });
+  });
 }
+await ownHome(page);
 const STOCK_PASS = `Crema-${stamp}-Home!9`;
 
 const setLayout = async (on, p = page, user = "Administrator") => {
@@ -122,6 +126,54 @@ try {
   check((await cardIds())[1] !== last || ids[1] === last, "Reset returns to the learned order");
   await page.getByRole("button", { name: "Done" }).click();
 
+  step("Route History: Crema records the screens Desk would (router_history.js)");
+  if (canRead.has("Sales Order")) {
+    const sent = page.waitForRequest((r) => r.url().includes("route_history.deferred_insert"), { timeout: 30000 }).catch(() => null);
+    await page.goto(`${BASE}/desk/sales-order`, { waitUntil: "domcontentloaded", timeout: 180000 });
+    await page.getByRole("heading", { level: 1 }).first().waitFor({ timeout: 90000 });
+    // sent 10 s after the last screen (Desk's debounce), or when the tab is hidden
+    const req = await sent;
+    const routes = req ? JSON.parse(req.postData() || "{}").routes ?? [] : [];
+    check(routes.some((r) => r.route === "List/Sales Order/List"), `deferred_insert sent ${JSON.stringify(routes.map((r) => r.route))}`);
+  } else check(true, "no Sales Order access (skipped)");
+
+  step("server learning (Crema app): usage, role prior, role default");
+  const profile = (await (await post("crema.api.home.get_profile", {})).json().catch(() => ({}))).message;
+  if (!profile?.usage) check(true, "the Crema app isn't installed: the home learns in the browser only (skipped)");
+  else {
+    const topCreatable = Object.entries(profile.usage.doctypes).filter(([d]) => canCreate.has(d) && canRead.has(d)).sort((x, y) => y[1] - x[1])[0]?.[0];
+    await resetHome();
+    await openHome();
+    const qcNow = (await page.getByRole("list", { name: "Quick create" }).getByRole("link").allInnerTexts()).map((x) => x.trim());
+    check(!topCreatable || qcNow.includes(topCreatable), `Quick create has the most used creatable DocType on the server (${topCreatable}: ${qcNow.join(", ")})`);
+
+    const ROLE = "System Manager";
+    const before = (await api(`api/resource/Crema Home Default/${encodeURIComponent(ROLE)}`).catch(() => null))?.data;
+    const target = (await cardIds()).find((id) => id !== "needs-you" && id !== "quick-create");
+    try {
+      const pub = await post("crema.api.home.publish_role_default", { role: ROLE, layout: JSON.stringify({ pinned: [], hidden: [target] }) });
+      check(pub.ok(), `published a ${ROLE} default hiding ${target} (${pub.status()})`);
+      await openHome();
+      check(!(await cardIds()).includes(target), `${target} hidden by the role default`);
+      await page.getByRole("button", { name: "Edit" }).click();
+      check(await page.getByText(`Your home starts from the ${ROLE} default`).isVisible().catch(() => false), "edit mode says which role default applies");
+      await page.getByText(/Hidden cards \(\d+\)/).click();
+      const restoreBtn = page.locator('[data-testid="dynamic-home"] details button').first();
+      const saved2 = page.waitForResponse((r) => r.url().includes("user_settings.save"));
+      await restoreBtn.click();
+      await saved2;
+      await openHome();
+      check((await cardIds()).includes(target), "the user's own Show wins over the role default");
+      await page.getByRole("button", { name: "Edit" }).click();
+      check(await page.getByLabel("Publish my pins and hides for").isVisible().catch(() => false), "a System Manager can publish for a role");
+      await page.getByRole("button", { name: "Done" }).click();
+    } finally {
+      if (before) await post("crema.api.home.publish_role_default", { role: ROLE, layout: before.layout, priority: before.priority }).catch(() => {});
+      else await post("crema.api.home.remove_role_default", { role: ROLE }).catch(() => {});
+      await resetHome();
+    }
+  }
+
   step("no empty chart cards");
   await showAll();
   const emptyCharts = await page.locator('[data-card^="chart:"]:visible').filter({ hasText: "No data for this period" }).count();
@@ -146,6 +198,7 @@ try {
   });
   check(r.ok(), `test user created (${r.status()})`);
   const other = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await ownHome(other);
   await other.goto(`${BASE}/login`);
   await other.fill("input:not([type=password])", STOCK_USER);
   await other.fill("input[type=password]", STOCK_PASS);
