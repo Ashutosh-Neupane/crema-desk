@@ -16,6 +16,7 @@ import { confirm as deskConfirm } from "@/lib/desk-runtime/dialogs";
 import { PREFILL_KEY } from "@/lib/form/prefill";
 import type { WidgetProps } from "./types";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
+import { sanitizeHtml } from "@/lib/report/columns";
 
 type Rec = Record<string, unknown> & { name: string };
 
@@ -164,7 +165,7 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
               {tags && <div className="text-xs text-zinc-500">{tags}</div>}
               {g.doctype === "Address" ? (
                 // server-rendered by get_address_display (escaped by Frappe), exactly as Desk's template does
-                <div className="address-display text-sm text-zinc-700 dark:text-zinc-300" dangerouslySetInnerHTML={{ __html: s(r.display) }} />
+                <div className="address-display text-sm text-zinc-700 dark:text-zinc-300" dangerouslySetInnerHTML={{ __html: sanitizeHtml(s(r.display)) }} />
               ) : (
                 <>
                   {!!r.designation && line(<Briefcase className="h-3.5 w-3.5" aria-hidden />, "Designation", <span>{s(r.designation)}</span>)}

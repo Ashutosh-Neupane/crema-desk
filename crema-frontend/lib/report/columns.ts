@@ -104,15 +104,23 @@ export function defaultFormatter(
   return esc(formatValue(value, column as never, data ?? {}, { currency: ctx.currency, always_show_decimals: true }));
 }
 
-/** Formatter output comes from site JS; keep markup, drop anything executable */
+/** URL attributes and the schemes that run code (browsers drop tabs / newlines inside a scheme: "java\tscript:") */
+const URL_ATTRS = /^(href|src|xlink:href|action|formaction|background|poster|data|cite|lowsrc|dynsrc)$/i;
+const RUNS_CODE = (v: string) => /^(javascript|vbscript|data:(?!image\/(png|gif|jpe?g|webp|avif);))/i.test(v.replace(/[\s\u0000-\u001f]/g, ""));
+
+/**
+ * Formatter output, server messages, address displays: keep the markup, drop anything executable — script-like
+ * elements (incl. <base>, and SVG <animate>/<set>, which can rewrite an href), on* handlers, srcdoc, and URLs whose
+ * scheme runs code.
+ */
 export function sanitizeHtml(html: string): string {
   if (!/[<&]/.test(html)) return html;
   if (typeof DOMParser === "undefined") return html.replace(/<[^>]+>/g, "");
   const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
-  doc.querySelectorAll("script,style,iframe,object,embed,link,meta,form").forEach((n) => n.remove());
+  doc.querySelectorAll("script,style,iframe,frame,frameset,object,embed,applet,link,meta,base,form,animate,set,animateMotion,animateTransform,template,noscript").forEach((n) => n.remove());
   doc.querySelectorAll("*").forEach((el) => {
     for (const a of Array.from(el.attributes)) {
-      if (/^on/i.test(a.name) || (/^(href|src|xlink:href|action)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) el.removeAttribute(a.name);
+      if (/^on/i.test(a.name) || /^srcdoc$/i.test(a.name) || (URL_ATTRS.test(a.name) && RUNS_CODE(a.value))) el.removeAttribute(a.name);
     }
   });
   return doc.body.firstElementChild?.innerHTML ?? "";
