@@ -150,7 +150,7 @@ export default function AutocompleteField(props: FieldControlProps) {
   const { items, runQuery } = useAcItems(props);
   const labelOf = (v: string) => items.find((i) => i.value === v)?.label ?? v;
   if (disabled || field.read_only) {
-    return <div className="min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">{current ? labelOf(current) : "—"}</div>;
+    return <div className="crema-ro min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">{current ? labelOf(current) : "—"}</div>;
   }
   return <AcEditor {...props} current={current} items={items} runQuery={runQuery} labelOf={labelOf} />;
 }
