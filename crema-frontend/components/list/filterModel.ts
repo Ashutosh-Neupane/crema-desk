@@ -52,18 +52,43 @@ export function fieldLabel(meta: DocTypeMeta, fieldname: string): string {
   return (
     STD_FIELD_LABELS[fieldname] ??
     meta.fields?.find((f) => f.fieldname === fieldname)?.label ??
-    fieldname
+    // a child table's field (Sales Invoice Item's sales_order): its name, readable
+    fieldname.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
   );
 }
 
-/** ?status=Draft&customer=X or ?filters=[[…]] → filter tuples */
-export function filtersFromParams(doctype: string, params: URLSearchParams): Filter[] {
+/** a JSON array in a route value ('["in", ["A","B"]]'), else null */
+function jsonArray(v: string): unknown[] | null {
+  if (!v.startsWith("[") || !v.endsWith("]")) return null;
+  try {
+    const a = JSON.parse(v);
+    return Array.isArray(a) ? a : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * ?status=Draft&customer=X or ?filters=[[…]] → filter tuples (Desk list_view.js parse_filters_from_route_options):
+ * a key may be "Child DocType.field"; a field the DocType doesn't have is looked up in its child tables (`ownerOf`,
+ * Desk's frappe.meta.get_doctype_for_field), so ?sales_order=SO-1 on Sales Invoice filters its items; a value may be
+ * JSON ('["in", ["A","B"]]' → op and value); _assign / _liked_by match inside their JSON list.
+ */
+export function filtersFromParams(doctype: string, params: URLSearchParams, ownerOf?: (fieldname: string) => string | null): Filter[] {
   // ?field=value pairs (simple equality) and ?filters=[…] (the rest) together — setFilters writes both
   const out: Filter[] = [];
   params.forEach((v, k) => {
     // view options, not filters; "_…" keys are route options such as Report view's _group_by
-    if (["filters", "view", "sort", "q", "new"].includes(k) || k.startsWith("_")) return;
-    out.push([doctype, k, "=", v]);
+    if (["filters", "view", "sort", "q", "new"].includes(k) || (k.startsWith("_") && k !== "_assign" && k !== "_liked_by")) return;
+    let dt: string | null = doctype;
+    let field = k;
+    if (k.includes(".")) [dt, field] = k.split(".", 2);
+    else if (ownerOf) dt = ownerOf(k);
+    if (!dt) return;
+    const arr = jsonArray(v);
+    if (arr && typeof arr[0] === "string" && arr.length === 2) out.push([dt, field, arr[0], arr[1]] as Filter);
+    else if (field === "_assign" || field === "_liked_by") out.push([dt, field, "like", `%${v}%`]);
+    else out.push([dt, field, "=", v]);
   });
   const raw = params.get("filters");
   if (raw) {
