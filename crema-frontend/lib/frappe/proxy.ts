@@ -7,6 +7,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { FRAPPE_BACKEND_URL, backendFetch, sidFromCookie } from "@/lib/frappe/server";
 import { clearDeskBootCache } from "@/lib/frappe/deskBoot";
+import { backendTarget } from "@/lib/frappe/proxyPath";
 
 // What the Desk boot is built from (readable doctypes, workspaces, sidebars, permissions). Desk builds a fresh boot
 // on every page load; Crema caches it briefly, so a save to one of these drops the session's cached boot and a new
@@ -35,8 +36,9 @@ function touchesBoot(path: string, body: ArrayBuffer | undefined): boolean {
 }
 
 export async function proxyToBackend(req: NextRequest, method: string, backendPath: string): Promise<NextResponse> {
-  const url = new URL(`${FRAPPE_BACKEND_URL}/${backendPath.replace(/^\//, "")}`);
-  req.nextUrl.searchParams.forEach((v, k) => url.searchParams.append(k, v));
+  // only Frappe's APIs, on the backend host (lib/frappe/proxyPath.ts)
+  const url = backendTarget(FRAPPE_BACKEND_URL, backendPath, req.nextUrl.search);
+  if (!url) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   const headers: Record<string, string> = {
     Accept: req.headers.get("accept") ?? "application/json",
