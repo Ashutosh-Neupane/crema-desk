@@ -28,6 +28,24 @@ try {
     check(shown === (want[dt] ?? 0), `${dt}: ${shown} shown, ${want[dt] ?? 0} linked`);
   }
 
+  step("a count opens the list of exactly those documents (their link is on the item rows)");
+  for (const dt of ["Sales Invoice", "Delivery Note"]) {
+    if (!want[dt]) continue;
+    await page.goto(`${BASE}/desk/sales-order/${encodeURIComponent(so.name)}`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("tab", { name: "Connections" }).click({ timeout: 90000 });
+    await page.locator(`[data-connection-count="${dt}"]`).waitFor({ timeout: 30000 });
+    await page.locator(`[data-connection-count="${dt}"]`).click();
+    await page.waitForURL(new RegExp(`/desk/${dt.toLowerCase().replace(/ /g, "-")}`), { timeout: 60000 });
+    const rows = page.locator("tbody tr");
+    await rows.first().waitFor({ timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+    const n = await rows.count();
+    check(n === want[dt], `${dt}: the list shows ${n} of ${want[dt]} linked`);
+    check(!(await page.getByText(/Field not permitted|not found in/i).count()), `${dt}: no filter error`);
+  }
+  await page.goto(`${BASE}/desk/sales-order/${encodeURIComponent(so.name)}`, { waitUntil: "domcontentloaded" });
+  await page.getByRole("tab", { name: "Connections" }).click({ timeout: 90000 });
+
   step("+ makes a Sales Invoice from this order");
   await page.getByRole("button", { name: `New Sales Invoice from this Sales Order` }).click();
   await page.waitForURL(/\/desk\/sales-invoice\/new/, { timeout: 60000 });
