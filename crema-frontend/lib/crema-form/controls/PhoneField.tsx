@@ -50,7 +50,7 @@ function joinPhone(code: string, number: string) {
 function PhoneReadOnly({ str }: { str: string }) {
   const parsed = splitPhone(str);
   const shown = parsed.isd ? `${parsed.isd} ${parsed.number}` : str;
-  return <div className="min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">{str ? shown : "—"}</div>;
+  return <div className="crema-ro min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">{str ? shown : "—"}</div>;
 }
 
 export default function PhoneField({ field, inputId, value, onChange, disabled, error }: FieldControlProps) {

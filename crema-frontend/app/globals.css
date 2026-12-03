@@ -869,3 +869,25 @@ select:not([multiple]):not([size]) {
 :root[data-theme="dark"] select:not([multiple]):not([size]) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
+
+/* ── Read-only values (a submitted document, a read-only field): text on a hairline, not a grey box ──────────
+   Desk shows them as static text; Crema keeps the real input / select (labels, copy, selection) and drops its box,
+   chevron and calendar icon. Tables keep their own cells. */
+:root { --ro-line: var(--gray-200); }
+:root:where([data-theme="dark"]) { --ro-line: #3f3f46; }
+.crema-col > [data-fieldtype]:not([data-fieldtype="Table"], [data-fieldtype="Table MultiSelect"]) :is(input:disabled, select:disabled, textarea:disabled, .crema-ro) {
+  background: transparent;
+  border-color: transparent;
+  border-bottom: 1px solid var(--ro-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0.125rem;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  cursor: text;
+  justify-content: flex-start;
+  text-align: left;
+}
+.crema-col > [data-fieldtype] select:disabled { appearance: none; background-image: none; }
+.crema-col > [data-fieldtype] input:disabled ~ svg { display: none; }

@@ -117,7 +117,7 @@ function useLinkSearch(doctype: string, query: () => Record<string, unknown> | u
 
 function ReadOnlyLink({ doctype, current, display }: { doctype: string; current: string; display: string }) {
   return (
-    <div className="flex min-h-[38px] items-center gap-1 rounded-lg border border-transparent bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">
+    <div className="crema-ro flex min-h-[38px] items-center gap-1 rounded-lg border border-transparent bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">
       {current ? (
         <Link href={docUrl(doctype, current)} title={display !== current ? current : undefined} className="truncate hover:underline">
           {display}

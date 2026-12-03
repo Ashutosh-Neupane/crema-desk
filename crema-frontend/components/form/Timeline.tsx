@@ -34,6 +34,10 @@ const show = (v: unknown) => {
   return !t ? '""' : t.length > 40 ? `${t.slice(0, 40)}...` : t;
 };
 
+/** 0, null and "" are all "nothing" (a cleared number saved as null, a new child row's 0): no change worth a line */
+const blank = (v: unknown) => v === null || v === undefined || v === "" || v === 0 || v === "0";
+const noChange = (a: unknown, b: unknown) => blank(a) && blank(b);
+
 type VersionField = DocField & { show_on_timeline?: unknown };
 
 /**
@@ -64,7 +68,7 @@ function versionLines(raw: string, meta: DocTypeMeta, childMetas: DocTypeMeta[],
       else if (b === 2) out.push("cancelled this document");
     } else {
       const df = field(meta, f);
-      if (visible(df)) parts.push(`${df.label ?? f} from ${show(a)} to ${show(b)}`);
+      if (visible(df) && !noChange(a, b)) parts.push(`${df.label ?? f} from ${show(a)} to ${show(b)}`);
     }
     if (parts.length >= 3) break;
   }
@@ -74,7 +78,7 @@ function versionLines(raw: string, meta: DocTypeMeta, childMetas: DocTypeMeta[],
   outer: for (const [table, idx, , changes] of (d.row_changed ?? []) as Array<[string, number, string, Array<[string, unknown, unknown]>]>) {
     for (const [f, a, b] of changes ?? []) {
       const df = field(tableMeta(table), f);
-      if (visible(df)) rowParts.push(`${df.label ?? f} from ${show(a)} to ${show(b)} in row #${Number(idx) + 1}`);
+      if (visible(df) && !noChange(a, b)) rowParts.push(`${df.label ?? f} from ${show(a)} to ${show(b)} in row #${Number(idx) + 1}`);
       if (rowParts.length >= 3) break outer;
     }
   }

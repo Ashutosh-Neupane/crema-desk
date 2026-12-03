@@ -177,8 +177,8 @@ export default function FormBody({
       isOpened: (key) => opened.has(key),
     });
     const frame = cards
-      ? // New layout: one surface, sections set apart by space and their headings rather than borders
-        `px-section ${plan.collapsed ? "py-3" : "py-6"} first:pt-section last:pb-section`
+      ? // New layout: one surface; a labelled section starts with a hairline (an unlabelled one continues the one before)
+        `px-section ${plan.collapsed ? "py-3" : "py-6"} first:pt-section last:pb-section ${section.label && section.showLabel !== false ? "border-t border-zinc-100 first:border-t-0 dark:border-zinc-800/80" : ""}`
       : `${compact ? "py-field" : "p-section"} ${section.hideBorder ? "" : "border-b border-zinc-200 last:border-b-0 dark:border-zinc-800"}`;
     return (
       <FormSection
