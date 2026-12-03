@@ -26,6 +26,9 @@ export type Row = Record<string, unknown> & { name: string };
 
 const q = (doctype: string, field: string) => (field.includes("`") || field.includes("(") ? field : `\`tab${doctype}\`.\`${field}\``);
 
+/** base_list.js get_args: a filter on a child table joins its rows, so group by the parent's name (one row each) */
+const onOtherDoctype = (doctype: string, filters: Filter[]) => filters.some((f) => Array.isArray(f) && f.length >= 4 && f[0] !== doctype);
+
 export async function fetchRows({ doctype, fields, filters, orderBy, start, pageLength, withCommentCount = true }: ListQuery): Promise<Row[]> {
   const { env } = await deskCall("frappe.desk.reportview.get", {
     doctype,
@@ -35,6 +38,7 @@ export async function fetchRows({ doctype, fields, filters, orderBy, start, page
     start,
     page_length: pageLength,
     view: "List",
+    ...(onOtherDoctype(doctype, filters) ? { group_by: `\`tab${doctype}\`.\`name\`` } : {}),
     with_comment_count: withCommentCount ? 1 : 0,
   });
   const msg = env.message as { keys?: string[]; values?: unknown[][] } | Row[] | undefined;
@@ -44,7 +48,11 @@ export async function fetchRows({ doctype, fields, filters, orderBy, start, page
 }
 
 export async function fetchCount(doctype: string, filters: Filter[]): Promise<number> {
-  const { env } = await deskCall("frappe.desk.reportview.get_count", { doctype, filters: JSON.stringify(filters) });
+  const { env } = await deskCall("frappe.desk.reportview.get_count", {
+    doctype,
+    filters: JSON.stringify(filters),
+    ...(onOtherDoctype(doctype, filters) ? { distinct: 1 } : {}),
+  });
   return Number(env.message ?? 0);
 }
 
