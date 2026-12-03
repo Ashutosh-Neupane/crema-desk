@@ -118,15 +118,15 @@ Targets stay those of PHASE2_DESIGN § 1 (G3 Lighthouse ≥ 95, G5 CLS ≤ 0.05,
 **Phase 2, now**
 - Form open is one round trip for meta + doc + docinfo. Prefetch the doc on row hover in lists (already done for
   meta; extend it to the doc with a 30 s `staleTime`).
-- The Connections tab: `get_open_count` runs only when the tab is opened (today: when the form mounts). Cache it per
-  doc and invalidate on `list_update` of the linked DocTypes.
+- The Connections tab: checked; `get_open_count` runs only once the tab is opened (only the current tab's extras
+  render). Next: invalidate it on `list_update` of the linked DocTypes.
 - Grids over 50 rows: virtualise rows (the `DataTable` component from PHASE2 § 2.5). Today every row renders.
 - Desk scripts: load `__js` only for the form being opened. It is already per DocType; the sandbox's `bound` map
   must stay per scope.
 - Bundle: the first-load JS check per route (PHASE2 § 6.5) runs in CI. Split the builder, print builder and charts
   into their own chunks (check they are not in the form's chunk).
-- Server: `doc_events["*"]` (`note_via_claude`) and `before_request` run on **every** save and request. Return early
-  when the request is not an MCP call (a header check, before any DB read), and measure it with `bench --profile`.
+- Server: checked; `doc_events["*"]` (`note_via_claude`, `refuse_final_actions`) and `before_request` return
+  before any DB read unless the request is an MCP call (a `frappe.local` flag; the path is checked first).
 
 **Phase 3**
 - Same origin removes the Node proxy hop (about 15–40 ms per call locally) and the double JSON parse.
@@ -137,13 +137,14 @@ Targets stay those of PHASE2_DESIGN § 1 (G3 Lighthouse ≥ 95, G5 CLS ≤ 0.05,
 ## 6. Security
 
 **Phase 2, now**
-- BFF: the proxy forwards only `/api/method/*`, `/api/resource/*` and `/api/v2/*` to `FRAPPE_BACKEND_URL`. Reject
-  absolute URLs and `..` in the path (re-check the proxy route with a test that tries `//evil.example`).
+- BFF (done): the generic proxy forwards only `/api/method/*`, `/api/resource/*` and `/api/v2/*`, checked on the
+  normalised URL (`lib/frappe/proxyPath.ts`), so `..`, encoded dots or another host can't step outside.
 - Desk script sandbox: scripts run with the user's own permissions, but in the page. Keep the `with(scope)` proxy
   free of `fetch` to other origins: `frappe.call` goes through `deskCall` only, and `fetch` to absolute URLs is
   refused in the scope.
-- HTML in fields (Text Editor, HTML, timeline): every place that renders HTML goes through one sanitiser (DOMPurify
-  config shared with print). Audit for `dangerouslySetInnerHTML` without it.
+- HTML (done): every `dangerouslySetInnerHTML` was audited. Dialog messages and address displays now go through
+  `sanitizeHtml` too, and it drops `<base>`, SVG `<animate>`/`<set>`, `srcdoc`, and `javascript:` URLs hidden with
+  tabs or newlines. HTML fields stay raw, as in Desk (an admin writes them).
 - Local Claude (planned): only when `CREMA_LOCAL_CLAUDE=1` and the request comes from localhost. The temporary MCP
   config is mode 0600 and deleted after the run. It is never on in production builds.
 - CSP: `default-src 'self'`; scripts from `'self'` plus the hashed inline boot; `frame-ancestors 'self'`.
