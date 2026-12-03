@@ -18,7 +18,6 @@ const shot = async (n) => {
   for (const f of page.frames()) await redactIn(f);
   await page.screenshot({ path: `${process.env.OUT}/${n}.png` });
 };
-const api = async (method, data) => (await (await page.request.post(`${BASE}/api/frappe/api/method/${method}`, { data })).json()).message;
 const settle = () => page.waitForLoadState("networkidle", { timeout: 60000 }).catch(() => {});
 const open = async (path, ready) => {
   await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded", timeout: 180000 });

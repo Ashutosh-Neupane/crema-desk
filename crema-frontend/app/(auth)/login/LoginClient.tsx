@@ -4,9 +4,10 @@
  * Crema's sign-in: what Crema is on one side (hidden on small screens), the form on the other. Signs in against the
  * site's own users (app/api/auth/login → Frappe login), so every account and permission is the site's.
  */
+import CremaMark from "@/components/CremaMark";
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { Command, Eye, EyeOff, Layout, Loader2, Sparkles, Workflow } from "lucide-react";
+import { Command, Eye, EyeOff, Loader2, Sparkles, Workflow } from "lucide-react";
 import { useAuth } from "@/lib/frappe/auth";
 
 const noopSubscribe = () => () => {};
@@ -20,9 +21,7 @@ const POINTS = [
 function Brand({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-stone-950 shadow-sm">
-        <Layout className="h-5 w-5" aria-hidden="true" />
-      </span>
+      <CremaMark className="h-9 w-9 shrink-0 drop-shadow-sm" />
       <span className="text-xl font-semibold tracking-tight">Crema</span>
     </div>
   );
