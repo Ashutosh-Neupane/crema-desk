@@ -508,11 +508,13 @@ function DocFormBody({
   focusRequest: { fieldname: string; n: number } | null;
 }) {
   const doc = snap.doc;
+  const { data: deskCtx } = useDeskContext();
+  const creatable = new Set(deskCtx?.perms?.can_create ?? []);
   // New layout: sections as cards; a saved document folds away its empty optional fields (PHASE2_DESIGN § 4.3)
   const newLayout = useNewLayout();
   const tabExtras: Record<string, React.ReactNode> = {};
   const connectionsTab = connectionsTabOf(meta);
-  if (connectionsTab) tabExtras[connectionsTab] = <Connections meta={meta} doc={doc} />;
+  if (connectionsTab) tabExtras[connectionsTab] = <Connections meta={meta} doc={doc} ctl={ctl} canCreate={(dt) => creatable.has(dt)} />;
   const builderTab = builderTabOf(meta);
   if (builderTab && ctl.field("fields")) {
     tabExtras[builderTab] = (

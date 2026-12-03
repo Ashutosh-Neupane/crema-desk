@@ -265,7 +265,9 @@ function ListPage({
               meta={meta}
               user={user}
               phone={phone}
-              standardFilters={standardFiltersOf(meta)}
+              standardFilters={standardFiltersOf(meta).map((f) =>
+                f.fieldname in pageState.options ? { ...f, options: pageState.options[f.fieldname] } : f
+              )}
               showSidebar={config.showSidebar}
               search={state.search}
               setSearch={state.setSearch}

@@ -15,6 +15,20 @@ import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
 
 const EMPTY: DeskDialog[] = [];
 
+/**
+ * A dialog with a table (ERPNext's "Select Items" for a Purchase Order) is sized to its columns: about 72% of the
+ * screen (at most 1280px), wider when the columns need it, never past the screen; others keep Desk's sizes.
+ */
+function dialogWidth(d: DeskDialog): { width: string; style?: { width: string } } {
+  const tableCols = Math.max(0, ...d.flatFields().filter((f) => f.fieldtype === "Table").map((f) => {
+    const cols = (f.fields ?? []).filter((c) => !!c && typeof c === "object" && !["Section Break", "Column Break"].includes(String(c.fieldtype)));
+    return (cols.some((c) => c.in_list_view) ? cols.filter((c) => c.in_list_view) : cols).length;
+  }));
+  if (tableCols > 0 || d.opts.size === "extra-large")
+    return { width: "", style: { width: `min(96vw, max(${Math.max(640, 120 + tableCols * 160)}px, min(72vw, 1280px)))` } };
+  return { width: `w-full ${d.opts.size === "large" ? "max-w-2xl" : "max-w-lg"}` };
+}
+
 // `version` re-renders the view when the dialog's values change (same DeskDialog object)
 function DialogView({ d }: { d: DeskDialog; version: number }) {
   const [busy, setBusy] = useState(false);
@@ -25,7 +39,7 @@ function DialogView({ d }: { d: DeskDialog; version: number }) {
   } as DocTypeMeta;
   const ind = typeof d.opts.indicator === "string" ? { color: d.opts.indicator, label: "" } : d.opts.indicator;
   const dot = ({ green: "bg-green-500", red: "bg-red-500", orange: "bg-orange-500", yellow: "bg-yellow-500", blue: "bg-blue-500", purple: "bg-purple-500", gray: "bg-zinc-400", grey: "bg-zinc-400" } as Record<string, string>)[ind?.color ?? ""] ?? "bg-zinc-400";
-  const width = d.opts.size === "extra-large" ? "max-w-4xl" : d.opts.size === "large" ? "max-w-2xl" : "max-w-lg";
+  const { width, style: wideStyle } = dialogWidth(d);
 
   const primary = async () => {
     setBusy(true);
@@ -44,7 +58,7 @@ function DialogView({ d }: { d: DeskDialog; version: number }) {
       {/* Native <dialog> shown non-modally (`open`, not showModal()): showModal() would put it in the top layer and make
           everything outside inert, including the portalled Link / date pickers its controls open. Escape and stacking
           stay with DialogHost (topmost closes first), like Desk's bootstrap modals. */}
-      <dialog open aria-modal="true" aria-label={d.opts.title} className={`relative m-0 w-full ${width} rounded-xl border border-zinc-200 bg-zinc-50 p-0 text-inherit shadow-2xl dark:border-zinc-700 dark:bg-zinc-950`}>
+      <dialog open aria-modal="true" aria-label={d.opts.title} style={wideStyle} className={`relative m-0 ${width} rounded-xl border border-zinc-200 bg-zinc-50 p-0 text-inherit shadow-2xl dark:border-zinc-700 dark:bg-zinc-950`}>
         <div className="flex items-center gap-2 px-5 py-3">
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{d.opts.title}</h2>
           {ind && (

@@ -23,6 +23,7 @@ import { getNewDoc } from "@/lib/crema-form/newDoc";
 import { evalDependsOn } from "@/lib/crema-form/dependsOn";
 import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
 import { installFormCompat } from "./compat";
+import { doctypeUrl } from "@/lib/navigation/deskUrl";
 import { asksForName } from "./newName";
 import { UndoManager, type Change } from "./undoManager";
 import { fieldPermStatus, getPerm, hasPerm, readOnlyPerm, type FieldStatus, type Perm, type PermContext, type PermDocInfo } from "./perm";
@@ -830,6 +831,11 @@ export class FormController {
       get_value: (f: string) => self.doc[f],
       refresh_field: () => {},
       refresh_fields: () => {},
+      // form.js make_new: Connections' "+" and scripts make a new linked document
+      make_new: (doctype: string, fieldname?: string) => {
+        const url = self.makeNew(doctype, fieldname);
+        if (url) self.ctx.navigate?.(url);
+      },
       // Desk frm.refresh(): the refresh handlers run again (Customize Form adds its buttons and Update that way)
       refresh: () => self.refresh(),
       reload_doc: () => (self.onReload?.() ?? Promise.resolve()),
@@ -1113,6 +1119,30 @@ export class FormController {
       if (d[fn]) show(fn, false);
     }
     if (autoname === "naming_series:") show("naming_series", false);
+  }
+
+  /**
+   * form.js make_new(doctype, fieldname): a new `doctype` made from this document. A script's make method for it, or
+   * its Create button for it (frm.custom_make_buttons: ERPNext maps Sales Order → Sales Invoice that way), else a new
+   * form with the link back to this document filled in. Returns the URL to open, or null when a script took over.
+   */
+  makeNew(doctype: string, linkField?: string): string | null {
+    // frm answers every unknown property with a no-op (lenient), so only what a script really set counts
+    const own = <T,>(o: unknown, k: string): T | undefined => (o && typeof o === "object" && Object.hasOwn(o, k) ? (o as Record<string, T>)[k] : undefined);
+    const frm = { make_methods: own<Record<string, unknown>>(this.frm, "make_methods"), custom_make_buttons: own<Record<string, string>>(this.frm, "custom_make_buttons") };
+    const method = own<unknown>(frm.make_methods, doctype);
+    if (typeof method === "function") {
+      (method as (f: unknown) => unknown)(this.frm);
+      return null;
+    }
+    const label = own<string>(frm.custom_make_buttons, doctype);
+    const button = label ? this.buttons.find((b) => b.label === label) : undefined;
+    if (button) {
+      void button.action();
+      return null;
+    }
+    const q = linkField ? `?${new URLSearchParams({ [linkField]: String(this.doc.name) })}` : "";
+    return `${doctypeUrl(doctype)}/new${q}`;
   }
 
   /** frm.refresh(): run the refresh handlers again; a call from inside one is ignored rather than looping */
