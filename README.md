@@ -19,7 +19,9 @@ Crema takes a third route:
 
 | Area | Done |
 |---|---|
-| **Forms** | Save, submit, cancel, amend, delete (an unchanged save sends nothing, like Desk); tabs, sections, `depends_on` / `mandatory_depends_on` / `read_only_depends_on`; quick entry; rename, links, reminders, copy; **field-level permissions** (permlevels hide or lock fields like Desk) |
+| **Home** | A home that learns: cards ranked by what you open and edit (decayed over 90 days), a role prior for new users, role defaults a System Manager publishes, "Needs your attention" (approvals, assignments, overdue work) and quick create |
+| **Forms** | Save, submit, cancel, amend, delete (an unchanged save sends nothing, like Desk); tabs, sections, `depends_on` / `mandatory_depends_on` / `read_only_depends_on`; quick entry; rename, links, reminders, copy; **field-level permissions** (permlevels hide or lock fields like Desk). Submitted documents read as a document (values as text, not disabled boxes); the side column stays in view with its own scroll area |
+| **Connections** | Related documents per DocType with counts (amber when some are open); a count opens exactly those documents, including links held on item rows; **+** makes a new linked document the way the form's Create menu does |
 | **Client scripts** | The real Frappe client-script runtime: `frappe`, `frm`, `cur_frm`, `frappe.ui.Dialog`, `MultiSelectDialog`, real jQuery for scripts that write into the page. ERPNext's own Sales/Purchase Order, Invoice, Delivery Note and Stock Entry scripts run without errors |
 | **Child tables** | Add, insert, duplicate, move, drag to reorder, multi-select delete, 50-row pages, CSV download/upload, row forms |
 | **Field controls** | Data (with Email/Phone/URL validation), Int, Float, Currency, Percent, Check, Select, Link, Dynamic Link, Date, Datetime, Table, Attach, Attach Image, HTML, Code and Text Editor (rendered rich text), formatted from System Settings. Markdown, JSON, Time, Duration, Rating, Color, Phone, Password, Signature, Barcode, Geolocation and the multi-selects are built and still being verified against Desk |
@@ -30,17 +32,21 @@ Crema takes a third route:
 | **Print** | Print view with format and letterhead pickers, PDF download; create custom Jinja print formats from Crema's own form |
 | **Workflows** | Workflow states and actions on the form, read-only states, transitions through Frappe |
 | **Workspaces** | Shortcuts, cards, charts, number cards, onboarding blocks, Custom HTML blocks, sidebar |
-| **Admin** | Users with Frappe's own user actions, role and module editors, Role Permissions Manager, impersonation with a site banner, Data Import, Customize Form, DocType builder |
+| **Admin** | Users with Frappe's own user actions, role and module editors, Role Permissions Manager, impersonation with a site banner, Data Import |
+| **Builders** | DocType builder and Customize Form on one canvas (palette, drag and drop, single-click properties, live checks, ⌘S); Print Format builder with drafts, preview and PDF; Report Builder |
+| **Claude** | Connect Claude to the site (OAuth, chosen roles, revoke) or to Claude Code on one computer; Crema's own tools (match lines, prices and stock, drafts, reorder and sales analysis); drafts only, with a "via Claude" note and an activity log |
 | **Shell** | ⌘K awesomebar (records, "new X", calculator, "text in DocType"), keyboard shortcuts, breadcrumbs, user menu, Desk URLs resolved like Desk's router |
 | **Errors** | Server messages as toasts; System Managers can open the full server traceback with **Details** |
 | **Desk pages** | Any page that isn't rebuilt yet (Point of Sale, Setup Wizard, BOM Comparison, …) opens Frappe's own page inside Crema, with navigation bridged back |
 | **ERPNext extras** | Address and contact cards, item stock levels, Serial and Batch selector, accounting and stock ledger previews |
 
-54 end-to-end suites (`crema-frontend/e2e/`) drive a real browser against a live Frappe v16 + ERPNext v16 site and confirm results through the API.
+About 100 end-to-end suites (`crema-frontend/e2e/`) drive a real browser against a live Frappe v16 + ERPNext v16 site and confirm results through the API; unit tests cover ranking, filters, counts and the proxy.
 
 | | |
 |---|---|
-| ![Workspace](docs/screenshots/workspace.png) | ![List view](docs/screenshots/list.png) |
+| ![Home](docs/screenshots/home.png) | ![Workspace](docs/screenshots/workspace.png) |
+| ![Connections](docs/screenshots/connections.png) | ![Create Purchase Order dialog](docs/screenshots/dialog.png) |
+| ![Customize Form in the builder](docs/screenshots/builder.png) | ![List view](docs/screenshots/list.png) |
 | ![Stock Ledger report](docs/screenshots/report.png) | ![Print view](docs/screenshots/print.png) |
 
 ![Awesomebar](docs/screenshots/awesomebar.png)
@@ -60,18 +66,13 @@ Details and the full feature audit: [`docs/GAPS.md`](docs/GAPS.md).
 
 ## What's next
 
-**Finish Desk parity** (the ❌ items in [`docs/GAPS.md`](docs/GAPS.md)), most important first:
-- Forms: undo/redo, previous/next document, form tours, success actions, "Not permitted" banners
-- Grid: keyboard navigation, pasting rows from a spreadsheet, per-user column settings
-- Lists: saved and shared filters, row extras (comment counts, assignees, unread), virtualised lists for large tables
-- Views: Map view, Kanban v2, report view group-by with aggregates
-- Builders: Print Format Builder, Web Form and Workflow builders verified against Desk
-- Mobile layouts and a keyboard-only / accessibility pass
+**Finish phase 2** (the ❌ items in [`docs/GAPS.md`](docs/GAPS.md) and [`docs/PHASE2_DESIGN.md`](docs/PHASE2_DESIGN.md)), most important first:
+- Builders: the Workflow builder (save and load), workspace edit mode, server messages in Customize Form, undo in the DocType and print builders, and the remaining field properties (permlevel, precision, link filters)
+- Forms: undo/redo, form tours, a summary card for submitted transactions, mobile tabs and action bar
+- Grid and lists: virtualised rows for large tables, pasting rows from a spreadsheet
+- Reports: print and Excel export from the server, frozen columns for wide reports
 
-**Ship as a Frappe app.** Package Crema as an installable Frappe app: a static Next.js export served by Frappe at `/desk`, with classic Desk kept at `/app` behind a "Use classic Desk" switch. This removes the separate Node server and the proxy routes. The plan is in [`docs/GAPS.md` § 3](docs/GAPS.md). The System Console and web-form submission screens already call `crema.*` server methods that will live in that app.
-
-**Then, UX.** Once behaviour matches Desk, improve on it: faster navigation, better mobile forms, theming
-([`docs/GAPS.md` § 3](docs/GAPS.md)).
+**Phase 3: Crema as the Frappe app.** `bench get-app crema` makes `/desk` Crema, served by Frappe itself (no Node server, no proxy), with classic Desk one click away. A site can then change every screen per role (layouts, buttons, rules, theme) through records in Crema's own tables, without touching Frappe's or ERPNext's code or tables. The plan, with performance and security work: [`docs/PHASE3_PLAN.md`](docs/PHASE3_PLAN.md).
 
 **Beyond Desk.** One desk for several Frappe sites, AI that works inside the user's permissions, and the form engine
 as a React package: [`docs/PLAN.md`](docs/PLAN.md).
@@ -89,11 +90,13 @@ npm run dev                  # http://localhost:3000
 
 Sign in with a user from your Frappe site. `FRAPPE_SITE_NAME` is sent as `X-Frappe-Site-Name`, which a multi-site bench needs.
 
+The learning home, Connect Claude and Crema's tools for Claude need the companion Frappe app `crema` installed on the site (`bench get-app` + `install-app`); everything else works against a plain Frappe / ERPNext site.
+
 ## Tests
 
 ```bash
 cd crema-frontend
-npx tsc --noEmit && npm run lint
+npx tsc --noEmit && npm run lint && npm run test:unit
 BASE=http://localhost:3000 node e2e/run-all.mjs          # every suite against the running app
 BASE=http://localhost:3000 node e2e/permlevel.mjs        # or one suite
 ```
@@ -112,7 +115,7 @@ crema-frontend/          Next.js app
   lib/crema-form/        Field controls, validation, layout
   lib/frappe/            Client, server fetch (CSRF, session), boot parsing, formatting
   e2e/                   Browser suites against a live bench
-docs/                    Feature audit (GAPS.md), parity plan, screenshots
+docs/                    Feature audit (GAPS.md), phase 2 design, phase 3 plan, screenshots
 scripts/                 Demo data seed for an ERPNext site
 ```
 

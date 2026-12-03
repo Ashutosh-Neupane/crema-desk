@@ -2,6 +2,35 @@
 
 Newest entries on top. Each session: append what was done, what's verified, what's next.
 
+## 2026-12-03 — Forms, Connections, security, brand; builder audit
+- PR #78–#83 merged:
+  - Customize Form works; Sales Order → Create → Purchase Order fixed, and dialogs with a table are sized to the screen (about 72%).
+  - Connections:
+    - counts per DocType, amber when some are open;
+    - a count opens exactly those documents, including links held on item rows (Desk's child-table route filters, one row per document);
+    - **+** makes a linked document through `frm.make_new`.
+  - List hooks get `page.fields_dict`, so Module Def's App Name filter fills.
+  - Forms:
+    - read-only values as text on a hairline;
+    - a hairline above each labelled section;
+    - no empty-to-empty activity lines;
+    - three scroll areas (the side column stays in view).
+  - Security:
+    - the BFF proxy reaches only `api/method`, `api/resource` and `api/v2` (checked on the normalised URL);
+    - dialog messages and address displays are sanitised, and the sanitiser drops `<base>`, SVG `<animate>`, `srcdoc` and hidden `javascript:` URLs.
+- Brand: the Crema mark (an espresso cup with a C in its crema) as favicon, app icon, header and sign-in logo.
+- README and screenshots updated (home, Connections, the Create dialog, Customize Form). Phase 3 plan: docs/PHASE3_PLAN.md.
+- Builder audit by three agents (DocType / Customize Form, print and reports, workspace / workflow / dashboards).
+  Top bugs found:
+  - Workflow builder can't save or load.
+  - Customize Form hides server messages.
+  - Print builder: undo leaves a stale selection that Delete then acts on, and standard formats aren't read-only.
+  - Select options that scripts set show as one string.
+  - Two new tabs get the same fieldname; duplicating a field twice gives two `_copy` fields.
+  - `frm.layout.message` is missing.
+  - A 403 sends the user to the login page.
+- Next: fix those, highest first.
+
 ## 2026-12-01 — Phase 2 2c: the home learns
 - Crema now records Route History like Desk's `router_history.js` (lib/navigation/routeHistory.ts).
 - The crema app (pushed to its main) adds `crema.api.home.get_profile`:

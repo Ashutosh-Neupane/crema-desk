@@ -1,5 +1,6 @@
 "use client";
 
+import CremaMark from "@/components/CremaMark";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -435,9 +436,7 @@ function ShellHeader({ apps, onShortcuts }: { apps: NonNullable<DeskNavigation["
           <SidebarToggle />
 
           <Link href="/desk" className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Layout className="h-4 w-4" />
-            </div>
+            <CremaMark className="h-6 w-6 shrink-0" />
             <span className="hidden text-base font-semibold text-foreground sm:inline">Crema</span>
           </Link>
 
