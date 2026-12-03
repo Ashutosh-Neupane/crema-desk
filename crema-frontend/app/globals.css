@@ -825,13 +825,26 @@ a:focus-visible,
   .crema-form-layout { grid-template-columns: minmax(0, 1fr) clamp(13rem, 18vw, 16rem); align-items: start; }
   .crema-form-layout > .crema-form-body { grid-column: 1; grid-row: 1; }
   .crema-form-layout > .crema-form-activity { grid-column: 1; grid-row: 2; }
-  .crema-form-layout > .crema-form-side { grid-column: 2; grid-row: 1 / span 2; }
+  /* the side column is its own scroll area (three in all: navigation, form, side): it stays beside the form under
+     the sticky form header instead of scrolling away and leaving an empty strip, and scrolls by itself when taller */
+  .crema-form-layout > .crema-form-side {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 6.75rem;
+    max-height: calc(100dvh - 7.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+  }
+  .crema-form-layout > .crema-form-side > aside { position: static; }
 }
 /* New layout, wide: Activity docked beside the form (§ 3.4 "form Activity docked at ≥ 1600") */
 @media (min-width: 1600px) {
   :root[data-layout="new"] .crema-form-layout { grid-template-columns: minmax(0, 1fr) clamp(22rem, 24vw, 30rem); grid-template-rows: auto 1fr; }
   :root[data-layout="new"] .crema-form-layout > .crema-form-body { grid-row: 1 / span 2; }
-  :root[data-layout="new"] .crema-form-layout > .crema-form-side { grid-column: 2; grid-row: 1; }
+  :root[data-layout="new"] .crema-form-layout > .crema-form-side { grid-column: 2; grid-row: 1; position: static; max-height: none; overflow: visible; }
   /* the sidebar's cards sit two by two above Activity instead of a tall sticky stack */
   :root[data-layout="new"] .crema-form-side > aside { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   :root[data-layout="new"] .crema-form-side > aside > * { margin: 0; }

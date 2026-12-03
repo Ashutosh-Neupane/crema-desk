@@ -87,7 +87,7 @@ export default function FormSidebar({
     .filter(Boolean);
 
   return (
-    <aside className="space-y-stack text-sm xl:sticky xl:top-28 xl:self-start" aria-label="Document sidebar">
+    <aside className="space-y-stack text-sm" aria-label="Document sidebar">
       <Assignments {...addable("assign")} assignments={(docinfo.assignments ?? []) as AssignmentRow[]} />
       <Attachments {...base} busy={busy === "attach"} attachments={(docinfo.attachments ?? []) as AttachmentRow[]} />
       <Tags {...addable("tag")} tags={tags} />
