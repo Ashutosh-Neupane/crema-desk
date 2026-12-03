@@ -40,7 +40,12 @@ await shot("workspace");
 await open("/desk/sales-order", () => page.getByLabel("List settings").waitFor({ timeout: 90000 }));
 await shot("list");
 
-const so = (await pickSo([["docstatus", "=", 1], demo, ["per_delivered", "<", 100]])) ?? (await pickSo([["docstatus", "=", 1], demo]));
+// ERPNext's demo customers first, in this order (their orders have real items)
+let so;
+for (const c of demo[2]) {
+  so = (await pickSo([["docstatus", "=", 1], ["customer", "=", c], ["per_delivered", "<", 100]])) ?? (await pickSo([["docstatus", "=", 1], ["customer", "=", c]]));
+  if (so) break;
+}
 if (so) {
   const url = `/desk/sales-order/${encodeURIComponent(so)}`;
   await open(url, () => page.getByRole("region", { name: "Activity" }).waitFor({ timeout: 90000 }));
