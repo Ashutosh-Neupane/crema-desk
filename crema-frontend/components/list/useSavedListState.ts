@@ -37,7 +37,7 @@ export function useSavedListState({
   meta: DocTypeMeta | undefined;
   settings: ListSettings;
 }) {
-  const urlState = useListFilters(doctype, titleFieldOf(meta));
+  const urlState = useListFilters(doctype, titleFieldOf(meta), meta);
   const { filters, setFilters } = urlState;
   // not cached, so a revisit re-reads it
   const usQuery = useQuery({
@@ -67,7 +67,7 @@ export function useSavedListState({
     if (restored) applyRestored(restored);
   }, [restored]);
   // the restored filters must reach the URL before the list loads
-  const stateReady = !!restored && !(restored.apply && filters === restored.from);
+  const stateReady = !!restored && !(restored.apply && filters === restored.from) && urlState.filtersResolved;
 
   const [sortState, setSort] = useState<Sort | null>(null);
   const sort = sortState ?? (restored ? savedSortOf(restored.saved) : null) ?? defaultSortOf(meta);

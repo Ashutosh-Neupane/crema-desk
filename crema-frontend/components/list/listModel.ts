@@ -27,7 +27,7 @@ const SORTABLE_TYPES = new Set([
 ]);
 const STANDARD_FILTER_TYPES = new Set(["Link", "Select", "Data", "Date", "Check"]);
 const RESERVED_PARAMS = new Set(["filters", "view", "sort", "q"]);
-const STD_FIELDS = new Set([
+export const STD_FIELDS = new Set([
   "name",
   "owner",
   "creation",
@@ -61,11 +61,13 @@ export const docHref = (doctype: string, name: string) => `${doctypeUrl(doctype)
 export const newDocHref = (doctype: string) => `${doctypeUrl(doctype)}/new`;
 
 /** the list URL for a set of filters: simple equality filters read nicely (?status=Draft), others go in ?filters= */
-export function listUrl(pathname: string, next: Filter[], search: string, view: string | null) {
+/** filters → the list URL: a parent "=" filter as ?field=value, the rest (other operators, child-table filters) in ?filters= */
+export function listUrl(pathname: string, next: Filter[], search: string, view: string | null, doctype?: string) {
   const sp = new URLSearchParams();
   const complex: Filter[] = [];
   for (const f of next) {
     if (
+      (!doctype || f[0] === doctype) &&
       f[2] === "=" &&
       (typeof f[3] === "string" || typeof f[3] === "number") &&
       !sp.has(f[1]) &&

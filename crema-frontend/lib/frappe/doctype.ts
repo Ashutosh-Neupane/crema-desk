@@ -63,6 +63,12 @@ export function primeDoctypeMetaCache(metas: DocTypeMeta[]): void {
   for (const m of metas) if (m?.name) metaCache.set(m.name, { meta: m, at });
 }
 
+/** a meta already loaded (a getdoctype response carries the child tables' too), or undefined */
+export function cachedDoctypeMeta(doctype: string): DocTypeMeta | undefined {
+  const hit = metaCache.get(doctype);
+  return hit && Date.now() - hit.at < META_TTL_MS ? hit.meta : undefined;
+}
+
 export function clearDoctypeMetaCache(doctype?: string): void {
   if (doctype) metaCache.delete(doctype);
   else metaCache.clear();
