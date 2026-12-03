@@ -34,6 +34,9 @@ if (opened) {
   check(n > 0 && ticked === n, `dialog opened with ${ticked} of ${n} items ticked`);
   await boxes.first().uncheck();
   check(!(await boxes.first().isChecked()), "an item can be unticked");
+  const vw = page.viewportSize()?.width ?? 1440;
+  const w = (await dialog.boundingBox())?.width ?? 0;
+  check(w >= vw * 0.6 && w <= vw * 0.97, `the dialog is ${Math.round((w / vw) * 100)}% of the screen wide`);
   if (process.env.OUT) await page.screenshot({ path: `${process.env.OUT}/so2po-dialog.png` });
   await page.keyboard.press("Escape");
 } else check(false, "the Purchase Order dialog opened");
