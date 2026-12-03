@@ -3,7 +3,8 @@
  * as Desk builds it in list/base_list.js + list/list_view.js + ui/page.js — the parts apps use:
  *   page.add_action_item / add_menu_item / add_inner_button (+ group) / set_indicator / clear_indicator / set_title,
  *   get_checked_items(only_docnames), call_for_selected_items(method, args), clear_checked_items, refresh,
- *   filter_area.add / remove / clear / get / exists, get_filter_value, doctype, meta, data, filters, settings.
+ *   filter_area.add / remove / clear / get / exists, get_filter_value, doctype, meta, data, filters, settings,
+ *   page.fields_dict (the standard filters: df, set_options, get_value, set_value, refresh).
  * Buttons go into a small store the list view renders (Actions menu, settings menu, toolbar).
  */
 import { toast } from "sonner";
@@ -23,6 +24,8 @@ export interface PageState {
   inner: PageItem[];
   indicator: { label: string; color: string } | null;
   title: string | null;
+  /** Select options a hook set on a standard filter (page.fields_dict.<f>.df.options + set_options()) */
+  options: Record<string, string>;
 }
 
 export interface ListviewHost {
@@ -35,7 +38,16 @@ export interface ListviewHost {
 }
 
 const plain = (label: unknown) => String(label ?? "").replace(/<[^>]*>/g, "").trim();
-const emptyState = (): PageState => ({ actions: [], menu: [], inner: [], indicator: null, title: null });
+const emptyState = (): PageState => ({ actions: [], menu: [], inner: [], indicator: null, title: null, options: {} });
+
+/** a Select's options as Desk accepts them (a "\n" string, or an array of values / {value, label}) → "\n" string */
+export function selectOptions(options: unknown): string {
+  if (Array.isArray(options))
+    return options
+      .map((o) => (o && typeof o === "object" ? String((o as { value?: unknown }).value ?? "") : String(o ?? "")))
+      .join("\n");
+  return String(options ?? "");
+}
 
 /** an app hook that throws must not take the list down (Desk logs it and carries on) */
 export function runHook(settings: Record<string, unknown> | undefined, name: string, ...args: unknown[]) {
@@ -89,6 +101,40 @@ export function createListview(doctype: string, meta: DocTypeMeta, settings: Rec
     },
   };
 
+  const filterValue = (fieldname: string) => {
+    const f = host.filters().find((x) => x[1] === fieldname);
+    if (!f) return undefined;
+    if (f[2] === "like") return String(f[3] ?? "").replace(/^%?|%$/g, "");
+    if (f[2] === "not set") return null;
+    return f[3];
+  };
+
+  /** ui/page.js add_field: the list's standard filter controls, as list_view.js makes them from in_standard_filter */
+  const fields_dict: Record<string, unknown> = {};
+  for (const field of meta.fields ?? []) {
+    if (!field.in_standard_filter) continue;
+    const fieldname = field.fieldname;
+    const df = { ...field };
+    fields_dict[fieldname] = {
+      df,
+      set_options: (options?: unknown) => {
+        if (options !== undefined) df.options = options as typeof df.options;
+        state = { ...state, options: { ...state.options, [fieldname]: selectOptions(df.options) } };
+        emit();
+      },
+      refresh: () => {
+        state = { ...state, options: { ...state.options, [fieldname]: selectOptions(df.options) } };
+        emit();
+      },
+      get_value: () => filterValue(fieldname) ?? "",
+      set_value: (value: unknown) => {
+        const rest = host.filters().filter((f) => f[1] !== fieldname);
+        host.setFilters(value === "" || value == null ? rest : [...rest, [doctype, fieldname, "=", value] as Filter]);
+        return Promise.resolve();
+      },
+    };
+  }
+
   const listview = {
     doctype,
     meta,
@@ -101,6 +147,7 @@ export function createListview(doctype: string, meta: DocTypeMeta, settings: Rec
     },
     filter_area,
     page: {
+      fields_dict,
       add_action_item: (label: unknown, click: () => unknown) => put("actions", { label: plain(label), action: click }),
       add_menu_item: (label: unknown, click: () => unknown) => put("menu", { label: plain(label), action: click }),
       add_inner_button: (label: unknown, action: () => unknown, group?: unknown) => put("inner", { label: plain(label), action, group: group ? plain(group) : undefined }),
@@ -142,13 +189,7 @@ export function createListview(doctype: string, meta: DocTypeMeta, settings: Rec
       }
     },
     /** base_list.js get_filter_value */
-    get_filter_value: (fieldname: string) => {
-      const f = host.filters().find((x) => x[1] === fieldname);
-      if (!f) return undefined;
-      if (f[2] === "like") return String(f[3] ?? "").replace(/^%?|%$/g, "");
-      if (f[2] === "not set") return null;
-      return f[3];
-    },
+    get_filter_value: filterValue,
     refresh: () => host.refresh(),
   };
 
