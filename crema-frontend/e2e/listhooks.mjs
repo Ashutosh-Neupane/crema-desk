@@ -71,10 +71,11 @@ check(page.url().includes(`/task/${tasks[0]}`), "row button opened the Task");
 
 step("tree DocType list keeps ?view=list and both kinds of URL filter");
 await page.goto(`${BASE}/desk/task?view=list&status=Open&filters=${q([["Task", "priority", "!=", "Urgent"]])}`, { waitUntil: "domcontentloaded" });
-await page.getByRole("button", { name: /Remove .*Status/ }).waitFor({ timeout: 60000 }).catch(() => {});
+await page.getByRole("button", { name: /Remove .*Priority/ }).waitFor({ timeout: 60000 }).catch(() => {});
 await page.waitForTimeout(1500);
 check(page.url().includes("view=list") && !page.url().includes("/view/tree"), "still the list (view=list kept)");
-check((await page.getByRole("button", { name: /Remove .*Status/ }).count()) === 1 && (await page.getByRole("button", { name: /Remove .*Priority/ }).count()) === 1, "status = Open and priority != Urgent both applied");
+// Status is a standard filter, shown inline (its select), not as a chip
+check((await page.getByLabel("Status").first().inputValue()) === "Open" && (await page.getByRole("button", { name: /Remove .*Priority/ }).count()) === 1, "status = Open and priority != Urgent both applied");
 
 step("custom DocType: List client script");
 let r = await post("frappe.client.insert", { doc: { doctype: "DocType", name: DT, module: "Custom", custom: 1, autoname: "field:title", title_field: "title",
