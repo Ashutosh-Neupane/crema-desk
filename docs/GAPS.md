@@ -844,6 +844,8 @@ Goal: performance ≥ 95 and accessibility 100 on every page, desktop and phone.
 ## 4. Phase 3 — Crema as a Frappe custom app
 
 Target: `bench get-app crema && bench --site X install-app crema` → `/desk` is Crema.
+The full plan (customisation layers without core changes, PR order, performance, security, UI/UX) is in
+[PHASE3_PLAN.md](PHASE3_PLAN.md).
 
 1. **App skeleton**: `crema/` python package, `hooks.py` with `website_route_rules` mapping `/desk/<path:app_path>`
    to the built SPA shell; built assets in `crema/public/`.
