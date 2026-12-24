@@ -92,6 +92,8 @@ Sign in with a user from your Frappe site. `FRAPPE_SITE_NAME` is sent as `X-Frap
 
 The learning home, Connect Claude and Crema's tools for Claude need the companion Frappe app `crema` installed on the site (`bench get-app` + `install-app`); everything else works against a plain Frappe / ERPNext site.
 
+**In production, one server:** nginx serves Crema and Frappe on one domain. Every page is Crema, Frappe keeps its API, files, realtime and its own Desk pages, and Claude's Connect flow signs in through Crema. See [`docs/DEPLOY.md`](docs/DEPLOY.md) and [`deploy/nginx/crema.conf`](deploy/nginx/crema.conf).
+
 ## Tests
 
 ```bash

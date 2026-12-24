@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/frappe/auth";
 import { useDeskContext } from "@/lib/hooks/useDeskContext";
 import { useUIStore } from "@/lib/stores/ui.store";
 import { useNavigation } from "@/lib/hooks/useNavigation";
+import FrappeHistory from "@/components/views/FrappeHistory";
 import AskClaude from "@/components/ai/AskClaude";
 import { useStaleBuildListener } from "@/lib/ui/staleBuild";
 import CommandPalette from "@/components/CommandPalette";
@@ -527,6 +528,7 @@ export default function CremaShell({ children }: { children: React.ReactNode }) 
           </div>
         </main>
         <AskClaude />
+        <FrappeHistory />
         <RouteHistoryRecorder />
         <DialogHost />
         <MultiSelectHost />
