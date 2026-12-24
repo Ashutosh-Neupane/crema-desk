@@ -9,7 +9,12 @@ import type { DeskRouteRegistry } from "@/lib/navigation/deskRoute";
 export function registryFromBoot(boot: DeskBoot): DeskRouteRegistry {
   const user = (boot.user ?? {}) as { can_read?: string[] };
   const pages = ((boot.workspaces as { pages?: Array<{ name: string }> } | undefined)?.pages ?? []).map((p) => p.name);
-  return { doctypes: user.can_read ?? [], workspaces: pages, shells: Object.keys(boot.module_sidebars ?? {}) };
+  return {
+    doctypes: user.can_read ?? [],
+    workspaces: pages,
+    shells: Object.keys(boot.module_sidebars ?? {}),
+    pages: Object.keys((boot.page_info as Record<string, unknown> | undefined) ?? {}),
+  };
 }
 
 // Small per-session copy for the request proxy, which resolves every Desk URL: the boot itself is re-read every 30 s

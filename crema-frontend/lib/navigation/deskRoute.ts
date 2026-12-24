@@ -7,9 +7,9 @@
  * `options` are Desk's frappe.route_options; they become ?field=value, which lists read as filters and new
  * forms apply as initial values (DocForm route options).
  */
-import { deskSlug, docUrl, doctypeUrl, newDocUrl, reportUrl, workspaceUrl } from "./deskUrl";
+import { deskSlug, docUrl, doctypeUrl, newDocUrl, reportUrl, workspaceUrl } from "./deskUrl.ts";
 
-export { deskSlug } from "./deskUrl";
+export { deskSlug } from "./deskUrl.ts";
 
 const enc = encodeURIComponent;
 
@@ -80,6 +80,8 @@ export interface DeskRouteRegistry {
   workspaces: string[];
   /** keys of boot.module_sidebars */
   shells: string[];
+  /** keys of boot.page_info: the Desk Pages this user may open (`point-of-sale`) */
+  pages?: string[];
 }
 
 const PRIVATE_WS = /^(.*)-([^\s@-]+@[^\s@]+)$/;
@@ -107,8 +109,11 @@ export function resolveDeskPath(path: string, reg: DeskRouteRegistry, search = "
   const workspaces = new Map(reg.workspaces.map((w) => [deskSlug(w), w]));
   const doctypes = new Map(reg.doctypes.map((d) => [deskSlug(d), d]));
   const shells = new Set(reg.shells.map(shellSlug));
-  const names = (s: string) => workspaces.has(s) || doctypes.has(s) || STANDARD.has(s);
-  // `/desk/stock/item` = Item in the Stock shell; the shell only comes off when what follows names something
+  const pages = new Set(reg.pages ?? []);
+  // Desk router.segment_kind: a workspace, a doctype, a Page or a standard route
+  const names = (s: string) => workspaces.has(s) || doctypes.has(s) || pages.has(s) || STANDARD.has(s);
+  // `/desk/stock/item` = Item in the Stock shell, `/desk/selling/point-of-sale` = that Page in the Selling shell;
+  // the shell only comes off when what follows names something
   if (segs.length > 1 && shells.has(segs[0]) && names(segs[1])) segs.shift();
   const [first, ...rest] = segs;
   const enc = encodeURIComponent;
