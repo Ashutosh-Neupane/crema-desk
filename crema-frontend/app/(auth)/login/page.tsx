@@ -4,9 +4,10 @@
  * redirect, so the form never flashes before navigating away).
  */
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { frappeServerFetch } from "@/lib/frappe/server";
+import { loginTarget } from "@/lib/navigation/loginRedirect";
 import { LoginClient } from "./LoginClient";
 
 export const metadata: Metadata = {
@@ -29,7 +30,11 @@ async function hasLiveSession(): Promise<boolean> {
   }
 }
 
-export default async function LoginPage() {
-  if (await hasLiveSession()) redirect("/desk");
+export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  if (await hasLiveSession()) {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(await searchParams)) if (typeof v === "string") params.set(k, v);
+    redirect(loginTarget(params, (await headers()).get("host") ?? "").path);
+  }
   return <LoginClient />;
 }
