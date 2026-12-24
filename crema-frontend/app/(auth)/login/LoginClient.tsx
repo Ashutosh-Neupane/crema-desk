@@ -9,6 +9,7 @@ import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { Command, Eye, EyeOff, Loader2, Sparkles, Workflow } from "lucide-react";
 import { useAuth } from "@/lib/frappe/auth";
+import { loginTarget } from "@/lib/navigation/loginRedirect";
 
 const noopSubscribe = () => () => {};
 
@@ -86,7 +87,10 @@ export function LoginClient() {
     const pwd = (form.elements.namedItem("pwd") as HTMLInputElement).value;
     try {
       await login(usr, pwd);
-      router.push("/desk");
+      // back to where the sign-in was asked for: a Crema screen, or a flow Frappe serves (Claude's OAuth consent)
+      const to = loginTarget(new URLSearchParams(window.location.search), window.location.host);
+      if (to.crema) router.push(to.path);
+      else window.location.assign(to.path);
     } catch (err: unknown) {
       const e = err as { message?: string };
       setError(signInError(e?.message));

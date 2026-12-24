@@ -4,6 +4,10 @@
  * Legacy page host, client side (docs/GAPS.md L4). Frames Frappe's own page from /app/<route> (same origin,
  * see app/app/[[...path]]/route.ts), mirrors its title, and turns Form/List/Report navigation inside the page
  * into Crema routes so records open in Crema's native views. The frame follows Crema's light / dark theme.
+ *
+ * On one server (deploy/nginx/crema.conf, NEXT_PUBLIC_FRAPPE_SAME_ORIGIN=1) there is no frame: nginx serves Frappe's
+ * page at /app/<route> itself, the page opens there, and the crema Frappe app's desk script (crema_desk.js) brings every
+ * Form, List, Report or Workspace the user goes to next back to Crema.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -32,7 +36,25 @@ function syncTheme(frame: HTMLIFrameElement | null): () => void {
   };
 }
 
-export default function LegacyPage({
+export const FRAPPE_SAME_ORIGIN = process.env.NEXT_PUBLIC_FRAPPE_SAME_ORIGIN === "1";
+
+/** one server: Frappe serves the page; open it there (replace, so Back returns to the Crema screen before it) */
+function OpenInFrappe({ route }: { route: string }) {
+  useEffect(() => {
+    window.location.replace(`/app/${route}${window.location.search}${window.location.hash}`);
+  }, [route]);
+  return (
+    <div className="flex h-[calc(100vh-3rem)] items-center justify-center gap-2 text-sm text-zinc-500">
+      <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Opening the Frappe page…
+    </div>
+  );
+}
+
+export default function LegacyPage(props: { route: string; header?: ReactNode; frameCss?: string }) {
+  return FRAPPE_SAME_ORIGIN ? <OpenInFrappe route={props.route} /> : <FramedPage {...props} />;
+}
+
+function FramedPage({
   route,
   header,
   frameCss,
