@@ -155,7 +155,8 @@ export function GridTable({
           {cols.map((c) => (
             <div key={c.fieldname} data-fieldname={c.fieldname} className={`truncate px-2 py-2 ${NUMERIC.has(c.fieldtype) ? "text-right" : c.fieldtype === "Check" ? "text-center" : ""}`} title={c.label ?? undefined}>
               {c.label}
-              {!!(ov(c)?.reqd ?? c.reqd) && <span aria-hidden="true" className="ml-0.5 text-red-500">*</span>}
+              {/* no asterisk on a grid that can't be edited (submitted; critique F25) */}
+              {!readOnly && !!(ov(c)?.reqd ?? c.reqd) && <span aria-hidden="true" className="ml-0.5 text-red-500">*</span>}
             </div>
           ))}
           <div className="flex justify-center">

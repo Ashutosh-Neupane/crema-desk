@@ -1,8 +1,9 @@
 "use client";
 
 /** Query report grid: search / tree / column toolbar, sortable head, tree rows, totals footer (Desk: DataTable in query_report.js). */
-import { ChevronDown, ChevronRight, Loader2, Search, Settings2 } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, ChevronDown, ChevronRight, Loader2, Search, Settings2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { useScrollEdges } from "@/lib/ui/useScrollEdges";
 import { NUMERIC, type ReportColumn, type ReportRow } from "@/lib/report/columns";
 import { PAGE, type RunResult } from "./queryReportTypes";
 import type { ReportTableState, TableRow } from "./useReportTable";
@@ -133,14 +134,40 @@ function TotalsRow({ total, columns, render }: { total: ReportRow; columns: Repo
   );
 }
 
+/** a wide table says there is more to the right (a fade and a "More columns" button) instead of hiding the amounts */
+function ScrollCue({ box }: { box: React.RefObject<HTMLDivElement | null> }) {
+  const edges = useScrollEdges(box);
+  const fade = "pointer-events-none absolute inset-y-0 z-20 w-10 from-white to-transparent dark:from-zinc-900";
+  return (
+    <>
+      {edges.left && <div aria-hidden className={`${fade} left-0 bg-gradient-to-r`} />}
+      {edges.right && (
+        <>
+          <div aria-hidden className={`${fade} right-0 bg-gradient-to-l`} />
+          <button
+            type="button"
+            onClick={() => box.current?.scrollBy({ left: box.current.clientWidth * 0.8, behavior: "smooth" })}
+            className="absolute right-2 top-1.5 z-30 inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-xs text-zinc-700 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          >
+            More columns <ArrowRight className="h-3 w-3" aria-hidden />
+          </button>
+        </>
+      )}
+    </>
+  );
+}
+
 function ReportGrid({ t, render, onTableClick }: { t: ReportTableState; render: CellRenderer; onTableClick: (e: React.MouseEvent) => void }) {
   const remaining = t.rows.length - t.limit;
+  const box = useRef<HTMLDivElement>(null);
   // links rendered by report formatters (HTML strings) are focusable <a>s, so Enter on them already
   // fires this delegated click; the wrapper itself needs no keyboard handler or role
   /* eslint-disable jsx-a11y/click-events-have-key-events */
   return (
-    // react-doctor-disable-next-line react-doctor/click-events-have-key-events, react-doctor/no-static-element-interactions -- delegated click for formatter-rendered links
-    <div className="max-h-[70vh] overflow-auto" onClick={onTableClick}>
+    <div className="relative">
+    <ScrollCue box={box} />
+    {/* react-doctor-disable-next-line react-doctor/click-events-have-key-events, react-doctor/no-static-element-interactions -- delegated click for formatter-rendered links */}
+    <div ref={box} className="max-h-[70vh] overflow-auto" onClick={onTableClick}>
       <table className="w-full border-collapse text-sm">
         <thead className="sticky top-0 z-10 bg-zinc-50 dark:bg-zinc-900">
           <tr>
@@ -164,6 +191,7 @@ function ReportGrid({ t, render, onTableClick }: { t: ReportTableState; render: 
           </button>
         </div>
       )}
+    </div>
     </div>
   );
   /* eslint-enable jsx-a11y/click-events-have-key-events */

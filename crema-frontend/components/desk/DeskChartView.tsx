@@ -25,7 +25,7 @@ import {
   YAxis,
 } from "recharts";
 import type { ChartResult } from "@/lib/hooks/useDashboardChart";
-import { formatCompact, formatValue } from "@/lib/utils/formatNumber";
+import { formatCompact, formatMoney, formatValue } from "@/lib/utils/formatNumber";
 
 const SERIES = Array.from({ length: 8 }, (_, i) => `var(--series-${i + 1})`);
 
@@ -70,12 +70,15 @@ function ChartTooltip({
 export default function DeskChartView({
   data,
   height = 260,
-  currency,
+  currency: pageCurrency,
 }: {
   data: ChartResult;
   height?: number;
   currency?: string | null;
 }) {
+  // the chart's own currency (Dashboard Chart) unless the page gives one (a report's company currency)
+  const currency = pageCurrency ?? data.currency;
+  const money = data.fieldtype === "Currency";
   const rows = useMemo(
     () =>
       data.labels.map((label, i) => {
@@ -104,20 +107,23 @@ export default function DeskChartView({
     const values = data.labels.map((_, i) => data.datasets.reduce((sum, d) => sum + (Number(d.values[i]) || 0), 0));
     const slices = data.labels.map((l, i) => ({ name: l, value: values[i] ?? 0 })).filter((s) => s.value > 0); // a slice can't be negative
     const total = slices.reduce((a, s) => a + s.value, 0);
-    if (type === "percentage") {
+    // two slices or fewer read better as one split bar than as a ring (critique F27)
+    if (type === "percentage" || slices.length <= 2) {
       return (
-        <div className="flex flex-col justify-center gap-3" style={{ minHeight: height / 2 }}>
+        <div data-chart="split" className="flex flex-col justify-center gap-3" style={{ minHeight: height / 2 }}>
           <div className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full">
             {slices.map((s, i) => (
               <div key={s.name} title={`${s.name}: ${formatValue(s.value, data.fieldtype, currency)}`} style={{ width: `${(s.value / total) * 100}%`, background: SERIES[i % 8] }} />
             ))}
           </div>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:grid-cols-3">
+          {/* each share sits right after its label, so the eye doesn't travel across a column (critique F28) */}
+          <ul className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs">
             {slices.map((s, i) => (
-              <li key={s.name} className="flex items-center gap-2 text-muted-foreground">
+              <li key={s.name} className="flex min-w-0 max-w-full items-center gap-1.5 text-muted-foreground">
                 <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SERIES[i % 8] }} />
                 <span className="truncate">{s.name}</span>
-                <span className="ml-auto tabular-nums text-zinc-900 dark:text-zinc-100">{Math.round((s.value / total) * 100)}%</span>
+                <span className="shrink-0 font-medium tabular-nums text-zinc-900 dark:text-zinc-100">{Math.round((s.value / total) * 100)}%</span>
+                {money && <span className="shrink-0 tabular-nums">· {formatMoney(s.value, currency)}</span>}
               </li>
             ))}
           </ul>
@@ -141,7 +147,7 @@ export default function DeskChartView({
             <li key={s.name} className="flex items-center gap-2 text-muted-foreground">
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SERIES[i % 8] }} />
               <span className="truncate">{s.name}</span>
-              <span className="ml-auto pl-2 tabular-nums text-zinc-900 dark:text-zinc-100">{formatCompact(s.value)}</span>
+              <span className="ml-auto pl-2 tabular-nums text-zinc-900 dark:text-zinc-100">{money ? formatMoney(s.value, currency) : formatCompact(s.value)}</span>
             </li>
           ))}
         </ul>
@@ -153,7 +159,7 @@ export default function DeskChartView({
     <>
       <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
       <XAxis dataKey="label" {...axisProps} minTickGap={24} tickMargin={8} />
-      <YAxis {...axisProps} width={48} tickFormatter={(v: number) => formatCompact(v)} />
+      <YAxis {...axisProps} width={money ? 64 : 48} tickFormatter={(v: number) => (money ? formatMoney(v, currency) : formatCompact(v))} />
       <Tooltip cursor={{ stroke: "var(--chart-axis)", strokeDasharray: "3 3", fill: "transparent" }} content={<ChartTooltip fieldtype={data.fieldtype} currency={currency} />} />
       {multi && <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: "var(--chart-text)" }} />}
     </>

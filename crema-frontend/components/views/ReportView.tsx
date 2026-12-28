@@ -94,7 +94,7 @@ export default function ReportView({ doctype, reportName }: { doctype: string; r
   const patch = (p: Partial<ReportSettings>) => update(p);
 
   return (
-    <div className="space-y-3 p-4">
+    <div className="space-y-3 py-4">
       <ReportViewHeader
         doctype={doctype}
         meta={meta}

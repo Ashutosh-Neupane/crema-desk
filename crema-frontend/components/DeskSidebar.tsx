@@ -21,7 +21,7 @@ import {
 } from "@/components/shadcn/dropdown-menu";
 import type { DeskNavigation, NavLinkItem, NavSection } from "@/lib/navigation";
 import { isCremaRoute } from "@/lib/navigation";
-import { moduleForPath, sectionLinks } from "@/lib/navigation/apps";
+import { defaultModule, moduleForPath, sectionLinks } from "@/lib/navigation/apps";
 import type { InstalledApp } from "@/lib/frappe/types";
 import AppLogo from "@/components/AppLogo";
 
@@ -69,6 +69,14 @@ function isActive(pathname: string, href: string): boolean {
   const path = decodeURIComponent(pathname);
   const target = decodeURIComponent(href.split("?")[0]);
   return path === target || path.startsWith(target + "/");
+}
+
+/**
+ * A module's link to its own workspace is named "Home" in Desk's sidebar; highlighted, that reads as the desk's home
+ * page, so it carries the workspace's name instead (critique F35)
+ */
+function workspaceLink(item: NavLinkItem, section: NavSection): NavLinkItem {
+  return item.label === "Home" && section.href && item.href === section.href ? { ...item, label: section.label } : item;
 }
 
 const APP_TITLES: Record<string, string> = { frappe: "Framework", erpnext: "ERPNext" };
@@ -171,7 +179,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
   // Route decides first; an explicit pick from the switcher holds until the route says otherwise
   const routeModule = moduleForPath(sections, pathname, navigation.canonical);
   const active =
-    routeModule ?? sections.find((s) => s.id === picked) ?? modules[0] ?? sections[0];
+    routeModule ?? sections.find((s) => s.id === picked) ?? defaultModule(sections) ?? sections[0];
 
   if (!active) return null;
 
@@ -232,7 +240,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
       <nav className="flex-1 overflow-y-auto px-2 pb-4">
         <div className="flex flex-col gap-px">
           {active.items.map((i) =>
-            i.type === "link" ? <SidebarLink key={i.href + i.label} item={i} /> : <SidebarGroup key={i.id} group={i} />,
+            i.type === "link" ? <SidebarLink key={i.href + i.label} item={workspaceLink(i, active)} /> : <SidebarGroup key={i.id} group={i} />,
           )}
         </div>
       </nav>

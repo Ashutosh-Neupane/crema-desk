@@ -28,6 +28,8 @@ interface ChartDoc {
   report_name?: string;
   use_report_chart?: 0 | 1;
   x_field?: string;
+  /** Dashboard Chart's Currency: a Sum / Average of money (Desk chart_widget formats it with format_currency) */
+  currency?: string;
   y_axis?: Array<{ y_field: string; color?: string }>;
   source?: string;
   color?: string;
@@ -151,6 +153,9 @@ export async function GET(req: NextRequest) {
       };
     }
 
+    // money charts say so, so the card, axis and tooltip use the money format (critique F4)
+    const fieldtype = series.fieldtype ?? (chart.currency ? "Currency" : undefined);
+    const currency = chart.currency || (fieldtype === "Currency" ? (ctx.defaults.currency as string | undefined) : undefined) || null;
     return NextResponse.json({
       name,
       chart_type: chart.chart_type,
@@ -159,6 +164,8 @@ export async function GET(req: NextRequest) {
       time_interval: interval,
       time_series: !["Report", "Custom", "Group By"].includes(chart.chart_type),
       ...series,
+      fieldtype,
+      currency,
     });
   } catch (err) {
     const message = err instanceof FrappeError || err instanceof Error ? err.message : "Failed to load chart";

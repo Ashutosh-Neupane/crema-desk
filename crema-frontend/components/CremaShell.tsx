@@ -35,7 +35,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/shadcn/dropdown-menu";
 import { isCremaRoute, type DeskNavigation, type NavSection } from "@/lib/navigation";
-import { moduleForPath, toDeskRoute } from "@/lib/navigation/apps";
+import { moduleForPath, toDeskRoute, defaultModule } from "@/lib/navigation/apps";
 import { useNewLayout } from "@/lib/ui/newLayout";
 import {
   Moon,
@@ -381,8 +381,8 @@ function AppSwitcher({ apps, sections, canonical }: { apps: NonNullable<DeskNavi
   const router = useRouter();
   const pathname = usePathname();
   const listed = apps.some((a) => a.on_apps_screen !== undefined) ? apps.filter((a) => a.on_apps_screen) : apps;
-  // the app of the module the sidebar shows: the route's, else its first module (DeskSidebar's fallback)
-  const currentApp = (moduleForPath(sections, pathname, canonical) ?? sections.find((s) => s.id.startsWith("module:")))?.app;
+  // the app of the module the sidebar shows: the route's, else the sidebar's default (defaultModule)
+  const currentApp = (moduleForPath(sections, pathname, canonical) ?? defaultModule(sections))?.app;
   const current = apps.find((a) => a.app_name === currentApp) ?? listed[0];
   const openApp = (route?: string) => {
     const to = route || "/desk";

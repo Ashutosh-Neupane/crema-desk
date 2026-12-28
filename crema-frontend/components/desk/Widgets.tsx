@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import DeskChart from "@/components/desk/DeskChart";
 import { useDashboardChart, useNumberCard, type NumberCardResult } from "@/lib/hooks/useDashboardChart";
-import { formatCompact, formatValue } from "@/lib/utils/formatNumber";
+import { formatCompact, formatMoney, formatValue } from "@/lib/utils/formatNumber";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
 
 const TIMESPANS = ["Last Week", "Last Month", "Last Quarter", "Last Year"];
@@ -75,7 +75,7 @@ export function ChartCard({ name, label, height = 240, className }: { name: stri
 function NumberCardValue({ data }: { data?: NumberCardResult }) {
   const value = data?.value;
   let shown = "–";
-  if (value != null) shown = data?.fieldtype === "Currency" ? `${data.currency ?? ""} ${formatCompact(value)}`.trim() : formatCompact(value);
+  if (value != null) shown = data?.fieldtype === "Currency" ? formatMoney(value, data.currency) : formatCompact(value);
   return (
     <span
       className="text-2xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50"
@@ -108,7 +108,8 @@ function NumberCardBody({ data, isLoading, error }: { data?: NumberCardResult; i
   return (
     <div className="mt-1.5 flex items-baseline gap-2">
       <NumberCardValue data={data} />
-      {data?.change != null && <NumberCardChange change={data.change} interval={data.interval} />}
+      {/* no prior figure (null) or no movement (0.0%) says nothing: the trend is left out (critique F27) */}
+      {data?.change != null && Math.abs(data.change) >= 0.05 && <NumberCardChange change={data.change} interval={data.interval} />}
     </div>
   );
 }

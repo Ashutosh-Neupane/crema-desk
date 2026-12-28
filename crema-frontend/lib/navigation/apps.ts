@@ -97,3 +97,12 @@ export function moduleForPath(sections: NavSection[], pathname: string, canonica
   }
   return shell ? sections.find((s) => s.id === `module:${shell.name}`) : undefined;
 }
+
+/**
+ * The module the sidebar shows when the route names none (the desk home, a page no workspace links to): the first
+ * business module (an app's), not a framework one like Build (critique F40).
+ */
+export function defaultModule(sections: NavSection[]): NavSection | undefined {
+  const modules = sections.filter((s) => s.id.startsWith("module:"));
+  return modules.find((m) => m.app && m.app !== "frappe" && (m.href || sectionLinks(m).length)) ?? modules[0];
+}
