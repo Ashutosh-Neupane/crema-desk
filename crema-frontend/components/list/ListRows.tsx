@@ -277,7 +277,7 @@ const FieldCell = memo(function FieldCell({ r, f, c }: { r: Row; f: DocField; c:
     );
   return (
     <td
-      className={`max-w-[16rem] truncate whitespace-nowrap px-3 py-2.5 text-zinc-700 dark:text-zinc-300 ${NUMERIC_TYPES.has(f.fieldtype) ? "text-right tabular-nums" : ""}`}
+      className={`max-w-[16rem] truncate whitespace-nowrap px-3 py-[var(--density-pad-y)] text-zinc-700 dark:text-zinc-300 ${NUMERIC_TYPES.has(f.fieldtype) ? "text-right tabular-nums" : ""}`}
     >
       {body}
     </td>
@@ -330,24 +330,25 @@ const TableRow = memo(function TableRow({
       tabIndex={-1}
       className={`group cursor-pointer border-b border-zinc-100 outline-none last:border-0 hover:bg-zinc-50 focus-visible:bg-[var(--surface-selected)] focus-visible:shadow-[inset_3px_0_0_var(--focus-color)] dark:border-zinc-800/70 dark:hover:bg-zinc-800/40 ${active ? "bg-[var(--surface-selected)] shadow-[inset_3px_0_0_var(--focus-color)]" : checked ? "bg-zinc-50 dark:bg-zinc-800/40" : ""}`}
     >
-      <td className="px-3 py-2.5">
+      <td className="px-3 py-[var(--density-pad-y)]">
         <SelectRow name={r.name} checked={checked} onToggle={onToggle} />
       </td>
-      <td className="max-w-[18rem] px-3 py-2.5">
-        <Link
-          href={href}
-          onClick={onTitleClick}
-          data-unread={unread || undefined}
-          className={`block truncate text-zinc-900 hover:underline dark:text-zinc-100 ${unread ? "font-bold" : "font-medium"}`}
-        >
-          {subject}
-        </Link>
-        {subject !== r.name && showName && (
-          <span className="block truncate text-xs text-zinc-500">{r.name}</span>
-        )}
+      {/* title and ID on one line, so a screen holds Desk's number of rows */}
+      <td className="max-w-[22rem] px-3 py-[var(--density-pad-y)]">
+        <span className="flex min-w-0 items-baseline gap-2">
+          <Link
+            href={href}
+            onClick={onTitleClick}
+            data-unread={unread || undefined}
+            className={`min-w-0 truncate text-zinc-900 hover:underline dark:text-zinc-100 ${unread ? "font-bold" : "font-medium"}`}
+          >
+            {subject}
+          </Link>
+          {subject !== r.name && showName && <span className="shrink-0 text-xs text-zinc-500 tabular-nums">{r.name}</span>}
+        </span>
       </td>
       {c.hasIndicator && (
-        <td className="whitespace-nowrap px-3 py-2.5">
+        <td className="whitespace-nowrap px-3 py-[var(--density-pad-y)]">
           {ind && (
             <button
               type="button"
@@ -367,12 +368,12 @@ const TableRow = memo(function TableRow({
         <FieldCell key={f.fieldname} r={r} f={f} c={c} />
       ))}
       {hasRowButtons && c.settings && (
-        <td className="whitespace-nowrap px-3 py-2.5">
+        <td className="whitespace-nowrap px-3 py-[var(--density-pad-y)]">
           <RowButtons settings={c.settings} doc={r} />
         </td>
       )}
       <td
-        className="whitespace-nowrap px-3 py-2.5 text-right text-xs text-zinc-500"
+        className="whitespace-nowrap px-3 py-[var(--density-pad-y)] text-right text-xs text-zinc-500"
         title={String(r.modified ?? "")}
       >
         {/* get_meta_html: assignees · modified · comments · like */}
