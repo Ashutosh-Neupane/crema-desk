@@ -16,13 +16,14 @@ import DeskChart from "@/components/desk/DeskChart";
 import { defaultFormatter, sanitizeHtml, toCsv, type ReportColumn, type ReportRow } from "@/lib/report/columns";
 import { buildReportHtml, downloadReportPdf } from "@/lib/report/printGrid";
 import { PdfSettingsDialog, SaveReportDialog, type PdfSettings } from "@/components/views/ReportDialogs";
-import FilterControl from "./report/FilterControl";
 import QueryReportHeader from "./report/QueryReportHeader";
 import QueryReportTable from "./report/QueryReportTable";
 import { QueryReportNotices, ReportSummary } from "./report/QueryReportStatus";
 import { useQueryReportRun } from "./report/useQueryReportRun";
 import { useQueryReportSettings } from "./report/useQueryReportSettings";
 import { useReportTable, type ReportTableState } from "./report/useReportTable";
+import { ReportFilterBar } from "./report/ReportFilterBar";
+import { chartPoints } from "./report/reportFilters";
 import { SKIP, cleanFilters, enc, filterActive, isEmpty, pdfFileName, type FilterValues, type ReportFilter, type RunResult, type Settings } from "./report/queryReportTypes";
 
 const noopSubscribe = () => () => {};
@@ -125,34 +126,6 @@ function filterState(settings: Settings | null, values: FilterValues) {
   };
 }
 
-/** the labels with a non-zero value in some dataset: a chart with one such point is a single bar or a full ring */
-function chartPoints(chart: RunResult["chart"] | undefined): number {
-  if (!chart) return 0;
-  return (chart.labels ?? []).filter((_, i) => chart.datasets?.some((d) => Number(d.values?.[i] ?? 0) !== 0)).length;
-}
-
-/** how many filters a report shows before "More filters": Company, a date range, the main link fields */
-const PRIMARY_FILTERS = 6;
-
-/**
- * The filters shown before "More filters (n)": required ones, any with a value (a ticked checkbox, a set link),
- * and the first PRIMARY_FILTERS non-checkbox fields. The rest (mostly unticked options) wait behind the toggle,
- * in the report's own order, so the table isn't pushed below a wall of controls.
- */
-export function splitFilters(visible: ReportFilter[], values: FilterValues): { primary: ReportFilter[]; more: ReportFilter[] } {
-  let fields = 0;
-  const primary: ReportFilter[] = [];
-  const more: ReportFilter[] = [];
-  for (const f of visible) {
-    const isCheck = f.fieldtype === "Check";
-    const set = isCheck ? !!Number(values[f.fieldname] ?? 0) : !isEmpty(values[f.fieldname]);
-    const early = !isCheck && fields < PRIMARY_FILTERS;
-    if (!isCheck) fields++;
-    (f.reqd || set || early ? primary : more).push(f);
-  }
-  return { primary, more };
-}
-
 /** Save As is for Report Managers (Desk: query_report.js add_menu_items) */
 function useIsReportManager(ctx: { user: string; roles: string[] } | undefined) {
   // role-dependent, from the client-side desk context: shown only after hydration so server and client markup match
@@ -188,14 +161,12 @@ export default function QueryReport({ name }: { name: string }) {
   const s = useQueryReportSettings(name, ctx);
   const { settings, values } = s;
   const { filters, visibleFilters, missing } = filterState(settings, values);
-  const split = splitFilters(visibleFilters, values);
 
   const r = useQueryReportRun({ name, settings, valuesRef: s.valuesRef, resultRef: s.resultRef, changedRef: s.changedRef, setFilterValues: s.setFilterValues, bumpRun: s.bumpRun, runToken: s.runToken, values, blocked: missing.length > 0 });
   const t = useReportTable(r.result, settings?.initial_depth);
   const actions = useReportActions(name, filters, s.valuesRef, t, { currency, dateFormat });
   // a chart of one point (a single bar) says nothing the table doesn't: it starts folded, the toolbar opens it
   const [chartChoice, setChartChoice] = useState<boolean | null>(null);
-  const [moreFilters, setMoreFilters] = useState(false);
 
   const isReportManager = useIsReportManager(ctx);
 
@@ -240,23 +211,7 @@ export default function QueryReport({ name }: { name: string }) {
       {actions.saveOpen && <SaveReportDialog open onClose={() => actions.setSaveOpen(false)} defaultName={s.reportDoc.is_standard === "No" ? name : ""} busy={actions.busy} onSave={(n) => void actions.saveReport(n)} />}
       {actions.pdfOpen && r.result && <PdfSettingsDialog open onClose={() => actions.setPdfOpen(false)} columns={t.columns} busy={actions.busy} onSubmit={(x) => void actions.pdfReport(x)} />}
 
-      {visibleFilters.length > 0 && (
-        <div className="flex flex-wrap items-end gap-3 border-b border-zinc-200 bg-zinc-50/60 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/40">
-          {(moreFilters ? visibleFilters : split.primary).map((f) => (
-            <FilterControl key={f.fieldname} f={f} value={values[f.fieldname]} values={values} onChange={(v) => changeFilter(f, v)} />
-          ))}
-          {split.more.length > 0 && (
-            <button
-              type="button"
-              aria-expanded={moreFilters}
-              onClick={() => setMoreFilters((m) => !m)}
-              className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-            >
-              {moreFilters ? "Fewer filters" : `More filters (${split.more.length})`}
-            </button>
-          )}
-        </div>
-      )}
+      <ReportFilterBar visible={visibleFilters} values={values} onChange={changeFilter} />
 
       <div className="flex-1 space-y-4 p-4">
         <QueryReportNotices loading={!settings} missing={settings ? missing : null} runErr={r.runErr} prepared={r.prepared} message={shown?.message} />
