@@ -44,6 +44,28 @@ export function frappeErrorMessage(envelope: unknown, serverMessages: string[], 
   return `Request failed (${status})`;
 }
 
+/** `_server_messages` with each message's flags: `alert` (Desk shows it as an alert, not a dialog) and the title */
+export type ServerMessage = { message: string; alert: boolean; title?: string; indicator?: string };
+
+export function parseServerMessageObjects(raw?: string | null): ServerMessage[] {
+  if (!raw) return [];
+  try {
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.flatMap((m): ServerMessage[] => {
+      try {
+        const o = typeof m === "string" ? JSON.parse(m) : m;
+        if (o && typeof o === "object" && o.message) return [{ message: String(o.message), alert: !!o.alert, title: o.title ? String(o.title) : undefined, indicator: o.indicator ? String(o.indicator) : undefined }];
+        return typeof o === "string" && o ? [{ message: o, alert: false }] : [];
+      } catch {
+        return m ? [{ message: String(m), alert: false }] : [];
+      }
+    });
+  } catch {
+    return [];
+  }
+}
+
 export function parseServerMessages(raw?: string | null): string[] {
   if (!raw) return [];
   try {

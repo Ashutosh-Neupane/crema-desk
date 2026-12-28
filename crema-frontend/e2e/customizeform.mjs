@@ -41,6 +41,16 @@ try {
     await page.waitForTimeout(4000);
     const now = await setters();
     check(now.some((s) => s.value === label), `Property Setter label = "${label}"`);
+    step("the server's refusal is shown (Desk's msgprint), not swallowed");
+    await field.click();
+    const reqd = page.getByRole("checkbox", { name: /^Mandatory/ }).first();
+    if (await reqd.isChecked().catch(() => false)) {
+      await reqd.uncheck();
+      await update.first().click();
+      const said = page.getByText(/Not allowed to disable Mandatory for standard fields/);
+      check(await said.first().waitFor({ timeout: 20000 }).then(() => true, () => false), "“Not allowed to disable Mandatory for standard fields” is shown");
+      await page.waitForTimeout(1500);
+    } else check(false, "Description is mandatory in ToDo (the field this step needs)");
     step("standard fields can't be deleted");
     await field.click();
     check(await page.getByRole("button", { name: "Delete field" }).isDisabled().catch(() => false), "Delete is disabled for a standard field");
