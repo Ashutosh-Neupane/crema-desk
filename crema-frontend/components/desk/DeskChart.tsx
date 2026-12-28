@@ -26,7 +26,8 @@ const SR_ROWS = 50;
  */
 export default function DeskChart(props: DeskChartProps) {
   const { data } = props;
-  const labels = data.labels.slice(0, SR_ROWS);
+  // chart labels are an axis (dates, buckets, names): one row each, keyed by the label itself
+  const labels = [...new Set(data.labels)].slice(0, SR_ROWS);
   return (
     <figure className="m-0">
       <div aria-hidden="true">
@@ -45,11 +46,11 @@ export default function DeskChart(props: DeskChartProps) {
           </tr>
         </thead>
         <tbody>
-          {labels.map((l, i) => (
-            <tr key={`${l}:${i}`}>
+          {labels.map((l) => (
+            <tr key={l}>
               <th scope="row">{l}</th>
               {data.datasets.map((d) => (
-                <td key={d.name}>{d.values[i] ?? 0}</td>
+                <td key={d.name}>{d.values[data.labels.indexOf(l)] ?? 0}</td>
               ))}
             </tr>
           ))}
