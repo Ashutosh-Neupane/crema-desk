@@ -180,7 +180,7 @@ export default function FileManager() {
                     <span className="inline-flex items-center gap-2">
                       {e.file_url && isImageUrl(e.file_url) ? (
                         // eslint-disable-next-line @next/next/no-img-element -- served by the Frappe file proxy
-                        <img src={e.file_url} alt="" className="h-6 w-6 rounded object-cover" />
+                        <img src={e.file_url} alt="" width={24} height={24} loading="lazy" decoding="async" className="h-6 w-6 rounded object-cover" />
                       ) : (
                         <FileIcon className="h-4 w-4 text-zinc-500" aria-hidden />
                       )}

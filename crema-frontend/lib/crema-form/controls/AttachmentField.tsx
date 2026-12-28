@@ -45,7 +45,7 @@ function AttachedFile({ url, label, disabled, onClear }: { url: string; label: s
     <div className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-white p-2 dark:border-zinc-700 dark:bg-zinc-900">
       {isImageUrl(url) ? (
         // eslint-disable-next-line @next/next/no-img-element -- served by the Frappe file proxy at runtime
-        <img src={url} alt={label} className="h-12 w-12 shrink-0 rounded-md border border-zinc-200 object-cover dark:border-zinc-700" />
+        <img src={url} alt={label} width={48} height={48} decoding="async" className="h-12 w-12 shrink-0 rounded-md border border-zinc-200 object-cover dark:border-zinc-700" />
       ) : (
         <Paperclip className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden />
       )}
