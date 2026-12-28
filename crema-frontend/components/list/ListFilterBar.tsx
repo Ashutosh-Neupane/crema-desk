@@ -4,7 +4,7 @@
  * The list's filter row (list_view.js + ui/filters/filter_area.js): ID / title search, inline standard filters,
  * the filter editor, group-by counts, sidebar stats and sort; then the removable filter chips.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowDownNarrowWide,
   ArrowUpNarrowWide,
@@ -31,6 +31,20 @@ const triggerCls =
   "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 /** one in_standard_filter field shown inline (an equality filter) */
+/** once a standard filter holds a value its placeholder is gone, so its label sits on the outline (a notch) */
+function Notched({ label, filled, children }: { label: string; filled: boolean; children: ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      {filled && (
+        <span aria-hidden="true" className="pointer-events-none absolute -top-1.5 left-2 max-w-[calc(100%-1rem)] truncate bg-surface-raised px-1 text-[10px] leading-3 text-ink-muted">
+          {label}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function StandardFilter({
   f,
   value,
@@ -43,13 +57,9 @@ function StandardFilter({
   const label = f.label ?? f.fieldname;
   if (f.fieldtype === "Link")
     return (
-      <LinkInput
-        doctype={String(f.options)}
-        value={value}
-        onChange={onChange}
-        placeholder={label}
-        className="w-40"
-      />
+      <Notched label={label} filled={!!value}>
+        <LinkInput doctype={String(f.options)} value={value} onChange={onChange} placeholder={label} className="w-40" />
+      </Notched>
     );
   if (f.fieldtype === "Select")
     return (
@@ -65,7 +75,7 @@ function StandardFilter({
           .filter(Boolean)
           .map((o) => (
             <option key={o} value={o}>
-              {o}
+              {o === value ? `${label}: ${o}` : o}
             </option>
           ))}
       </select>
@@ -79,13 +89,14 @@ function StandardFilter({
         className={`w-36 px-2 ${controlCls}`}
       >
         <option value="">{f.label}</option>
-        <option value="1">Yes</option>
-        <option value="0">No</option>
+        <option value="1">{value === "1" ? `${label}: Yes` : "Yes"}</option>
+        <option value="0">{value === "0" ? `${label}: No` : "No"}</option>
       </select>
     );
   if (f.fieldtype === "Date")
     return (
-      <div className="w-40">
+      <Notched label={label} filled={!!value}>
+        <div className="w-40">
         <DatePicker
           compact
           outlined
@@ -94,9 +105,11 @@ function StandardFilter({
           onChange={(v) => onChange(v ?? "")}
           ariaLabel={label}
         />
-      </div>
+        </div>
+      </Notched>
     );
   return (
+    <Notched label={label} filled={!!value}>
     <input
       type="text"
       defaultValue={value}
@@ -107,6 +120,7 @@ function StandardFilter({
       placeholder={label}
       className="h-8 w-40 rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm dark:text-zinc-100"
     />
+    </Notched>
   );
 }
 
