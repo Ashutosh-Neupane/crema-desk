@@ -189,7 +189,7 @@ function PanelHeader({
         type="button"
         onClick={onDuplicate}
         aria-label="Duplicate field"
-        className="ml-auto rounded p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
+        className="ml-auto rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
       >
         <Copy className="h-4 w-4" />
       </button>
@@ -207,7 +207,7 @@ function PanelHeader({
         type="button"
         onClick={onClose}
         aria-label="Close properties"
-        className="rounded p-1 text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+        className="rounded p-1 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
       >
         <X className="h-4 w-4" />
       </button>
@@ -363,7 +363,7 @@ function OptionsInput({ f, set }: { f: F; set: SetProp }) {
     <label className="block space-y-1">
       <span className="text-xs font-medium text-zinc-500">
         {OPTIONS_LABEL[f.fieldtype] ?? "Options"}{" "}
-        <span className="font-normal text-zinc-400">· {OPTIONS_HELP[f.fieldtype] ?? ""}</span>
+        <span className="font-normal text-zinc-500">· {OPTIONS_HELP[f.fieldtype] ?? ""}</span>
       </span>
       {isLink ? (
         <LinkInput

@@ -47,13 +47,13 @@ function AttachedFile({ url, label, disabled, onClear }: { url: string; label: s
         // eslint-disable-next-line @next/next/no-img-element -- served by the Frappe file proxy at runtime
         <img src={url} alt={label} className="h-12 w-12 shrink-0 rounded-md border border-zinc-200 object-cover dark:border-zinc-700" />
       ) : (
-        <Paperclip className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden />
+        <Paperclip className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden />
       )}
       <a href={url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate text-sm text-zinc-800 hover:underline dark:text-zinc-200">
         {fileNameFromUrl(url)}
       </a>
       {!disabled && (
-        <button type="button" onClick={onClear} aria-label={`Clear ${label}`} className="rounded p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800">
+        <button type="button" onClick={onClear} aria-label={`Clear ${label}`} className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800">
           <X className="h-4 w-4" aria-hidden />
         </button>
       )}
@@ -96,7 +96,7 @@ function PickButtons({ image, onPick, onLink }: { image: boolean; onPick: () => 
       <button type="button" onClick={onLink} className="inline-flex items-center gap-1.5 text-zinc-500 hover:underline">
         <Link2 className="h-4 w-4" aria-hidden /> Link
       </button>
-      <span className="text-xs text-zinc-400">or drop a file here</span>
+      <span className="text-xs text-zinc-500">or drop a file here</span>
     </div>
   );
 }
@@ -111,7 +111,7 @@ export default function AttachmentField({ field, value, onChange, disabled, doc,
   const { progress, upload } = useAttachUpload(field, doc, image, onChange);
 
   if (url) return <AttachedFile url={url} label={label} disabled={disabled} onClear={() => onChange("")} />;
-  if (disabled) return <div className="text-sm text-zinc-400">—</div>;
+  if (disabled) return <div className="text-sm text-zinc-500">—</div>;
 
   let body;
   if (progress !== null) {

@@ -123,7 +123,7 @@ function ReadOnlyLink({ doctype, current, display }: { doctype: string; current:
           {display}
         </Link>
       ) : (
-        <span className="text-zinc-400">—</span>
+        <span className="text-zinc-500">—</span>
       )}
     </div>
   );
@@ -169,7 +169,7 @@ function LinkListbox({ listRef, id, pos, doctype, results, extras, active, loadi
           {r.description && r.description !== r.value && <span className="block truncate text-xs text-zinc-500">{r.description}</span>}
         </li>
       ))}
-      {!loading && results.length === 0 && <li className="px-3 py-1.5 text-sm text-zinc-400">No {doctype} found</li>}
+      {!loading && results.length === 0 && <li className="px-3 py-1.5 text-sm text-zinc-500">No {doctype} found</li>}
       <FilterNote doctype={doctype} filters={filters} text={filterText} />
       {extras.map((x, k) => {
         const on = active === results.length + k;
@@ -343,7 +343,7 @@ function LinkEditor({ field, inputId, onChange, error, getQuery, compact, doc, e
         <Link
           href={docUrl(doctype, current)}
           aria-label={`Open ${current}`}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-zinc-400 opacity-0 transition-opacity hover:text-zinc-700 group-hover:opacity-100 dark:hover:text-zinc-200"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-zinc-500 opacity-0 transition-opacity hover:text-zinc-700 group-hover:opacity-100 dark:hover:text-zinc-200"
         >
           <ArrowUpRight className="h-4 w-4" />
         </Link>

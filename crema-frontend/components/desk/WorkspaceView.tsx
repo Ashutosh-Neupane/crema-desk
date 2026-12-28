@@ -118,10 +118,10 @@ function LinkCard({ title, links }: { title: string; links: LinkRow[] }) {
               {href ? (
                 <Link href={href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
                   <span className={l.onboard ? "font-medium text-zinc-900 dark:text-zinc-100" : ""}>{l.label}</span>
-                  {l.link_type === "Report" && <span className="ml-auto text-[10px] uppercase tracking-wide text-zinc-400">report</span>}
+                  {l.link_type === "Report" && <span className="ml-auto text-[10px] uppercase tracking-wide text-zinc-500">report</span>}
                 </Link>
               ) : (
-                <span className="block px-2 py-1.5 text-[13px] text-zinc-400">{l.label}</span>
+                <span className="block px-2 py-1.5 text-[13px] text-zinc-500">{l.label}</span>
               )}
             </li>
           );
@@ -163,7 +163,7 @@ function QuickList({ q }: { q: NonNullable<WorkspaceDoc["quick_lists"]>[number] 
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-zinc-400">Nothing here yet</p>
+        <p className="text-sm text-zinc-500">Nothing here yet</p>
       )}
     </WidgetShell>
   );

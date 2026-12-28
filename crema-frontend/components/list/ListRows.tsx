@@ -176,7 +176,7 @@ const RowCard = memo(function RowCard({
             </span>
           )}
         </div>
-        <div className="mt-0.5 flex items-center gap-2 text-xs text-zinc-400">
+        <div className="mt-0.5 flex items-center gap-2 text-xs text-zinc-500">
           {subject !== r.name && showName && <span className="truncate">{r.name}</span>}
           <RowMeta r={r} c={c} cards />
         </div>
@@ -190,7 +190,7 @@ const RowCard = memo(function RowCard({
               if (!text) return null;
               return (
                 <Fragment key={f.fieldname}>
-                  <dt className="text-zinc-400">{f.label}</dt>
+                  <dt className="text-zinc-500">{f.label}</dt>
                   <dd className="truncate text-zinc-700 dark:text-zinc-300">{text}</dd>
                 </Fragment>
               );
@@ -343,7 +343,7 @@ const TableRow = memo(function TableRow({
           {subject}
         </Link>
         {subject !== r.name && showName && (
-          <span className="block truncate text-xs text-zinc-400">{r.name}</span>
+          <span className="block truncate text-xs text-zinc-500">{r.name}</span>
         )}
       </td>
       {c.hasIndicator && (
@@ -372,7 +372,7 @@ const TableRow = memo(function TableRow({
         </td>
       )}
       <td
-        className="whitespace-nowrap px-3 py-2.5 text-right text-xs text-zinc-400"
+        className="whitespace-nowrap px-3 py-2.5 text-right text-xs text-zinc-500"
         title={String(r.modified ?? "")}
       >
         {/* get_meta_html: assignees · modified · comments · like */}

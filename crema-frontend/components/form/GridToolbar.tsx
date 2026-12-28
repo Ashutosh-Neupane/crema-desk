@@ -180,7 +180,7 @@ export function GridActions({
           <Copy className="h-3.5 w-3.5" /> Duplicate
         </button>
       )}
-      <span className="text-xs text-zinc-400">{selected.size} selected</span>
+      <span className="text-xs text-zinc-500">{selected.size} selected</span>
     </Bar>
   );
 }

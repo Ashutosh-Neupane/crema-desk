@@ -41,9 +41,9 @@ export function ImportPreview({ preview, canStart, onStart }: { preview: Preview
           <thead className="sticky top-0 bg-zinc-50 dark:bg-zinc-900">
             <tr>
               {preview.columns.map((c, i) => (
-                <th key={colKeys[i]} scope="col" className={`whitespace-nowrap border-b border-zinc-200 px-3 py-2 text-left text-xs font-medium dark:border-zinc-800 ${c.skip_import ? "text-zinc-400" : "text-zinc-700 dark:text-zinc-300"}`}>
+                <th key={colKeys[i]} scope="col" className={`whitespace-nowrap border-b border-zinc-200 px-3 py-2 text-left text-xs font-medium dark:border-zinc-800 ${c.skip_import ? "text-zinc-500" : "text-zinc-700 dark:text-zinc-300"}`}>
                   {c.header_title}
-                  {!c.skip_import && c.df?.fieldname && <span className="block font-normal text-zinc-400">→ {c.df.label ?? c.df.fieldname}</span>}
+                  {!c.skip_import && c.df?.fieldname && <span className="block font-normal text-zinc-500">→ {c.df.label ?? c.df.fieldname}</span>}
                   {c.warnings?.length ? <span className="block font-normal text-amber-600">{strip(c.warnings[0].message)}</span> : null}
                 </th>
               ))}
@@ -53,7 +53,7 @@ export function ImportPreview({ preview, canStart, onStart }: { preview: Preview
             {rows.map((row, ri) => (
               <tr key={rowKeys[ri]} className="border-b border-zinc-100 dark:border-zinc-800">
                 {row.map((v, ci) => (
-                  <td key={colKeys[ci] ?? `extra${ci}`} className={`whitespace-nowrap px-3 py-1.5 ${preview.columns[ci]?.skip_import ? "text-zinc-400" : "text-zinc-800 dark:text-zinc-200"}`}>
+                  <td key={colKeys[ci] ?? `extra${ci}`} className={`whitespace-nowrap px-3 py-1.5 ${preview.columns[ci]?.skip_import ? "text-zinc-500" : "text-zinc-800 dark:text-zinc-200"}`}>
                     {v == null ? "" : String(v)}
                   </td>
                 ))}

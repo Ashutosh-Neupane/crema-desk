@@ -90,7 +90,7 @@ export default function FileManager() {
           <nav aria-label="Folder path" className="flex flex-wrap items-center gap-1 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
             {crumbs.map((c, i) => (
               <span key={crumbs.slice(0, i + 1).join("/")} className="flex items-center gap-1">
-                {i > 0 && <ChevronRight className="h-4 w-4 text-zinc-400" aria-hidden />}
+                {i > 0 && <ChevronRight className="h-4 w-4 text-zinc-500" aria-hidden />}
                 {i < crumbs.length - 1 ? (
                   <button type="button" onClick={() => open(crumbs.slice(0, i + 1).join("/"))} className="hover:underline">
                     {c}
@@ -103,7 +103,7 @@ export default function FileManager() {
           </nav>
         </div>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search files" aria-label="Search files" className="h-8 w-52 rounded-md border border-zinc-200 bg-white pl-7 pr-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
         </div>
         <button type="button" className={btn} onClick={() => setNewFolder("")}>
@@ -182,12 +182,12 @@ export default function FileManager() {
                         // eslint-disable-next-line @next/next/no-img-element -- served by the Frappe file proxy
                         <img src={e.file_url} alt="" className="h-6 w-6 rounded object-cover" />
                       ) : (
-                        <FileIcon className="h-4 w-4 text-zinc-400" aria-hidden />
+                        <FileIcon className="h-4 w-4 text-zinc-500" aria-hidden />
                       )}
                       <Link href={`/desk/file/${enc(e.name)}`} className="text-zinc-800 hover:underline dark:text-zinc-200">
                         {e.file_name}
                       </Link>
-                      {e.file_url?.startsWith("/private/") && <Lock className="h-3 w-3 text-zinc-400" aria-label="Private" />}
+                      {e.file_url?.startsWith("/private/") && <Lock className="h-3 w-3 text-zinc-500" aria-label="Private" />}
                     </span>
                   )}
                 </td>

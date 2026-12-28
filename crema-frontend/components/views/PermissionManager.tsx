@@ -175,7 +175,7 @@ function RulesBody({ error, empty, loading, perms, ptypeMap, busy, onToggle, onR
   if (empty) return <p className="py-20 text-center text-sm text-zinc-500">Select Document Type or Role to start.</p>;
   if (loading)
     return (
-      <p className="flex justify-center py-20 text-zinc-400">
+      <p className="flex justify-center py-20 text-zinc-500">
         <Loader2 className="h-5 w-5 animate-spin" aria-label="Loading" />
       </p>
     );
@@ -233,7 +233,7 @@ function PermRow({ p, rights, busy, onToggle, onRemove, onUsers }: RowActions & 
         </div>
       </td>
       <td className="px-3 py-3">
-        <button type="button" aria-label={`Remove ${p.role} level ${p.permlevel}`} disabled={busy === p.name} onClick={() => void onRemove(p)} className="rounded-md p-1 text-zinc-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50 dark:hover:bg-red-950/40">
+        <button type="button" aria-label={`Remove ${p.role} level ${p.permlevel}`} disabled={busy === p.name} onClick={() => void onRemove(p)} className="rounded-md p-1 text-zinc-500 hover:bg-red-50 hover:text-red-600 disabled:opacity-50 dark:hover:bg-red-950/40">
           <X className="h-4 w-4" aria-hidden />
         </button>
       </td>
@@ -362,7 +362,7 @@ function ResetDialog({ doctype, custom, onClose, onReset }: { doctype: string; c
         </DialogHeader>
         <div className="max-h-72 space-y-2 overflow-auto text-sm" aria-label="Standard Permissions">
           {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin text-zinc-400" aria-label="Loading" />
+            <Loader2 className="h-4 w-4 animate-spin text-zinc-500" aria-label="Loading" />
           ) : (
             std.map((d) => (
               <div key={`${d.role}-${d.permlevel}-${d.if_owner ?? 0}`} className="grid grid-cols-5 gap-2">

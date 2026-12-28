@@ -75,7 +75,7 @@ export default function MultiselectField({ field, inputId, value, onChange, disa
       {selected.map((v) => (
         <Pill key={v} value={v} label={labelOf(v)} onRemove={readOnly ? undefined : () => emit(selected.filter((s) => s !== v))} />
       ))}
-      {readOnly && !selected.length && <span className="text-sm text-zinc-400">—</span>}
+      {readOnly && !selected.length && <span className="text-sm text-zinc-500">—</span>}
       {!readOnly && (
         <input
           id={inputId ?? field.fieldname}

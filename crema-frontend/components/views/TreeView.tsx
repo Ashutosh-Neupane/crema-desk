@@ -153,7 +153,7 @@ export default function TreeView({ doctype }: { doctype: string }) {
 
   const renderNodes = (parent: string, depth: number): React.ReactNode => {
     const list = (children[parent] ?? []).filter((n) => matches(n) || open.has(n.value));
-    if (!list.length && depth > 0 && !loading.has(parent)) return <li className="py-1 text-xs text-zinc-400" style={{ paddingLeft: depth * 20 + 28 }}>Empty</li>;
+    if (!list.length && depth > 0 && !loading.has(parent)) return <li className="py-1 text-xs text-zinc-500" style={{ paddingLeft: depth * 20 + 28 }}>Empty</li>;
     return list.map((n) => {
       const expandable = !!Number(n.expandable) || n.expandable === true;
       const isOpen = open.has(n.value);
@@ -166,17 +166,17 @@ export default function TreeView({ doctype }: { doctype: string }) {
               onClick={() => expandable && void toggle(n)}
               aria-label={expandable ? `${isOpen ? "Collapse" : "Expand"} ${label}` : label}
               aria-expanded={expandable ? isOpen : undefined}
-              className={`flex h-5 w-5 items-center justify-center rounded text-zinc-400 ${expandable ? "hover:bg-zinc-200 dark:hover:bg-zinc-700" : "invisible"}`}
+              className={`flex h-5 w-5 items-center justify-center rounded text-zinc-500 ${expandable ? "hover:bg-zinc-200 dark:hover:bg-zinc-700" : "invisible"}`}
             >
               {loading.has(n.value) ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ChevronRight className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-90" : ""}`} />}
             </button>
-            {expandable ? (isOpen ? <FolderOpen className="h-4 w-4 text-amber-500" /> : <Folder className="h-4 w-4 text-amber-500" />) : <File className="h-4 w-4 text-zinc-400" />}
+            {expandable ? (isOpen ? <FolderOpen className="h-4 w-4 text-amber-500" /> : <Folder className="h-4 w-4 text-amber-500" />) : <File className="h-4 w-4 text-zinc-500" />}
             <Link href={`${doctypeUrl(doctype)}/${enc(n.value)}`} className="min-w-0 flex-1 truncate text-sm text-zinc-800 hover:underline dark:text-zinc-100">
               {label}
-              {label !== n.value && <span className="ml-2 text-xs text-zinc-400">{n.value}</span>}
+              {label !== n.value && <span className="ml-2 text-xs text-zinc-500">{n.value}</span>}
             </Link>
             {expandable && (
-              <button type="button" onClick={() => addChild(n.value)} aria-label={`Add child to ${label}`} className="rounded p-1 text-zinc-400 opacity-0 hover:bg-zinc-200 hover:text-zinc-700 group-hover:opacity-100 dark:hover:bg-zinc-700">
+              <button type="button" onClick={() => addChild(n.value)} aria-label={`Add child to ${label}`} className="rounded p-1 text-zinc-500 opacity-0 hover:bg-zinc-200 hover:text-zinc-700 group-hover:opacity-100 dark:hover:bg-zinc-700">
                 <Plus className="h-3.5 w-3.5" />
               </button>
             )}
@@ -201,7 +201,7 @@ export default function TreeView({ doctype }: { doctype: string }) {
 
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter loaded nodes" aria-label="Filter loaded nodes" className="h-8 w-full rounded-md border border-zinc-200 bg-white pl-8 pr-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100" />
         </div>
         {filters.map((f) => {

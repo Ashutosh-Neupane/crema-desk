@@ -102,7 +102,7 @@ function SidebarLink({ item, nested }: { item: NavLinkItem; nested?: boolean }) 
       ].join(" ")}
     >
       {!nested && (
-        <span className={active ? "text-zinc-700 dark:text-zinc-200" : "text-zinc-400 group-hover:text-zinc-600"}>
+        <span className={active ? "text-zinc-700 dark:text-zinc-200" : "text-zinc-500 group-hover:text-zinc-600"}>
           <SidebarIcon name={item.icon} />
         </span>
       )}
@@ -123,14 +123,14 @@ function SidebarGroup({ group }: { group: NavSection }) {
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center gap-2 rounded-md px-2 py-[5px] text-[13px] text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
       >
-        <span className="text-zinc-400">
+        <span className="text-zinc-500">
           <SidebarIcon name={group.icon} />
         </span>
         <span className="truncate">{group.label}</span>
         {expanded ? (
-          <ChevronDown className="ml-auto h-3.5 w-3.5 text-zinc-400" />
+          <ChevronDown className="ml-auto h-3.5 w-3.5 text-zinc-500" />
         ) : (
-          <ChevronRight className="ml-auto h-3.5 w-3.5 text-zinc-400" />
+          <ChevronRight className="ml-auto h-3.5 w-3.5 text-zinc-500" />
         )}
       </button>
       {expanded && (
@@ -190,14 +190,14 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
                   <span className="block truncate text-[11px] text-zinc-500">{APP_TITLES[active.app] ?? active.app}</span>
                 )}
               </span>
-              <ChevronsUpDown className="h-4 w-4 text-zinc-400" />
+              <ChevronsUpDown className="h-4 w-4 text-zinc-500" />
             </span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="max-h-[70vh] w-64 overflow-y-auto">
             {byApp.map(([app, mods], gi) => (
               <div key={app || gi}>
                 {gi > 0 && <DropdownMenuSeparator />}
-                <DropdownMenuLabel className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <DropdownMenuLabel className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
                   {APP_TITLES[app] ?? (app || "Modules")}
                 </DropdownMenuLabel>
                 {mods.map((m) => (
@@ -212,7 +212,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
             {tools.length > 0 && (
               <>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">Crema</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Crema</DropdownMenuLabel>
                 {tools.map((t) => (
                   <DropdownMenuItem key={t.id} onClick={() => choose(t)}>
                     <span className="truncate">{t.label}</span>

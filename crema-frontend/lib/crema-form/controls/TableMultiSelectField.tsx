@@ -109,7 +109,7 @@ export default function TableMultiSelectField(props: Props) {
       {values.map((v, i) => (
         <Pill key={v} doctype={String(linkField?.options ?? "")} value={v} onRemove={readOnly ? undefined : () => remove(i)} />
       ))}
-      {readOnly && !values.length && <span className="text-sm text-zinc-400">—</span>}
+      {readOnly && !values.length && <span className="text-sm text-zinc-500">—</span>}
       {!readOnly && linkField && (
         <div className="min-w-[10rem] flex-1 [&_input]:border-0 [&_input]:px-1 [&_input]:py-1 [&_input]:ring-0 [&_input]:focus:ring-0">
           <LinkField

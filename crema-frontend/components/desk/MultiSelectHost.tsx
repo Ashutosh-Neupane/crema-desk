@@ -115,7 +115,7 @@ function MultiSelect({ d }: { d: MultiSelectDialog }) {
         </DialogHeader>
         <div className="grid gap-2 sm:grid-cols-3">
           <div className="relative sm:col-span-1">
-            <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" aria-hidden />
+            <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
             <input aria-label="Search" placeholder="Search" value={txt} onChange={(e) => setTxt(e.target.value)} className={`${input} pl-7`} />
           </div>
           {setters.map((s) => {
@@ -166,7 +166,7 @@ function MultiSelect({ d }: { d: MultiSelectDialog }) {
           </table>
         </div>
         <DialogFooter>
-          {loading && <Loader2 className="mr-auto h-4 w-4 animate-spin text-zinc-400" aria-hidden />}
+          {loading && <Loader2 className="mr-auto h-4 w-4 animate-spin text-zinc-500" aria-hidden />}
           <button type="button" onClick={() => d.dialog.hide()} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200">
             Cancel
           </button>

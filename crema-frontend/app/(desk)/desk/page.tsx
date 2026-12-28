@@ -110,7 +110,7 @@ function ClassicHome() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="mb-2 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-zinc-400" />
+            <CheckCircle2 className="h-4 w-4 text-zinc-500" />
             <h2 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">Assigned to me</h2>
             <Link href="/desk/todo" className="ml-auto text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">All ToDos</Link>
           </div>
@@ -124,19 +124,19 @@ function ClassicHome() {
                   >
                     <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${t.priority === "High" ? "bg-red-500" : t.priority === "Low" ? "bg-zinc-300" : "bg-amber-500"}`} />
                     <span className="min-w-0 flex-1 truncate text-zinc-700 dark:text-zinc-200">{(t.description ?? "").replace(/<[^>]+>/g, "") || t.name}</span>
-                    {t.reference_type && <span className="shrink-0 text-xs text-zinc-400">{t.reference_type}</span>}
+                    {t.reference_type && <span className="shrink-0 text-xs text-zinc-500">{t.reference_type}</span>}
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="py-4 text-sm text-zinc-400">Nothing assigned to you. Nice.</p>
+            <p className="py-4 text-sm text-zinc-500">Nothing assigned to you. Nice.</p>
           )}
         </section>
 
         <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="mb-2 flex items-center gap-2">
-            <Clock className="h-4 w-4 text-zinc-400" />
+            <Clock className="h-4 w-4 text-zinc-500" />
             <h2 className="text-sm font-medium text-zinc-800 dark:text-zinc-200">Recently viewed</h2>
           </div>
           {recent.length ? (
@@ -145,13 +145,13 @@ function ClassicHome() {
                 <li key={`${r.doctype}/${r.name}`}>
                   <Link href={`${doctypeUrl(r.doctype)}/${enc(r.name)}`} className="flex items-center gap-3 rounded-md px-2 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
                     <span className="min-w-0 flex-1 truncate text-zinc-700 dark:text-zinc-200">{r.title || r.name}</span>
-                    <span className="shrink-0 text-xs text-zinc-400">{r.doctype} · {timeAgo(r.at)}</span>
+                    <span className="shrink-0 text-xs text-zinc-500">{r.doctype} · {timeAgo(r.at)}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="py-4 text-sm text-zinc-400">Documents you open will show up here.</p>
+            <p className="py-4 text-sm text-zinc-500">Documents you open will show up here.</p>
           )}
         </section>
       </div>

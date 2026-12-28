@@ -288,7 +288,7 @@ function TransitionsCard({ transitions, onAdd, onRemove }: { transitions: Workfl
               >
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{trans.action}</span>
-                  <ArrowRight className="h-3 w-3 text-zinc-400" />
+                  <ArrowRight className="h-3 w-3 text-zinc-500" />
                   <span className="text-xs text-zinc-500">{trans.fromState} → {trans.toState}</span>
                 </div>
                 <Button
@@ -327,7 +327,7 @@ function WorkflowDiagram({ states }: { states: WorkflowState[] }) {
                 {state.isFinal && <span className="text-[10px] text-green-500">END</span>}
               </div>
               {i < states.length - 1 && (
-                <ArrowRight className="h-5 w-5 text-zinc-400" />
+                <ArrowRight className="h-5 w-5 text-zinc-500" />
               )}
             </div>
           ))}

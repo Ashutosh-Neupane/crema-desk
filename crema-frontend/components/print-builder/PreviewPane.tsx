@@ -66,7 +66,7 @@ interface ViewProps {
 
 function PreviewBody({ doctype, submittable, sample, paper, html, busy }: ViewProps) {
   if (!sample) return <p className="rounded-lg bg-white p-6 text-sm text-zinc-500 shadow">No {doctype} to preview with yet{submittable ? " (only submitted documents print)" : ""}.</p>;
-  if (busy && !html) return <div className="flex h-64 items-center justify-center rounded-lg bg-white shadow"><Loader2 className="h-5 w-5 animate-spin text-zinc-400" aria-label="Rendering preview" /></div>;
+  if (busy && !html) return <div className="flex h-64 items-center justify-center rounded-lg bg-white shadow"><Loader2 className="h-5 w-5 animate-spin text-zinc-500" aria-label="Rendering preview" /></div>;
   return (
     <>
       <p className="mb-2 text-xs text-zinc-500">Rendered by the server with this draft, using {doctype} {String(sample.name)}.{busy ? " Updating…" : ""}</p>

@@ -40,7 +40,7 @@ export function DoctypeSearchClient({ doctypes }: { doctypes: DoctypeRow[] }) {
       {/* Filter bar */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" aria-hidden="true" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
           <input
             type="search"
             placeholder="Search doctypes…"

@@ -95,7 +95,7 @@ function DayCell({
   const dayCls = today
     ? "bg-zinc-900 font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900"
     : muted
-      ? "text-zinc-400"
+      ? "text-zinc-500"
       : "text-zinc-700 dark:text-zinc-300";
   return (
     <div
@@ -110,7 +110,7 @@ function DayCell({
           type="button"
           onClick={onNew}
           aria-label={`New on ${label}`}
-          className="ml-auto rounded p-0.5 text-zinc-400 opacity-0 hover:bg-zinc-100 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800"
+          className="ml-auto rounded p-0.5 text-zinc-500 opacity-0 hover:bg-zinc-100 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden />
         </button>

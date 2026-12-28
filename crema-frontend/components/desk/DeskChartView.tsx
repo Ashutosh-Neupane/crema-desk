@@ -89,7 +89,7 @@ export default function DeskChartView({
   const empty = !data.labels.length || !data.datasets.length || data.datasets.every((d) => d.values.every((v) => !v));
   if (empty) {
     return (
-      <div className="flex items-center justify-center text-sm text-zinc-400" style={{ height }}>
+      <div className="flex items-center justify-center text-sm text-zinc-500" style={{ height }}>
         No data for this period
       </div>
     );

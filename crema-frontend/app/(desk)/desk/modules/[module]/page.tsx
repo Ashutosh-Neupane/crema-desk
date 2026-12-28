@@ -141,7 +141,7 @@ export default async function ModuleDefPage({ params }: Props) {
           {sections.map((section) => (
             <Card key={section.key} className="p-5">
               <div className="mb-3 flex items-center gap-2">
-                <section.icon className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                <section.icon className="h-4 w-4 text-zinc-500" aria-hidden="true" />
                 <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   {section.label}
                 </h2>

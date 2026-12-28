@@ -97,7 +97,7 @@ export default function IconField({ field, inputId, value, onChange, disabled, e
           className="min-w-0 flex-1 bg-transparent text-sm text-zinc-900 focus:outline-none dark:text-zinc-100"
         />
         {current && !readOnly && (
-          <button type="button" aria-label={`Clear ${label}`} onClick={() => pick("")} className="text-xs text-zinc-400 hover:text-zinc-700">
+          <button type="button" aria-label={`Clear ${label}`} onClick={() => pick("")} className="text-xs text-zinc-500 hover:text-zinc-700">
             ✕
           </button>
         )}

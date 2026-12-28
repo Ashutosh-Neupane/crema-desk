@@ -42,7 +42,7 @@ function Item({ type, label, hint, onAdd }: { type: string; label: string; hint:
         {...listeners}
         className={`crema-lift flex w-full touch-none items-center gap-2 rounded-md border border-transparent px-2 py-1 text-left text-sm text-zinc-700 hover:border-zinc-200 hover:bg-white dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 ${isDragging ? "opacity-50" : ""}`}
       >
-        <Icon className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+        <Icon className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
         <span className="truncate">{label}</span>
       </button>
     </li>
