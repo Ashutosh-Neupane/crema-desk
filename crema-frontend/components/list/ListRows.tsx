@@ -11,7 +11,7 @@ import { Heart } from "lucide-react";
 import type { Filter, Row } from "@/lib/list/api";
 import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
 import type { ListColumnSetting } from "@/lib/list/useListViewSettings";
-import { getIndicator, INDICATOR_PILL, indicatorFilters } from "@/lib/list/indicator";
+import { getIndicator, INDICATOR_PILL, indicatorFilters, withIndicatorFilters } from "@/lib/list/indicator";
 import { formatCell, timeAgo } from "@/lib/list/format";
 import { isUnread, jsonList } from "@/lib/list/rowMeta";
 import { sanitizeHtml } from "@/lib/report/columns";
@@ -354,8 +354,7 @@ const TableRow = memo(function TableRow({
               type="button"
               title={`Filter by ${ind[0]}`}
               onClick={() =>
-                ind[2] &&
-                c.setFilters([...c.filters, ...(indicatorFilters(c.doctype, ind[2]) as Filter[])])
+                ind[2] && c.setFilters(withIndicatorFilters(c.filters, indicatorFilters(c.doctype, ind[2], c.user) as Filter[]))
               }
               className={`rounded-full px-2 py-0.5 text-xs font-medium ${INDICATOR_PILL[ind[1]] ?? INDICATOR_PILL.gray}`}
             >
