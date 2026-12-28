@@ -66,7 +66,6 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-XSS-Protection", value: "1; mode=block" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
             key: "Permissions-Policy",
@@ -77,20 +76,9 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Image optimization configuration
-  images: {
-    remotePatterns: [
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "8000",
-      },
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-    ],
-  },
+  // Crema renders no next/image (Frappe files come through /files with the user's session), so /_next/image
+  // optimizes no remote host: an open pattern would let anyone use it as an image proxy.
+  images: { remotePatterns: [] },
 
   // Logging for development observability
   logging: {
