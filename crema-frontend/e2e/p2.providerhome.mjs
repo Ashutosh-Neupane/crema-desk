@@ -48,10 +48,19 @@ if (await approvals.isVisible().catch(() => false)) {
   const confirm = first.getByRole("group", { name: "Confirm" });
   await confirm.waitFor({ timeout: 5000 });
   check((await confirm.innerText()).includes(label), `confirm names the action (${label})`);
-  check(await confirm.getByRole("button", { name: /^Yes, / }).evaluate((el) => el === document.activeElement), "the confirm takes focus");
+  if (/reject|decline|deny/i.test(label)) check(await confirm.getByRole("textbox", { name: /Reason/ }).evaluate((el) => el === document.activeElement), "a reject asks for an optional reason first");
+  else check(await confirm.getByRole("button", { name: /^Yes, / }).evaluate((el) => el === document.activeElement), "the confirm takes focus");
   await confirm.getByRole("button", { name: "Not now" }).click();
   check(!(await confirm.isVisible().catch(() => false)), "Not now leaves the document alone");
   check(await action.evaluate((el) => el === document.activeElement), "focus goes back to the action");
+  // a reject offers an optional reason, posted as a comment; dismissed here, so nothing changes
+  const reject = approvals.getByRole("button", { name: /reject|decline|deny/i }).first();
+  if (await reject.isVisible().catch(() => false)) {
+    await reject.click();
+    const box = approvals.getByRole("group", { name: "Confirm" }).getByRole("textbox", { name: /Reason/ });
+    check(await box.isVisible(), "Reject shows an optional reason box");
+    await approvals.getByRole("group", { name: "Confirm" }).getByRole("button", { name: "Not now" }).click();
+  } else check(true, "no reject action waiting");
 } else check(true, "no approvals waiting");
 
 step("a waiting-work count opens the filtered list");

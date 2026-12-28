@@ -5,18 +5,33 @@
  * names the document), tasks assigned to the user, and the counts of waiting documents per module. Events are
  * beside it (ComingUp).
  */
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { CheckCheck, ChevronDown, ListTodo, TriangleAlert } from "lucide-react";
 import { docUrl } from "@/lib/navigation/deskUrl";
 import { toastError } from "@/lib/frappe/errors";
 import { timeAgo } from "@/lib/list/format";
+import { deskCall } from "@/lib/frappe/form";
 import { applyWorkflowAction, type Approval, type Assigned, type Cue, type HomeData, type HomeEvent } from "./useProviderHome";
 import { cueHref, money, today } from "./homeModel";
 
 const CARD = "rounded-xl border border-[var(--outline-default)] bg-[var(--surface-raised)]";
 const GROUPS_SHOWN = 6;
+
+const isReject = (action: string) => /reject|decline|deny/i.test(action);
+const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** the reason for a rejection, on the document's timeline as a comment (form/footer/form_timeline.js add_comment) */
+const postReason = (doctype: string, name: string, reason: string) =>
+  deskCall("frappe.desk.form.utils.add_comment", {
+    reference_doctype: doctype,
+    reference_name: name,
+    content: `<div>${escapeHtml(reason).replace(/\n/g, "<br>")}</div>`,
+    // the server takes both from the session; the arguments are still required
+    comment_email: "",
+    comment_by: "",
+  });
 
 const TONE: Record<string, string> = {
   danger: "text-[var(--status-danger-fg)]",
@@ -37,16 +52,28 @@ function CardHead({ icon: Icon, title, count }: { icon: typeof CheckCheck; title
 function ApprovalRow({ item, onDone }: { item: Approval; onDone: () => void }) {
   const [asking, setAsking] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [reason, setReason] = useState("");
+  // a stable ref callback: focus once when the box appears, not on every keystroke's render
+  const focusOnce = useCallback((el: HTMLTextAreaElement | null) => el?.focus(), []);
   // keyboard users stay where they were: the confirm takes focus, and dismissing it gives it back to the action
   const returnTo = useRef<string | null>(null);
   const dismiss = () => {
     returnTo.current = asking;
     setAsking(null);
+    setReason("");
   };
   const act = async (action: string) => {
     setBusy(true);
     try {
       await applyWorkflowAction(item.doctype, item.name, action);
+      const why = isReject(action) ? reason.trim() : "";
+      if (why) {
+        try {
+          await postReason(item.doctype, item.name, why);
+        } catch (e) {
+          toastError(e, `${action} done, but the reason wasn't saved on ${item.name}`);
+        }
+      }
       toast.success(`${action}: ${item.title}`);
       onDone();
     } catch (e) {
@@ -54,6 +81,7 @@ function ApprovalRow({ item, onDone }: { item: Approval; onDone: () => void }) {
     } finally {
       setBusy(false);
       setAsking(null);
+      setReason("");
     }
   };
   return (
@@ -79,7 +107,20 @@ function ApprovalRow({ item, onDone }: { item: Approval; onDone: () => void }) {
           <span className="min-w-0 flex-1 text-[var(--ink-default)]">
             {asking} {item.name}?
           </span>
-          <button type="button" ref={(el) => el?.focus()} disabled={busy} onClick={() => void act(asking)} className="rounded-md bg-[var(--ink-default)] px-2.5 py-1 font-medium text-[var(--surface-raised)] disabled:opacity-50">
+          {isReject(asking) && (
+            <label className="flex w-full flex-col gap-1 text-[var(--ink-muted)]">
+              Reason (optional, added as a comment)
+              <textarea
+                ref={focusOnce}
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                rows={2}
+                maxLength={1000}
+                className="w-full resize-y rounded-md border border-[var(--outline-default)] bg-[var(--surface-raised)] px-2 py-1 text-sm text-[var(--ink-default)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </label>
+          )}
+          <button type="button" ref={(el) => (isReject(asking) ? undefined : el?.focus())} disabled={busy} onClick={() => void act(asking)} className="rounded-md bg-[var(--ink-default)] px-2.5 py-1 font-medium text-[var(--surface-raised)] disabled:opacity-50">
             Yes, {asking.toLowerCase()}
           </button>
           <button type="button" disabled={busy} onClick={dismiss} className="rounded-md px-2 py-1 text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]">
