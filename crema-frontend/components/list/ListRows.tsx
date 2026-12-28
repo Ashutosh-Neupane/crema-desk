@@ -164,7 +164,7 @@ const RowCard = memo(function RowCard({
           <Link
             href={href}
             data-unread={unread || undefined}
-            className={`min-w-0 flex-1 truncate text-zinc-900 after:absolute after:inset-0 dark:text-zinc-100 ${unread ? "font-bold" : "font-medium"}`}
+            className={`min-w-0 flex-1 truncate text-ink after:absolute after:inset-0 ${unread ? "font-bold" : "font-medium"}`}
           >
             {subject}
           </Link>
@@ -176,7 +176,7 @@ const RowCard = memo(function RowCard({
             </span>
           )}
         </div>
-        <div className="mt-0.5 flex items-center gap-2 text-xs text-zinc-500">
+        <div className="mt-0.5 flex items-center gap-2 text-xs text-ink-muted">
           {subject !== r.name && showName && <span className="truncate">{r.name}</span>}
           <RowMeta r={r} c={c} cards />
         </div>
@@ -190,7 +190,7 @@ const RowCard = memo(function RowCard({
               if (!text) return null;
               return (
                 <Fragment key={f.fieldname}>
-                  <dt className="text-zinc-500">{f.label}</dt>
+                  <dt className="text-ink-muted">{f.label}</dt>
                   <dd className="truncate text-zinc-700 dark:text-zinc-300">{text}</dd>
                 </Fragment>
               );
@@ -221,7 +221,7 @@ export function ListCards({
   return (
     <>
       {rows.length > 0 && (
-        <div className="flex items-center gap-3 border-b border-zinc-200 bg-zinc-50/60 px-3 py-2 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex items-center gap-3 border-b border-outline bg-zinc-50/60 px-3 py-2 text-xs text-ink-muted dark:bg-zinc-900/60">
           <SelectAll rows={rows} sel={sel} />
           <span>{sel.selected.size > 0 ? `${sel.selected.size} selected` : "Select all"}</span>
           {showCount && (
@@ -340,11 +340,11 @@ const TableRow = memo(function TableRow({
             href={href}
             onClick={onTitleClick}
             data-unread={unread || undefined}
-            className={`min-w-0 truncate text-zinc-900 hover:underline dark:text-zinc-100 ${unread ? "font-bold" : "font-medium"}`}
+            className={`min-w-0 truncate text-ink hover:underline ${unread ? "font-bold" : "font-medium"}`}
           >
             {subject}
           </Link>
-          {subject !== r.name && showName && <span className="shrink-0 text-xs text-zinc-500 tabular-nums">{r.name}</span>}
+          {subject !== r.name && showName && <span className="shrink-0 text-xs text-ink-muted tabular-nums">{r.name}</span>}
         </span>
       </td>
       {c.hasIndicator && (
@@ -373,7 +373,7 @@ const TableRow = memo(function TableRow({
         </td>
       )}
       <td
-        className="whitespace-nowrap px-3 py-[var(--density-pad-y)] text-right text-xs text-zinc-500"
+        className="whitespace-nowrap px-3 py-[var(--density-pad-y)] text-right text-xs text-ink-muted"
         title={String(r.modified ?? "")}
       >
         {/* get_meta_html: assignees · modified · comments · like */}
@@ -437,7 +437,7 @@ export function ListTable({
     <div className="overflow-x-auto">
       <table ref={tableRef} className="w-full text-sm">
         <thead>
-          <tr className="border-b border-zinc-200 bg-zinc-50/60 text-left text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <tr className="border-b border-outline bg-zinc-50/60 text-left text-xs font-medium text-ink-muted dark:bg-zinc-900/60">
             <th className="w-10 px-3 py-2.5">
               <SelectAll rows={rows} sel={sel} />
             </th>

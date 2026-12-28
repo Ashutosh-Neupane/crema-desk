@@ -181,7 +181,7 @@ export default function ListSettingsDialog({
               <button
                 type="button"
                 onClick={resetPicker}
-                className="rounded-md border border-zinc-200 px-2 py-1 text-xs hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                className="rounded-md border border-outline-strong px-2 py-1 text-xs hover:bg-surface-hover"
               >
                 Reset Fields
               </button>
@@ -213,7 +213,7 @@ export default function ListSettingsDialog({
               <button
                 type="button"
                 onClick={() => setPicking(false)}
-                className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm dark:border-zinc-700"
+                className="rounded-lg border border-outline-strong px-3 py-1.5 text-sm"
               >
                 Cancel
               </button>
@@ -245,12 +245,12 @@ export default function ListSettingsDialog({
             </div>
 
             <div>
-              <div className="mb-1 flex items-center justify-between text-xs text-zinc-500">
+              <div className="mb-1 flex items-center justify-between text-xs text-ink-muted">
                 <span>Fields</span>
                 <button
                   type="button"
                   onClick={openPicker}
-                  className="text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                  className="text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200"
                 >
                   + Add / Remove Fields
                 </button>
@@ -260,7 +260,7 @@ export default function ListSettingsDialog({
                   <li
                     key={f.fieldname}
                     data-fieldname={f.fieldname}
-                    className="flex items-center gap-2 rounded-md border border-zinc-200 px-2 py-1 text-sm dark:border-zinc-700"
+                    className="flex items-center gap-2 rounded-md border border-outline-strong px-2 py-1 text-sm"
                   >
                     <span className="flex-1 truncate">{f.label ?? f.fieldname}</span>
                     <input
@@ -275,7 +275,7 @@ export default function ListSettingsDialog({
                           )
                         )
                       }
-                      className="h-6 w-14 rounded border border-zinc-200 bg-transparent px-1 text-right text-xs dark:border-zinc-700"
+                      className="h-6 w-14 rounded border border-outline-strong bg-transparent px-1 text-right text-xs"
                     />
                     {i > 0 && (
                       <>
@@ -283,7 +283,7 @@ export default function ListSettingsDialog({
                           type="button"
                           aria-label={`Move ${f.label ?? f.fieldname} up`}
                           onClick={() => move(i, -1)}
-                          className="text-zinc-500 hover:text-zinc-700"
+                          className="text-ink-muted hover:text-zinc-700"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -291,7 +291,7 @@ export default function ListSettingsDialog({
                           type="button"
                           aria-label={`Move ${f.label ?? f.fieldname} down`}
                           onClick={() => move(i, 1)}
-                          className="text-zinc-500 hover:text-zinc-700"
+                          className="text-ink-muted hover:text-zinc-700"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -302,7 +302,7 @@ export default function ListSettingsDialog({
                         type="button"
                         aria-label={`Remove ${f.label ?? f.fieldname}`}
                         onClick={() => setFields((fs) => fs.filter((_, j) => j !== i))}
-                        className="text-zinc-500 hover:text-zinc-700"
+                        className="text-ink-muted hover:text-zinc-700"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -316,7 +316,7 @@ export default function ListSettingsDialog({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm dark:border-zinc-700"
+                className="rounded-lg border border-outline-strong px-3 py-1.5 text-sm"
               >
                 Cancel
               </button>

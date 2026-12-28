@@ -105,7 +105,7 @@ export function LayoutMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Layout: ${activeLabel}`}
-        className="inline-flex max-w-[12rem] items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+        className="inline-flex max-w-[12rem] items-center gap-1.5 rounded-lg border border-outline-strong px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-surface-hover dark:text-zinc-200"
       >
         <LayoutList className="h-3.5 w-3.5 shrink-0" />
         <span className="truncate">{activeLabel}</span>
@@ -220,10 +220,10 @@ function LayoutFiltersSection({
 }) {
   const sorts = useMemo(() => sortOptions(meta), [meta]);
   return (
-    <section className="space-y-2 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+    <section className="space-y-2 border-t border-outline pt-3">
       <h3 className="font-semibold">Filters &amp; Sorting</h3>
       {filters.length === 0 ? (
-        <p className="text-xs text-zinc-500">No filters selected</p>
+        <p className="text-xs text-ink-muted">No filters selected</p>
       ) : (
         <ul className="flex flex-wrap gap-1.5" aria-label="Layout filters">
           {filters.map((f, i) => (
@@ -244,7 +244,7 @@ function LayoutFiltersSection({
           ))}
         </ul>
       )}
-      <div className="max-w-md rounded-lg border border-zinc-200 p-2 dark:border-zinc-700">
+      <div className="max-w-md rounded-lg border border-outline-strong p-2">
         <FilterEditor
           meta={meta}
           onAdd={(f) =>
@@ -254,12 +254,12 @@ function LayoutFiltersSection({
       </div>
       <div className="flex flex-wrap gap-3">
         <label className="space-y-1">
-          <span className="block text-xs text-zinc-500">Sort Field *</span>
+          <span className="block text-xs text-ink-muted">Sort Field *</span>
           <select
             aria-label="Sort Field"
             value={sortField}
             onChange={(e) => setSortField(e.target.value)}
-            className="rounded-md border border-zinc-300 px-2 py-1.5 dark:border-zinc-700 dark:bg-zinc-900"
+            className="rounded-md border border-outline-strong px-2 py-1.5 dark:bg-zinc-900"
           >
             {!sorts.some((s) => s.value === sortField) && (
               <option value={sortField}>{fieldLabel(meta, sortField)}</option>
@@ -272,12 +272,12 @@ function LayoutFiltersSection({
           </select>
         </label>
         <label className="space-y-1">
-          <span className="block text-xs text-zinc-500">Sort Order *</span>
+          <span className="block text-xs text-ink-muted">Sort Order *</span>
           <select
             aria-label="Sort Order"
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
-            className="rounded-md border border-zinc-300 px-2 py-1.5 dark:border-zinc-700 dark:bg-zinc-900"
+            className="rounded-md border border-outline-strong px-2 py-1.5 dark:bg-zinc-900"
           >
             <option value="desc">Descending</option>
             <option value="asc">Ascending</option>
@@ -310,11 +310,11 @@ function LayoutColumnsSection({
     setColumns(next);
   };
   return (
-    <section className="space-y-2 border-t border-zinc-100 pt-3 dark:border-zinc-800">
+    <section className="space-y-2 border-t border-outline pt-3">
       <h3 className="font-semibold">Columns</h3>
       <ul
         aria-label="Layout columns"
-        className="divide-y divide-zinc-100 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-700"
+        className="divide-y divide-outline rounded-lg border border-outline-strong"
       >
         {columns.map((c, i) => (
           <li
@@ -340,14 +340,14 @@ function LayoutColumnsSection({
                   )
                 )
               }
-              className="w-20 rounded-md border border-zinc-200 px-2 py-0.5 text-right text-xs dark:border-zinc-700 dark:bg-zinc-900"
+              className="w-20 rounded-md border border-outline-strong px-2 py-0.5 text-right text-xs dark:bg-zinc-900"
             />
             <button
               type="button"
               aria-label={`Move ${c.label || c.fieldname} up`}
               disabled={i === 0}
               onClick={() => move(i, -1)}
-              className="rounded p-1 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:hover:bg-zinc-800"
+              className="rounded p-1 text-ink-muted hover:bg-surface-hover disabled:opacity-30"
             >
               <ArrowUp className="h-3.5 w-3.5" />
             </button>
@@ -356,7 +356,7 @@ function LayoutColumnsSection({
               aria-label={`Move ${c.label || c.fieldname} down`}
               disabled={i === columns.length - 1}
               onClick={() => move(i, 1)}
-              className="rounded p-1 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:hover:bg-zinc-800"
+              className="rounded p-1 text-ink-muted hover:bg-surface-hover disabled:opacity-30"
             >
               <ArrowDown className="h-3.5 w-3.5" />
             </button>
@@ -364,7 +364,7 @@ function LayoutColumnsSection({
               type="button"
               aria-label={`Remove column ${c.label || c.fieldname}`}
               onClick={() => setColumns(columns.filter((_, j) => j !== i))}
-              className="rounded p-1 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="rounded p-1 text-ink-muted hover:bg-surface-hover"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -376,7 +376,7 @@ function LayoutColumnsSection({
           aria-label="Add column"
           value={addField}
           onChange={(e) => setAddField(e.target.value)}
-          className="rounded-md border border-zinc-300 px-2 py-1.5 dark:border-zinc-700 dark:bg-zinc-900"
+          className="rounded-md border border-outline-strong px-2 py-1.5 dark:bg-zinc-900"
         >
           <option value="">Add a field…</option>
           {addable.map((f) => (
@@ -397,7 +397,7 @@ function LayoutColumnsSection({
               ]);
             setAddField("");
           }}
-          className="rounded-md border border-zinc-200 px-2 py-1 text-xs disabled:opacity-40 dark:border-zinc-700"
+          className="rounded-md border border-outline-strong px-2 py-1 text-xs disabled:opacity-40"
         >
           Add
         </button>
@@ -448,13 +448,13 @@ function LayoutScopeFields({
               onChange={(e) => setIsStandard(e.target.checked)}
             />{" "}
             Standard
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-ink-muted">
               Exported to the module and shipped with its app
             </span>
           </label>
           {isStandard && (
             <div className="max-w-xs">
-              <span className="text-xs text-zinc-500">Module *</span>
+              <span className="text-xs text-ink-muted">Module *</span>
               <LinkInput doctype="Module Def" value={module} onChange={setModule} />
             </div>
           )}
@@ -557,7 +557,7 @@ export function LayoutDialog({
               aria-label="Layout name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-900"
+              className="w-full rounded-lg border border-outline-strong px-3 py-2 dark:bg-zinc-900"
             />
           </label>
           <LayoutScopeFields
@@ -586,7 +586,7 @@ export function LayoutDialog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm dark:border-zinc-700"
+            className="rounded-lg border border-outline-strong px-3 py-1.5 text-sm"
           >
             Cancel
           </button>
@@ -640,10 +640,10 @@ export function ManageLayoutsDialog({
         {layouts.length === 0 ? (
           <div className="py-8 text-center">
             <p className="font-medium">No saved layouts yet</p>
-            <p className="text-sm text-zinc-500">Layouts you create will show up here.</p>
+            <p className="text-sm text-ink-muted">Layouts you create will show up here.</p>
           </div>
         ) : (
-          <ul aria-label="Saved layouts" className="divide-y divide-zinc-100 dark:divide-zinc-800">
+          <ul aria-label="Saved layouts" className="divide-y divide-outline">
             {layouts.map((l) => {
               const can = canEditLayout(l, ctx);
               const scope = l.is_standard ? "Standard" : l.for_user ? "Personal" : "Global";
@@ -655,7 +655,7 @@ export function ManageLayoutsDialog({
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="truncate font-medium">{layoutLabel(l)}</span>
-                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] text-ink-muted dark:bg-zinc-800">
                       {scope}
                     </span>
                   </span>
@@ -672,7 +672,7 @@ export function ManageLayoutsDialog({
                       <button
                         type="button"
                         onClick={() => setConfirm(null)}
-                        className="rounded border border-zinc-200 px-2 py-0.5 dark:border-zinc-700"
+                        className="rounded border border-outline-strong px-2 py-0.5"
                       >
                         No
                       </button>
@@ -685,7 +685,7 @@ export function ManageLayoutsDialog({
                         title="Edit"
                         disabled={!can}
                         onClick={() => onEdit(l)}
-                        className="rounded p-1.5 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:hover:bg-zinc-800"
+                        className="rounded p-1.5 text-ink-muted hover:bg-surface-hover disabled:opacity-30"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -694,7 +694,7 @@ export function ManageLayoutsDialog({
                         aria-label={`Duplicate ${l.filter_name}`}
                         title="Duplicate"
                         onClick={() => onDuplicate(l)}
-                        className="rounded p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                        className="rounded p-1.5 text-ink-muted hover:bg-surface-hover"
                       >
                         <Copy className="h-3.5 w-3.5" />
                       </button>
@@ -704,7 +704,7 @@ export function ManageLayoutsDialog({
                         title="Delete"
                         disabled={!can}
                         onClick={() => setConfirm(l)}
-                        className="rounded p-1.5 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:hover:bg-zinc-800"
+                        className="rounded p-1.5 text-ink-muted hover:bg-surface-hover disabled:opacity-30"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

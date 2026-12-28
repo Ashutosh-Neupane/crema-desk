@@ -53,11 +53,11 @@ const NO_EDIT = new Set([
   "Code",
 ]);
 const inputCls =
-  "h-9 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm dark:text-zinc-100";
 const primaryBtn =
   "rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900";
 const ghostBtn =
-  "rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200";
+  "rounded-lg border border-outline-strong px-4 py-2 text-sm dark:text-zinc-200";
 
 type ConfirmKind = "delete" | "submit" | "cancel" | { workflow: string };
 
@@ -534,7 +534,7 @@ function AssignDialog({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             rows={3}
-            className="mt-1 w-full rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-sm font-normal dark:border-zinc-700 dark:bg-zinc-900"
+            className="mt-1 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 py-1.5 text-sm font-normal"
           />
         </label>
         <DialogFooter>

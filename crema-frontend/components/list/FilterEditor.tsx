@@ -9,7 +9,7 @@ import { OPERATORS, filterableFields } from "@/components/list/filterModel";
 import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
 
 const selectCls =
-  "h-8 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100";
 const NUMERIC = new Set(["Int", "Float", "Currency", "Percent"]);
 
 /** the typed value as the filter tuple stores it (like → %v%, is → set / not set, Check → 1 / 0) */
@@ -91,7 +91,7 @@ function FilterValueInput({
       onChange={(e) => setValue(e.target.value)}
       onKeyDown={(e) => e.key === "Enter" && onEnter()}
       placeholder="Value"
-      className="h-8 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+      className="h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm dark:text-zinc-100"
     />
   );
 }
@@ -101,13 +101,13 @@ function CurrentFilters({ fields, filters, setFilters }: { fields: DocField[]; f
   if (!filters.length) return null;
   const label = (fn: string) => fields.find((f) => f.fieldname === fn)?.label || fn;
   return (
-    <ul className="space-y-1 border-b border-zinc-200 pb-2 dark:border-zinc-700">
+    <ul className="space-y-1 border-b border-outline-strong pb-2">
       {filters.map((f, i) => (
         <li key={`${f[1]}|${f[2]}|${JSON.stringify(f[3])}`} className="flex min-w-0 items-center gap-2 rounded-md bg-zinc-50 px-2 py-1 text-xs dark:bg-zinc-800">
           <span className="min-w-0 flex-1 truncate text-zinc-700 dark:text-zinc-200">
-            <span className="font-medium">{label(String(f[1]))}</span> <span className="text-zinc-500">{OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}</span> {String(f[3] ?? "").replace(/^%|%$/g, "")}
+            <span className="font-medium">{label(String(f[1]))}</span> <span className="text-ink-muted">{OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}</span> {String(f[3] ?? "").replace(/^%|%$/g, "")}
           </span>
-          <button type="button" onClick={() => setFilters(filters.filter((_, j) => j !== i))} aria-label={`Remove ${label(String(f[1]))} filter`} className="shrink-0 rounded p-0.5 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-700">
+          <button type="button" onClick={() => setFilters(filters.filter((_, j) => j !== i))} aria-label={`Remove ${label(String(f[1]))} filter`} className="shrink-0 rounded p-0.5 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-700">
             <X className="h-3 w-3" />
           </button>
         </li>
@@ -158,7 +158,7 @@ export default function FilterEditor({
             setFieldname(e.target.value);
             setValue("");
           }}
-          className="h-8 w-full min-w-0 rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="h-8 w-full min-w-0 rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100"
         >
           {fields.map((f) => (
             <option key={f.fieldname} value={f.fieldname}>
@@ -170,7 +170,7 @@ export default function FilterEditor({
           aria-label="Filter operator"
           value={op}
           onChange={(e) => setOp(e.target.value)}
-          className="h-8 w-full min-w-0 rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="h-8 w-full min-w-0 rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100"
         >
           {OPERATORS.map((o) => (
             <option key={o.op} value={o.op}>

@@ -23,10 +23,10 @@ function ListEmpty({
   onClear: () => void;
   onAdd: () => void;
 }) {
-  const linkCls = "mt-3 text-sm font-medium text-zinc-900 underline dark:text-zinc-100";
+  const linkCls = "mt-3 text-sm font-medium text-ink underline";
   return (
     <div className="px-6 py-14 text-center">
-      <p className="text-sm text-zinc-500">
+      <p className="text-sm text-ink-muted">
         {filtered ? `No ${doctype} matches these filters` : `You haven't created a ${doctype} yet`}
       </p>
       {filtered ? (
@@ -57,7 +57,7 @@ function ListPager({
   onMore: () => void;
 }) {
   return (
-    <div className="flex items-center gap-2 border-t border-zinc-100 px-3 py-2 text-xs text-zinc-500 dark:border-zinc-800">
+    <div className="flex items-center gap-2 border-t border-outline px-3 py-2 text-xs text-ink-muted">
       {PAGE_SIZES.map((n) => (
         <button
           key={n}
@@ -72,7 +72,7 @@ function ListPager({
         <button
           type="button"
           onClick={onMore}
-          className="ml-auto rounded-md border border-zinc-200 px-3 py-1 text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          className="ml-auto rounded-md border border-outline-strong px-3 py-1 text-zinc-700 hover:bg-surface-hover dark:text-zinc-200"
         >
           Load more
         </button>
@@ -115,7 +115,7 @@ export function ListBody({
   const { rows, total } = list;
   const [pageStep, setPageStep] = useState(20);
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="overflow-hidden rounded-xl border border-outline bg-surface-raised">
       {phone ? (
         <ListCards rows={rows} total={total} showCount={showCount} c={c} sel={sel} />
       ) : (
@@ -139,7 +139,7 @@ export function ListBody({
           onAdd={onAdd}
         />
       )}
-      {list.isLoading && <div className="h-40 animate-pulse bg-zinc-50 dark:bg-zinc-900" />}
+      {list.isLoading && <div className="h-40 animate-pulse bg-surface-base" />}
       {rows.length > 0 && (
         <ListPager
           pageStep={pageStep}

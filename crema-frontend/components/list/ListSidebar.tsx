@@ -101,10 +101,10 @@ function GroupByDropdown({
       <PopoverTrigger
         aria-label={`${label} group by`}
         data-active={applied ? "true" : undefined}
-        className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 ${applied ? "border-zinc-900 text-zinc-900 dark:border-zinc-100 dark:text-zinc-100" : "border-zinc-200 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"}`}
+        className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-sm hover:bg-surface-hover ${applied ? "border-zinc-900 text-zinc-900 dark:border-zinc-100 dark:text-zinc-100" : "border-zinc-200 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"}`}
       >
         {label}
-        <ChevronsUpDown className="h-3 w-3 text-zinc-500" />
+        <ChevronsUpDown className="h-3 w-3 text-ink-muted" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-2">
         <input
@@ -112,10 +112,10 @@ function GroupByDropdown({
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search"
           aria-label={`Search ${label}`}
-          className="mb-1 h-7 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="mb-1 h-7 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100"
         />
         <ul aria-label={`${label} values`} className="max-h-72 overflow-auto">
-          {isLoading && <li className="px-2 py-1.5 text-sm text-zinc-500">Loading…</li>}
+          {isLoading && <li className="px-2 py-1.5 text-sm text-ink-muted">Loading…</li>}
           {items.map((i) => {
             const sel = isApplied(i.key);
             return (
@@ -127,13 +127,13 @@ function GroupByDropdown({
                     onPick(fieldname, i.key, sel);
                     setOpen(false);
                   }}
-                  className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-surface-hover"
                 >
                   <span className="w-3.5 shrink-0">{sel && <Check className="h-3.5 w-3.5" />}</span>
                   <span className="min-w-0 flex-1 truncate text-zinc-700 dark:text-zinc-200">
                     {i.label}
                   </span>
-                  <span className="rounded-full bg-zinc-100 px-1.5 text-xs tabular-nums text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                  <span className="rounded-full bg-zinc-100 px-1.5 text-xs tabular-nums text-ink-muted dark:bg-zinc-800">
                     {i.count}
                   </span>
                 </button>
@@ -141,7 +141,7 @@ function GroupByDropdown({
             );
           })}
           {data && !items.length && (
-            <li className="px-2 py-1.5 text-sm text-zinc-500">
+            <li className="px-2 py-1.5 text-sm text-ink-muted">
               {fieldname === "tags" ? "No records tagged." : "No filters found"}
             </li>
           )}
@@ -192,16 +192,16 @@ function Customize({
       <PopoverTrigger
         aria-label="Customize sidebar filters"
         title="Choose the sidebar filters"
-        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-outline-strong text-ink-muted hover:bg-surface-hover"
       >
         <Settings2 className="h-3.5 w-3.5" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-2">
-        <p className="px-1 pb-1 text-xs font-medium text-zinc-500">Select Filters</p>
+        <p className="px-1 pb-1 text-xs font-medium text-ink-muted">Select Filters</p>
         <ul className="max-h-72 overflow-auto">
           {options.map((f) => (
             <li key={f.fieldname}>
-              <label className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
+              <label className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-sm hover:bg-surface-hover">
                 <input
                   type="checkbox"
                   checked={savedSet.has(f.fieldname)}
@@ -213,7 +213,7 @@ function Customize({
               </label>
             </li>
           ))}
-          {!options.length && <li className="px-2 py-1.5 text-sm text-zinc-500">No fields</li>}
+          {!options.length && <li className="px-2 py-1.5 text-sm text-ink-muted">No fields</li>}
         </ul>
       </PopoverContent>
     </Popover>

@@ -29,7 +29,7 @@ const text = (v: unknown) =>
     .replace(/<[^>]*>/g, "")
     .trim();
 const btn =
-  "inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+  "inline-flex items-center gap-1 rounded-lg border border-outline-strong px-3 py-2 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 export function ToolbarButtons({ items }: { items: PageItem[] }) {
   if (!items.length) return null;
@@ -105,14 +105,14 @@ export function RowButtons({
             e.stopPropagation();
             call(button, "action", undefined);
           }}
-          className="max-w-[10rem] truncate rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          className="max-w-[10rem] truncate rounded-md border border-outline-strong px-2 py-0.5 text-xs text-zinc-700 hover:bg-surface-hover dark:text-zinc-200"
         >
           {text(call(button, "get_label", ""))}
         </button>
       )}
       {dropdown && items.length > 0 && (
         <DropdownMenu>
-          <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+          <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-md border border-outline-strong px-2 py-0.5 text-xs text-zinc-700 hover:bg-surface-hover dark:text-zinc-200">
             {text(dropdown.get_label)} <ChevronsUpDown className="h-3 w-3" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

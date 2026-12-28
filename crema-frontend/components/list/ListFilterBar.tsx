@@ -26,9 +26,9 @@ import { OPERATORS, describeValue, fieldLabel } from "@/components/list/filterMo
 import { sortableFields, type Sort } from "@/components/list/listModel";
 
 const controlCls =
-  "h-8 rounded-md border border-zinc-200 bg-white text-sm text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200";
+  "h-8 rounded-md border border-outline-strong bg-surface-raised text-sm text-zinc-700 dark:text-zinc-200";
 const triggerCls =
-  "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+  "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 /** one in_standard_filter field shown inline (an equality filter) */
 function StandardFilter({
@@ -105,7 +105,7 @@ function StandardFilter({
       onBlur={(e) => onChange(e.target.value)}
       onKeyDown={(e) => e.key === "Enter" && onChange((e.target as HTMLInputElement).value)}
       placeholder={label}
-      className="h-8 w-40 rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+      className="h-8 w-40 rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm dark:text-zinc-100"
     />
   );
 }
@@ -123,7 +123,7 @@ export function SortControl({
   return (
     <div className="flex items-center gap-1">
       {/* the word says what the bare field name ("ID", "Last Updated On") in the select is for */}
-      <span aria-hidden="true" className="text-xs text-zinc-500">
+      <span aria-hidden="true" className="text-xs text-ink-muted">
         Sort
       </span>
       <select
@@ -143,7 +143,7 @@ export function SortControl({
         onClick={() => setSort({ field: sort.field, order: sort.order === "asc" ? "desc" : "asc" })}
         aria-label={sort.order === "asc" ? "Ascending" : "Descending"}
         title={sort.order === "asc" ? "Ascending: click to sort descending" : "Descending: click to sort ascending"}
-        className="rounded-md border border-zinc-200 p-1.5 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+        className="rounded-md border border-outline-strong p-1.5 text-ink-muted hover:bg-surface-hover"
       >
         {sort.order === "asc" ? (
           <ArrowUpNarrowWide className="h-4 w-4" />
@@ -204,12 +204,12 @@ export function ListFilterBar({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <div className="relative w-full sm:w-56">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={`Search ${subjectLabel}`}
-          className="h-8 w-full rounded-md border border-zinc-200 bg-white pl-8 pr-2.5 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="h-8 w-full rounded-md border border-outline-strong bg-surface-raised pl-8 pr-2.5 text-sm text-ink placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"
         />
       </div>
       {phone && (standardFilters.length > 0 || showSidebar) && (
@@ -266,7 +266,7 @@ export function ListFilterBar({
 
       {/* every filter sits in an inline field (no chip row below): Clear all lives here instead */}
       {filters.length > 0 && !phone && filters.every((f) => isInline(f, standardFilters)) && (
-        <button type="button" onClick={() => setFilters([])} className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">
+        <button type="button" onClick={() => setFilters([])} className="text-xs text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200">
           Clear all
         </button>
       )}
@@ -294,11 +294,11 @@ export function ActiveFilters({
       {shown.map(({ f, i }) => (
         <span
           key={`${f[1]}|${f[2]}|${JSON.stringify(f[3])}`}
-          className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 py-0.5 pl-2.5 pr-1 text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+          className="inline-flex items-center gap-1 rounded-full border border-outline-strong bg-zinc-50 py-0.5 pl-2.5 pr-1 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
         >
-          <ListFilter className="h-3 w-3 text-zinc-500" />
+          <ListFilter className="h-3 w-3 text-ink-muted" />
           <span className="font-medium">{fieldLabel(meta, f[1])}</span>
-          <span className="text-zinc-500">
+          <span className="text-ink-muted">
             {OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}
           </span>
           <span>{describeValue(f[3]).replace(/^%|%$/g, "")}</span>
@@ -315,7 +315,7 @@ export function ActiveFilters({
       <button
         type="button"
         onClick={() => setFilters([])}
-        className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+        className="text-xs text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200"
       >
         Clear all
       </button>
