@@ -16,6 +16,8 @@
   --gray-400: #c7c7c7;
   --gray-500: #999999;
   --gray-600: #7c7c7c;
+  --zinc-500-ink: #6e6e6e; /* 5.1:1 on white, 4.6:1 on gray-100 */
+  --zinc-600-ink: #5e5e5e; /* 6.6:1 on white */
   --gray-700: #525252;
   --gray-800: #383838;
   --gray-900: #171717;
@@ -93,6 +95,8 @@
 
 [data-theme="dark"] {
   color-scheme: dark; /* native checkboxes, date inputs, selects and scrollbars follow the theme */
+  --zinc-500-ink: var(--gray-500);
+  --zinc-600-ink: var(--gray-600);
   /* Raw gray scale stays fixed in dark mode (same as Frappe); the semantic
      surface/ink aliases flip instead — exactly how espresso dark works. */
   --bg-color: #171717; /* surface-base = gray-950 */
@@ -165,8 +169,10 @@
   --color-zinc-200: var(--gray-200);
   --color-zinc-300: var(--gray-300);
   --color-zinc-400: var(--gray-400);
-  --color-zinc-500: var(--gray-500);
-  --color-zinc-600: var(--gray-600);
+  /* 500 and 600 carry text (hints, labels, sidebar links, placeholders): in light they are one step darker than
+     Frappe's #999999 (2.8:1) and #7c7c7c (4.2:1), so they read at AA; dark keeps Frappe's values (see --zinc-*-ink) */
+  --color-zinc-500: var(--zinc-500-ink);
+  --color-zinc-600: var(--zinc-600-ink);
   --color-zinc-700: var(--gray-700);
   --color-zinc-800: var(--gray-800);
   --color-zinc-900: var(--gray-900);
@@ -274,6 +280,11 @@ textarea:focus-visible,
 [tabindex]:not([tabindex="-1"]):focus-visible {
   outline: none;
   box-shadow: var(--focus-default);
+}
+
+/* the ⌘K and Jump-to-field search inputs fill their rounded dialog, which is the focus context: no box inside it */
+[cmdk-input]:focus-visible {
+  box-shadow: none;
 }
 
 /* native checkboxes and radios (report filters, list selection) in the theme's ink instead of the browser's blue */
@@ -541,6 +552,8 @@ h3 {
 
 /* high contrast: data-contrast="more" forces it; the OS setting turns it on unless data-contrast="normal" */
 [data-contrast="more"] {
+  --zinc-500-ink: #3d3d3d;
+  --zinc-600-ink: #2b2b2b;
   --text-color: #000000;
   --text-muted: #2b2b2b;
   --text-light: #3d3d3d;
@@ -566,6 +579,8 @@ h3 {
 }
 [data-theme="dark"][data-contrast="more"],
 [data-theme="dark"] [data-contrast="more"] {
+  --zinc-500-ink: #cccccc;
+  --zinc-600-ink: #e6e6e6;
   --text-color: #ffffff;
   --text-muted: #e6e6e6;
   --text-light: #cccccc;
@@ -681,7 +696,7 @@ h3 {
   --ink-muted: var(--text-muted);
   --ink-subtle: var(--text-light);
   --ink-inverse: #ffffff;
-  --ink-link: var(--link-color, var(--blue-700));
+  --ink-link: #0a6cc4; /* Frappe's blue-600 link is 4.2:1 on white; this step is 5.3:1 (4.8 on gray-100) */
   --ink-disabled: var(--gray-500, #999999);
 
   /* outlines */
@@ -724,6 +739,7 @@ h3 {
 }
 
 [data-theme="dark"] {
+  --ink-link: var(--link-color);
   --surface-base: #171717;
   --surface-raised: #1f1f1f;
   --surface-sunken: #141414;
@@ -745,6 +761,7 @@ h3 {
 }
 
 [data-contrast="more"] {
+  --ink-link: var(--link-color);
   --accent: #000000;
   --ink-disabled: #525252;
   --ai-fg: #3b2391;
@@ -793,10 +810,6 @@ h3 {
  * 4.2:1). Classic keeps its colours; dark and high contrast already pass and keep theirs. */
 :root[data-layout="new"]:not([data-theme="dark"]):not([data-contrast="more"]) {
   --text-muted: #6b6b6b;
-}
-/* text-zinc-500 (tabs, hints, grid headers) in the same AA grey; the theme is inline, so the class is what to change */
-:root[data-layout="new"]:not([data-theme="dark"]):not([data-contrast="more"]) .text-zinc-500 {
-  color: #6b6b6b;
 }
 
 /* Small motion for the New layout (docs/PHASE2_DESIGN.md § 2.3). Every duration and delay is a token, and the tokens
