@@ -43,3 +43,6 @@ next-env.d.ts
 
 # e2e screenshots when OUT is not set
 smoke-shots/
+
+# Impeccable design-tool state (critique snapshots, live server)
+.impeccable/
