@@ -111,16 +111,21 @@ export default function FormBody({
     }
     // read-only / submitted tables with no rows have nothing to show either
     if (!hidden && (merged.fieldtype === "Table" || merged.fieldtype === "Table MultiSelect") && (ro || (readOnly && !merged.allow_on_submit)) && isEmpty(values[df.fieldname])) hidden = true;
-    return { ...merged, read_only: ro ? 1 : 0, reqd: reqd ? 1 : 0, _hidden: hidden };
+    // a submitted / read-only field can't be filled in, so it shows no required asterisk (Desk shows none in read mode;
+    // critique F25); a field still editable after submit (allow_on_submit) keeps it
+    const locked = ro || (readOnly && !merged.allow_on_submit);
+    return { ...merged, read_only: ro ? 1 : 0, reqd: reqd && !locked ? 1 : 0, _hidden: hidden };
   };
 
-  const renderField = (raw: DocField) => {
+  /** `heading`: the section heading the field sits under; a table labelled the same doesn't say it twice (critique F26) */
+  const renderField = (raw: DocField, heading = "") => {
     const df = effective(raw);
     if (df._hidden) return null;
     if ((df.fieldtype === "Table" || df.fieldtype === "Table MultiSelect") && renderTable) {
+      const repeats = !!heading && (df.label ?? "").trim().toLowerCase() === heading.trim().toLowerCase();
       return (
         <div key={df.fieldname} data-fieldtype={df.fieldtype} className="flex min-w-0 flex-col gap-1.5">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <label className={repeats ? "sr-only" : "text-sm font-medium text-zinc-700 dark:text-zinc-300"}>
             {df.label}
             {!!df.reqd && <span aria-hidden="true" className="ml-0.5 text-red-500">*</span>}
           </label>
@@ -164,7 +169,7 @@ export default function FormBody({
   const sectionHasError = (fields: DocField[]) => fields.some((f) => errors[f.fieldname] || Object.keys(errors).some((k) => k.startsWith(`${f.fieldname}.`)));
 
   /** `next`: the section after it in the same tab. An unlabelled one continues this section (Desk draws them as one) */
-  const renderSection = (section: (typeof layout.sections)[number], next?: (typeof layout.sections)[number]) => {
+  const renderSection = (section: (typeof layout.sections)[number], next?: (typeof layout.sections)[number], heading = "") => {
     if (section.depends_on && !evalWith(String(section.depends_on), ctx, parent)) return null;
     const cols = (section.columnFields ?? [section.fields]).map((col) => (col as DocField[]).filter((f) => !effective(f)._hidden));
     if (!cols.some((c) => c.length)) return null;
@@ -195,7 +200,7 @@ export default function FormBody({
         cards={cards}
         onToggle={() => (plan.mode === "fold" ? flipOpened(section.fieldname) : flipToggled(section.fieldname))}
         onMore={() => flipOpened(`${section.fieldname}:more`)}
-        renderField={renderField}
+        renderField={(f) => renderField(f, heading)}
       />
     );
   };
@@ -211,11 +216,20 @@ export default function FormBody({
   const shown = tabs.length ? layout.sections.filter((s) => s.tab === current) : layout.sections;
   const tabErrors = (tab: string) => layout.sections.filter((s) => s.tab === tab).flatMap((s) => [...s.fields, ...s.childTables]).filter((f) => sectionHasError([f as DocField])).length;
 
+  // the heading a section's fields read under: its own label, or the one it continues (an unlabelled section)
+  const headingOver = (i: number) => {
+    for (let j = i; j >= 0; j--) {
+      const label = shown[j].showLabel !== false ? (shown[j].label ?? "") : "";
+      if (label) return label;
+    }
+    return "";
+  };
+
   return (
     <div className={compact ? "@container" : "@container overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}>
       {tabs.length > 1 && <FormTabs tabs={tabs} current={current} onSelect={setActiveTab} errors={tabErrors} cards={cards} compact={compact} shown={TABS_SHOWN} />}
       {shown.map((s, i) => (
-        <Fragment key={s.fieldname}>{renderSection(s, shown[i + 1])}</Fragment>
+        <Fragment key={s.fieldname}>{renderSection(s, shown[i + 1], headingOver(i))}</Fragment>
       ))}
       {current && tabExtras?.[current]}
     </div>
