@@ -64,7 +64,7 @@ export function SelectContent({ className = "", children }: { className?: string
   if (!open) return null;
 
   return (
-    <div className={`absolute z-50 top-full mt-1 max-h-60 w-full overflow-auto rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-800 ${className}`}>
+    <div className={`absolute z-50 top-full mt-1 max-h-60 w-full overflow-auto rounded-lg border border-outline-strong bg-white py-1 shadow-lg dark:bg-zinc-800 ${className}`}>
       {children}
     </div>
   );

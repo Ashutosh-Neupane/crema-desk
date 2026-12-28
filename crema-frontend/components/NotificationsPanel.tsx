@@ -81,9 +81,9 @@ export default function NotificationsPanel() {
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         title="Notifications"
-        className="relative rounded-lg p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        className="relative rounded-lg p-1.5 hover:bg-surface-hover transition-colors"
       >
-        <Bell className="h-4 w-4 text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
+        <Bell className="h-4 w-4 text-ink-muted" aria-hidden="true" />
         {unreadCount > 0 && (
           <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-semibold leading-none text-white tabular-nums">
             {unreadCount > 9 ? "9+" : unreadCount}
@@ -95,10 +95,10 @@ export default function NotificationsPanel() {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" role="presentation" aria-hidden="true" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 top-14 z-50 w-96 rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
-            <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-700">
+          <div className="absolute right-0 top-14 z-50 w-96 rounded-xl border border-outline-strong bg-surface-raised shadow-2xl">
+            <div className="flex items-center justify-between border-b border-outline-strong px-4 py-3">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Notifications</h3>
+                <h3 className="text-sm font-semibold text-ink">Notifications</h3>
                 {unreadCount > 0 && (
                   <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/30 dark:text-red-400">
                     {unreadCount} unread
@@ -108,7 +108,7 @@ export default function NotificationsPanel() {
               {unreadCount > 0 && (
                 <button
                   onClick={handleMarkAllRead}
-                  className="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="flex items-center gap-1 text-xs text-ink-muted hover:text-ink"
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
                   Mark all read
@@ -136,7 +136,7 @@ export default function NotificationsPanel() {
                         }
                       }}
                       className={[
-                        "cursor-pointer px-4 py-3 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800",
+                        "cursor-pointer px-4 py-3 transition-colors hover:bg-surface-hover",
                         !notification.read && "bg-blue-50/50 dark:bg-blue-900/10",
                       ].join(" ")}
                     >
@@ -149,10 +149,10 @@ export default function NotificationsPanel() {
                           !notification.type || notification.type === "info" && "bg-blue-500",
                         ].join(" ")} />
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm text-zinc-900 dark:text-zinc-100">
+                          <p className="text-sm text-ink">
                             {notification.subject}
                           </p>
-                          <div className="mt-1 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                          <div className="mt-1 flex items-center gap-2 text-xs text-ink-muted">
                             <Clock className="h-3 w-3" />
                             {formatTimeAgo(notification.creation)}
                           </div>
@@ -167,19 +167,19 @@ export default function NotificationsPanel() {
               ) : (
                 <div className="flex flex-col items-center justify-center gap-2 p-8 text-center">
                   <Bell className="h-8 w-8 text-zinc-300 dark:text-zinc-600" />
-                  <p className="text-sm text-zinc-500">No notifications</p>
+                  <p className="text-sm text-ink-muted">No notifications</p>
                 </div>
               )}
             </div>
 
             {notifications && notifications.length > 0 && (
-              <div className="border-t border-zinc-200 px-4 py-2 dark:border-zinc-700">
+              <div className="border-t border-outline-strong px-4 py-2">
                 <button
                   onClick={() => {
                     setIsOpen(false);
                     router.push("/desk/notifications");
                   }}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg py-2 text-sm text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg py-2 text-sm text-ink-muted hover:bg-surface-hover"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   View all notifications

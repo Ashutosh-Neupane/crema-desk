@@ -15,11 +15,11 @@ export function PageHeader({ title, description, actions, className }: PageHeade
   return (
     <div className={["mb-6 flex flex-wrap items-start justify-between gap-3", className].filter(Boolean).join(" ")}>
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {title}
         </h1>
         {description && (
-          <p className="mt-1 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 max-w-2xl text-sm text-ink-muted">
             {description}
           </p>
         )}

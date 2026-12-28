@@ -62,7 +62,7 @@ export function DropdownMenu({
 }
 
 export function DropdownMenuLabel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`px-3 pb-1 pt-2 text-xs font-medium text-zinc-500 ${className}`}>{children}</div>;
+  return <div className={`px-3 pb-1 pt-2 text-xs font-medium text-ink-muted ${className}`}>{children}</div>;
 }
 
 export function DropdownMenuTrigger({ children, onClick, ...props }: { children: React.ReactNode } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
@@ -92,7 +92,7 @@ export function DropdownMenuContent({ children, className = "", align = "start" 
   const alignClass = align === "end" ? "right-0" : align === "center" ? "left-1/2 -translate-x-1/2" : "left-0";
 
   return (
-    <div className={`absolute z-50 mt-1 min-w-[180px] rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-800 ${alignClass} ${className}`}>
+    <div className={`absolute z-50 mt-1 min-w-[180px] rounded-lg border border-outline-strong bg-white py-1 shadow-lg dark:bg-zinc-800 ${alignClass} ${className}`}>
       {children}
     </div>
   );

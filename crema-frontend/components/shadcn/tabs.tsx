@@ -31,7 +31,7 @@ export function TabsTrigger({ value, children, className = "" }: { value: string
       type="button"
       onClick={() => ctx.onValueChange(value)}
       className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-        active ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-700 dark:text-zinc-100" : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+        active ? "bg-white text-ink shadow-sm dark:bg-zinc-700" : "text-ink-muted hover:text-ink"
       } ${className}`}
     >
       {children}

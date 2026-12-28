@@ -30,7 +30,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700",
+        "flex flex-col items-center justify-center rounded-lg border border-dashed border-outline-strong p-8 text-center",
         className,
       )}
     >
@@ -52,11 +52,11 @@ export function EmptyState({
           />
         </svg>
       )}
-      <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+      <h3 className="text-sm font-semibold text-ink">
         {title}
       </h3>
       {description && (
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-ink-muted">
           {description}
         </p>
       )}

@@ -25,7 +25,7 @@ export function AvatarImage({ className = "", alt = "", ...props }: React.ImgHTM
 export function AvatarFallback({ className = "", children, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
-      className={`flex h-full w-full items-center justify-center rounded-full bg-zinc-100 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 ${className}`}
+      className={`flex h-full w-full items-center justify-center rounded-full bg-zinc-100 text-xs font-medium text-ink-muted dark:bg-zinc-800 ${className}`}
       {...props}
     >
       {children}

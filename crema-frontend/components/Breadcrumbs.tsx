@@ -69,17 +69,17 @@ export default function Breadcrumbs() {
   if (items.length === 0) return null;
 
   return (
-    <nav className="flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400">
-      <Link href="/desk" aria-label="Home" className="flex items-center gap-1 hover:text-zinc-900 dark:hover:text-zinc-100">
+    <nav className="flex items-center gap-1 text-sm text-ink-muted">
+      <Link href="/desk" aria-label="Home" className="flex items-center gap-1 hover:text-ink">
         <Home className="h-4 w-4" aria-hidden="true" />
       </Link>
       {items.map((item) => (
         <span key={item.href} className="flex items-center gap-1">
           <ChevronRight className="h-4 w-4" />
           {item.isLast ? (
-            <span className="font-medium text-zinc-900 dark:text-zinc-100">{item.label}</span>
+            <span className="font-medium text-ink">{item.label}</span>
           ) : (
-            <Link href={item.href} className="hover:text-zinc-900 dark:hover:text-zinc-100">
+            <Link href={item.href} className="hover:text-ink">
               {item.label}
             </Link>
           )}
