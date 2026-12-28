@@ -33,7 +33,7 @@ export default function FormsPage() {
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
         <input aria-label="Search DocTypes"
           type="text"
-          placeholder="Search DocTypes..."
+          placeholder="Search DocTypes…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="w-full rounded-lg border border-zinc-300 pl-9 pr-4 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"

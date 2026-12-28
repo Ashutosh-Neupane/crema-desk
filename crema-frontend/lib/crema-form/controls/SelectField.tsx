@@ -25,7 +25,7 @@ export default function SelectField({ field, inputId, value, onChange, disabled,
         (disabled || !!field.read_only) && "bg-zinc-100 dark:bg-zinc-800 cursor-not-allowed",
       ].join(" ")}
     >
-      <option value="">{field.reqd ? "Select..." : "--"}</option>
+      <option value="">{field.reqd ? "Select…" : "--"}</option>
       {options.map((opt) => (
         <option key={opt} value={opt}>
           {opt}

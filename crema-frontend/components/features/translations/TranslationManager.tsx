@@ -169,7 +169,7 @@ const { data: languages = [] } = useQuery({
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search translations..."
+            placeholder="Search translations…"
             className="h-8 pl-8 text-xs"
           />
         </div>
@@ -212,7 +212,7 @@ const { data: languages = [] } = useQuery({
             onChange={(e) => setNewTranslation((prev) => ({ ...prev, language: e.target.value }))}
             className="h-8 rounded-lg border border-zinc-300 px-3 text-xs dark:border-zinc-700 dark:bg-zinc-800"
           >
-            <option value="">Select language...</option>
+            <option value="">Select language…</option>
             {languages.map((lang) => (
               <option key={lang.name} value={lang.name}>{lang.language_name}</option>
             ))}

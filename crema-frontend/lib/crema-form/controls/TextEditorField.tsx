@@ -58,7 +58,7 @@ function QuillBox({ html, onChange, field, inputId, error, compact }: { html: st
       el.appendChild(box);
       const q = new Quill(box, {
         theme: compact ? undefined : "snow",
-        placeholder: String(field.placeholder || "Type something..."),
+        placeholder: String(field.placeholder || "Type something…"),
         bounds: el,
         modules: {
           toolbar: compact
