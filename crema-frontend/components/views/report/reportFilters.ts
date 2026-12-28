@@ -28,3 +28,25 @@ export function splitFilters(visible: ReportFilter[], values: FilterValues): { p
   }
   return { primary, more };
 }
+
+/** what a report option's first word says it does: shows more, or leaves something out */
+const OPTION_GROUPS: Array<{ label: string; verbs: RegExp }> = [
+  { label: "Show and include", verbs: /^(show|include|add|consider|group)\b/i },
+  { label: "Leave out", verbs: /^(ignore|exclude|disable|hide|skip|without)\b/i },
+];
+const OTHER_OPTIONS = "Other options";
+
+/**
+ * A long run of checkboxes, grouped by what they do (critique F31), in the report's order within each group. Fewer
+ * than MIN_GROUPED checkboxes stay one plain group.
+ */
+const MIN_GROUPED = 5;
+export function groupOptions(checks: ReportFilter[], labelOf: (f: ReportFilter) => string): Array<{ label: string; filters: ReportFilter[] }> {
+  if (checks.length < MIN_GROUPED) return checks.length ? [{ label: "", filters: checks }] : [];
+  const groups = new Map<string, ReportFilter[]>();
+  for (const f of checks) {
+    const label = OPTION_GROUPS.find((g) => g.verbs.test(labelOf(f).trim()))?.label ?? OTHER_OPTIONS;
+    groups.set(label, [...(groups.get(label) ?? []), f]);
+  }
+  return [...OPTION_GROUPS.map((g) => g.label), OTHER_OPTIONS].filter((l) => groups.has(l)).map((label) => ({ label, filters: groups.get(label)! }));
+}
