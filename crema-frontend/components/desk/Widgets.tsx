@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import DeskChart from "@/components/desk/DeskChart";
 import { useDashboardChart, useNumberCard, type NumberCardResult } from "@/lib/hooks/useDashboardChart";
-import { formatCompact, formatValue } from "@/lib/utils/formatNumber";
+import { formatCompact, formatMoney, formatValue } from "@/lib/utils/formatNumber";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
 
 const TIMESPANS = ["Last Week", "Last Month", "Last Quarter", "Last Year"];
@@ -75,7 +75,7 @@ export function ChartCard({ name, label, height = 240, className }: { name: stri
 function NumberCardValue({ data }: { data?: NumberCardResult }) {
   const value = data?.value;
   let shown = "–";
-  if (value != null) shown = data?.fieldtype === "Currency" ? `${data.currency ?? ""} ${formatCompact(value)}`.trim() : formatCompact(value);
+  if (value != null) shown = data?.fieldtype === "Currency" ? formatMoney(value, data.currency) : formatCompact(value);
   return (
     <span
       className="text-2xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50"

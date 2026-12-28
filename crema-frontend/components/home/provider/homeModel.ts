@@ -4,6 +4,7 @@
  */
 import { docUrl, doctypeUrl, reportUrl } from "@/lib/navigation/deskUrl";
 import type { Cue, HomeData, KpiGroup, RecentRow } from "./useProviderHome";
+import { formatMoney } from "@/lib/utils/formatNumber";
 
 /** documents worth a Create button when the site configured none (common business documents) */
 const QUICK_CREATE = ["Sales Invoice", "Sales Order", "Quotation", "Customer", "Item", "Purchase Order", "Payment Entry", "Lead", "Purchase Invoice", "Supplier", "Journal Entry", "Stock Entry", "Delivery Note", "Purchase Receipt", "Material Request", "Work Order", "BOM", "Project", "Task", "Timesheet", "Issue", "Opportunity", "Asset", "Quality Inspection", "ToDo", "Event", "Note"];
@@ -27,31 +28,9 @@ export function recentHref(r: RecentRow): string | null {
 
 export const cueHref = (c: Cue) => `${doctypeUrl(c.doctype)}${c.filters?.length ? `?filters=${encodeURIComponent(JSON.stringify(c.filters))}` : ""}`;
 
-/**
- * Home amounts in one style: the currency's symbol (Rs, $, €), as the server's fmt_money gives a document's amount.
- * Totals are compact ("Rs 44.38L"); a single document's amount stays exact.
- */
-const FORMATS = new Map<string, Intl.NumberFormat>();
-function formatter(compact: boolean, currency?: string): Intl.NumberFormat {
-  const key = `${compact}:${currency ?? ""}`;
-  let f = FORMATS.get(key);
-  if (!f) {
-    const opts: Intl.NumberFormatOptions = compact ? { notation: "compact", maximumFractionDigits: 2 } : { maximumFractionDigits: 2, minimumFractionDigits: 2 };
-    try {
-      f = new Intl.NumberFormat("en-IN", currency ? { ...opts, style: "currency", currency, currencyDisplay: "narrowSymbol" } : opts);
-    } catch {
-      f = new Intl.NumberFormat("en-IN", opts); // not an ISO code: money() prefixes it as given
-    }
-    FORMATS.set(key, f);
-  }
-  return f;
-}
-
+/** a home amount (compact for totals); nothing for zero. The format is the one cards and charts use (formatMoney) */
 export function money(v: number | undefined, currency?: string, compact = true): string {
-  if (!v) return "";
-  const f = formatter(compact, currency);
-  const n = f.format(v);
-  return currency && f.resolvedOptions().style !== "currency" ? `${currency} ${n}` : n;
+  return v ? formatMoney(v, currency, compact) : "";
 }
 
 /** the modules the user works in most first */

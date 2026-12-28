@@ -13,6 +13,7 @@ export interface ChartResult {
   time_interval?: string;
   time_series?: boolean;
   fieldtype?: string;
+  currency?: string | null;
 }
 
 export interface NumberCardResult {
