@@ -18,6 +18,7 @@ import { MultiSelectDialog } from "./multiSelect";
 import { makeLenientJQuery } from "./jquery";
 import { makeMicrotemplate } from "./microtemplate";
 import { DataTable } from "./dataTable";
+import { makeControlFactory } from "./makeControl";
 import { deskRouteToUrl, deskSlug } from "@/lib/navigation/deskRoute";
 import { DeskDialog, confirm as deskConfirm, prompt as deskPrompt } from "./dialogs";
 import * as fmt from "@/lib/frappe/format";
@@ -314,6 +315,8 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
         // class bases some app scripts extend; behaviour comes from Crema's own form
         Controller: class {},
         MultiSelectDialog,
+        // controls/control.js make_control: a control a script draws into its own HTML (MultiCheck, inputs)
+        make_control: (o: Parameters<ReturnType<typeof makeControlFactory>>[0]) => makeControlFactory(globals.$ as (el?: unknown) => unknown)(o),
       },
       Dialog: DeskDialog,
       toolbar: {},
