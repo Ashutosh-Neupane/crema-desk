@@ -1,7 +1,8 @@
 /** Shared Desk filter model for list-like views: operators, field labels, URL ⇄ filter tuples. */
 import type { Filter } from "@/lib/list/api";
 import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
-import { strToUser } from "@/lib/frappe/format";
+// relative, not "@/": the node unit tests (npm run test:unit) import this file and do not resolve the alias
+import { strToUser } from "../../lib/frappe/format.ts";
 
 export const NO_VALUE = new Set([
   "Section Break",
