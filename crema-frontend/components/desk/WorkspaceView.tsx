@@ -7,12 +7,14 @@
  * "Card Break", charts, number_cards, quick_lists).
  */
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, type MouseEvent } from "react";
+import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, FileText, BarChart3, LayoutGrid, Link2 } from "lucide-react";
 import { ChartCard, NumberCard, WidgetShell } from "@/components/desk/Widgets";
 import { SidebarIcon } from "@/components/DeskSidebar";
-import { sidebarItemHref } from "@/lib/navigation";
+import { isCremaRoute, sidebarItemHref } from "@/lib/navigation";
+import { sanitizeHtml } from "@/lib/report/columns";
 import OnboardingWidget, { type OnboardingData } from "@/components/desk/OnboardingWidget";
 import CustomBlock from "@/components/desk/CustomBlock";
 import { objectKey } from "@/components/desk/objectKey";
@@ -63,7 +65,30 @@ function span(col: unknown): string {
   return "col-span-6 lg:col-span-3";
 }
 
-const stripHtml = (s: unknown) => String(s ?? "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
+const unescapeHtml = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+/**
+ * Header and paragraph blocks keep their markup, links included (views/workspace/blocks/header.js, paragraph.js
+ * render `data.text` as HTML): app workspaces use them for "Visit LMS Portal", "Visit Helpdesk" and setup links.
+ * The text is sanitised; `/app/…` links are Desk's old prefix for `/desk/…` (router.js), and links Crema renders
+ * itself navigate client-side, while another app's frontend (`/lms`, `/helpdesk`) is a page load.
+ */
+function WorkspaceText({ as: Tag, html, className }: { as: "h2" | "p"; html: unknown; className: string }) {
+  const router = useRouter();
+  const __html = useMemo(() => {
+    const clean = sanitizeHtml(String(html ?? ""));
+    return clean.replace(/(<a\b[^>]*\bhref=")\/app(\/|")/g, "$1/desk$2");
+  }, [html]);
+  const onClick = (e: MouseEvent<HTMLElement>) => {
+    const a = (e.target as HTMLElement).closest("a");
+    const href = a?.getAttribute("href");
+    if (!a || !href || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !isCremaRoute(href)) return;
+    e.preventDefault();
+    router.push(href);
+  };
+  // the markup is sanitised above (lib/report/columns.ts sanitizeHtml); the click handler only routes its links
+  return <Tag className={`${className} [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-ink`} onClick={onClick} dangerouslySetInnerHTML={{ __html }} />;
+}
 
 function linkHref(l: { link_type?: string; type?: string; link_to?: string; url?: string; is_query_report?: 0 | 1; doc_view?: string }): string | null {
   const t = (l.link_type ?? l.type) as "DocType" | "Report" | "Page" | "URL" | "Dashboard";
@@ -214,9 +239,23 @@ function CardBlock({ d, cards }: BlockProps) {
   return links.length ? <div className={span(d.col)}><LinkCard title={String(d.card_name)} links={links} /></div> : null;
 }
 
+/**
+ * A chart / number card block names its workspace row by **label**, and the row names the Dashboard Chart / Number
+ * Card (views/workspace/blocks/block.js `make`: `page_data[block + "s"].items.find(obj => obj.label == block_name)`).
+ * The two differ when a workspace relabels a chart (Learning: label "Signups" → chart "New Signups"). Desk renders
+ * nothing when no row matches; the chart_name fallback keeps workspaces saved without a label working.
+ */
+const byLabel = <T extends { label?: string }>(rows: T[] | undefined, key: (r: T) => string, name: unknown) =>
+  rows?.find((r) => unescapeHtml(r.label ?? "") === unescapeHtml(String(name ?? ""))) ?? rows?.find((r) => key(r) === name);
+
 function ChartBlock({ d, ws }: BlockProps) {
-  const c = ws.charts?.find((x) => x.chart_name === d.chart_name);
-  return <div className={span(d.col)}><ChartCard name={String(d.chart_name)} label={c?.label} /></div>;
+  const c = byLabel(ws.charts, (x) => x.chart_name, d.chart_name);
+  return c ? <div className={span(d.col)}><ChartCard name={c.chart_name} label={c.label} /></div> : null;
+}
+
+function NumberCardBlock({ d, ws }: BlockProps) {
+  const c = byLabel(ws.number_cards, (x) => x.number_card_name, d.number_card_name);
+  return c ? <div className={span(d.col ?? 4)}><NumberCard name={c.number_card_name} label={c.label} /></div> : null;
 }
 
 function QuickListBlock({ d, ws }: BlockProps) {
@@ -261,9 +300,9 @@ function WorkspaceBlock({ b, ...rest }: Omit<BlockProps, "d"> & { b: Block }) {
   const { d } = p;
   switch (b.type) {
     case "header":
-      return <h2 className="col-span-12 mt-2 text-base font-semibold text-zinc-900 first:mt-0 dark:text-zinc-100">{stripHtml(d.text)}</h2>;
+      return <WorkspaceText as="h2" html={d.text} className="col-span-12 mt-2 text-base font-semibold text-ink first:mt-0" />;
     case "paragraph":
-      return <p className={`${span(d.col)} text-sm text-zinc-600 dark:text-zinc-400`}>{stripHtml(d.text)}</p>;
+      return <WorkspaceText as="p" html={d.text} className={`${span(d.col)} text-sm text-ink-muted`} />;
     case "spacer":
       return <div className={`${span(d.col)} h-2`} />;
     case "shortcut":
@@ -273,7 +312,7 @@ function WorkspaceBlock({ b, ...rest }: Omit<BlockProps, "d"> & { b: Block }) {
     case "chart":
       return <ChartBlock {...p} />;
     case "number_card":
-      return <div className={span(d.col ?? 4)}><NumberCard name={String(d.number_card_name)} /></div>;
+      return <NumberCardBlock {...p} />;
     case "quick_list":
       return <QuickListBlock {...p} />;
     case "onboarding":
