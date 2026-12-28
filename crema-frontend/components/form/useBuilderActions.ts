@@ -57,10 +57,12 @@ export function useBuilderActions({
   const newRow = (fieldtype: string, label = ""): F =>
     ({ ...ctl.makeRow(table, { fieldtype, label, fieldname: label ? scrub(label) : "", ...customFlags }) }) as F;
   const colBreak = () => newRow("Column Break");
+  /** field names in use, including ones handed out in this edit (two new tabs must not both be `new_tab`) */
+  const taken = (extra: F[] = []) => new Set([...rows, ...extra].map((r) => r.fieldname).filter(Boolean));
   /** a new field with a label and an unused field name */
-  const freshField = (type: string, label = paletteLabel(type)): F => {
+  const freshField = (type: string, label = paletteLabel(type), extra: F[] = []): F => {
     const f = newRow(type, label);
-    f.fieldname = freshFieldname(label, new Set(rows.map((r) => r.fieldname)));
+    f.fieldname = freshFieldname(label, taken(extra));
     return f;
   };
   /** Desk customize_form.js before_fields_remove: only custom fields can be deleted there */
@@ -81,9 +83,9 @@ export function useBuilderActions({
     edit((next) => void next[tabIdx].sections.push(emptySection(newRow("Section Break"))));
   const addTab = () => {
     edit((next) => {
-      if (!next[0].brk) next[0].brk = newRow("Tab Break", "Details");
+      if (!next[0].brk) next[0].brk = freshField("Tab Break", "Details");
       next.push({
-        brk: newRow("Tab Break", "New Tab"),
+        brk: freshField("Tab Break", "New Tab", [next[0].brk]),
         sections: [emptySection(newRow("Section Break"))],
       });
     });
@@ -121,6 +123,8 @@ export function useBuilderActions({
       "modified",
     ]);
     Object.assign(copy, Object.fromEntries(Object.entries(sel).filter(([k]) => !skip.has(k))), customFlags);
+    // a second duplicate of the same field gets `<label>_copy_2`, not the first copy's name again
+    copy.fieldname = freshFieldname(String(copy.label ?? ""), taken());
     const next = [...rows];
     next.splice(rows.findIndex((r) => r.name === sel.name) + 1, 0, copy);
     void ctl.set_value(table, next);

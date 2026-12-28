@@ -10,7 +10,7 @@
     "lint": "eslint",
     "test": "playwright test",
     "test:install": "playwright install --with-deps chromium",
-    "test:unit": "node --test \"lib/**/*.test.mts\""
+    "test:unit": "node --test \"lib/**/*.test.mts\" \"components/**/*.test.mts\""
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.3",

@@ -90,6 +90,14 @@ try {
   check(!(await page.getByText(/choose which doctype it links to/i).isVisible()), "Link check clears once a target is chosen");
   await shot("p2_doctype_builder", true);
 
+  step("duplicate a field twice and add two tabs: every new field name is unique");
+  for (let i = 0; i < 2; i++) {
+    await card("Owner Name").click();
+    await aside.getByRole("button", { name: "Duplicate field" }).click();
+  }
+  for (let i = 0; i < 2; i++) await page.getByRole("button", { name: /^Tab$/ }).click();
+  check(!(await page.getByText(/is used twice/).isVisible()), "no “used twice” problem before saving");
+
   step("save → layout and properties in the database");
   await page.keyboard.press("Meta+s");
   await page.waitForTimeout(4000);
@@ -98,6 +106,9 @@ try {
   console.log("layout:", layoutRows(dt));
   check(f("plate_no")?.reqd === 1 && f("insurance_expiry")?.bold === 1 && f("owner_name")?.options === "Employee", "fields saved with their properties");
   check(/plate_no.*\|.*insurance_expiry|plate_no.*\|.*owner_name/.test(layoutRows(dt)), "a Column Break was created between the columns");
+  const names = (dt?.fields ?? []).map((x) => x.fieldname).filter(Boolean);
+  check(names.length === new Set(names).size, `field names are unique (${names.filter((n) => /copy|tab/.test(n)).join(", ")})`);
+  check(["owner_name_copy", "owner_name_copy_2", "new_tab", "new_tab_2"].every((n) => names.includes(n)), "both copies and both tabs were saved");
 
   step("first record uses the new form");
   await page.goto(`${BASE}/desk/${slug(NAME)}/new`, { waitUntil: "domcontentloaded" });
