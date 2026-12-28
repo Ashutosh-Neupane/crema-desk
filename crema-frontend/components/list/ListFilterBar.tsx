@@ -280,17 +280,21 @@ export function ActiveFilters({
   filters,
   setFilters,
   inline = [],
+  fromLastVisit = false,
 }: {
   meta: DocTypeMeta;
   filters: Filter[];
   setFilters: (f: Filter[]) => void;
   /** fields shown as inline standard filters: their "=" filter is already visible there, so no chip */
   inline?: string[];
+  /** the filters were restored from the user's last visit: say so, so an emptier list isn't a surprise */
+  fromLastVisit?: boolean;
 }) {
   const shown = filters.map((f, i) => ({ f, i })).filter(({ f }) => !isInline(f, inline.map((fieldname) => ({ fieldname }))));
-  if (!shown.length) return null;
+  if (!shown.length && !fromLastVisit) return null;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
+      {fromLastVisit && <span className="text-xs text-ink-muted">Filters from your last visit</span>}
       {shown.map(({ f, i }) => (
         <span
           key={`${f[1]}|${f[2]}|${JSON.stringify(f[3])}`}

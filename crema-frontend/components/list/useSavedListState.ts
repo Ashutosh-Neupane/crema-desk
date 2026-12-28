@@ -71,7 +71,10 @@ export function useSavedListState({
 
   const [sortState, setSort] = useState<Sort | null>(null);
   const sort = sortState ?? (restored ? savedSortOf(restored.saved) : null) ?? defaultSortOf(meta);
-  return { ...urlState, stateReady, sort, sortState, setSort, userSettingsRef };
+  // the list opened on the filters saved from the user's last visit (not the app's default filters), still unchanged
+  const lastVisit = restored?.apply && Array.isArray(restored.saved.List?.filters) ? restored.apply : null;
+  const fromLastVisit = !!lastVisit && JSON.stringify(filters) === JSON.stringify(lastVisit);
+  return { ...urlState, stateReady, sort, sortState, setSort, userSettingsRef, fromLastVisit };
 }
 
 /** before_render: save { filters, sort_by, sort_order, active layout } (and last_view) to the user's settings */
