@@ -231,6 +231,27 @@ function DocsGroup({ docs, search, onGo }: { docs: DocResult[]; search: string; 
   );
 }
 
+/** hands what was typed to the Claude button in the top bar (components/ai/AskClaude.tsx) */
+function AskClaudeGroup({ search, onDone }: { search: string; onDone: () => void }) {
+  const question = search.trim();
+  return (
+    <Command.Group heading="Claude" className={GROUP_CLASS}>
+      <Command.Item
+        value="ask-claude"
+        onSelect={() => {
+          onDone();
+          document.dispatchEvent(new CustomEvent("crema:ask-claude", { detail: { question } }));
+        }}
+        className={ITEM_CLASS}
+      >
+        <Sparkles className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+        <span className="truncate">{question ? <>Ask Claude: “{question}”</> : "Ask in Claude"}</span>
+        <kbd className="ml-auto hidden text-xs text-zinc-500 sm:inline">⌘I</kbd>
+      </Command.Item>
+    </Command.Group>
+  );
+}
+
 const THEMES = [
   ["light", "Light", Sun],
   ["dark", "Dark", Moon],
@@ -298,6 +319,7 @@ function PaletteResults({ search, onGo, onClose }: { search: string; onGo: (href
       <EntryGroup heading="Reports" entries={groups.reports} onGo={onGo} />
       <EntryGroup heading={q ? "Workspaces" : "Go to workspace"} entries={groups.workspaces} onGo={onGo} />
       {q.length >= 2 && docs.length > 0 && <DocsGroup docs={docs} search={search} onGo={onGo} />}
+      {cremaApp && <AskClaudeGroup search={search} onDone={onClose} />}
       {!q && <ThemeGroup onDone={onClose} />}
       {nothing && !searching && <div className="px-3 py-8 text-center text-sm text-zinc-500">No results for “{search.trim()}”</div>}
     </Command.List>
