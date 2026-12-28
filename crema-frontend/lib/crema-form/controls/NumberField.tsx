@@ -32,7 +32,7 @@ export default function NumberField({ field, inputId, value, onChange, disabled,
   if (isDisabled) {
     return (
       <div className="crema-ro flex min-h-[38px] items-center justify-end rounded-lg bg-zinc-100 px-3 py-2 text-sm tabular-nums text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">
-        {display || <span className="text-zinc-400">—</span>}
+        {display || <span className="text-zinc-500">—</span>}
       </div>
     );
   }

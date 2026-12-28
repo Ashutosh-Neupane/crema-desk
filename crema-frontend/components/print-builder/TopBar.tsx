@@ -46,7 +46,7 @@ export default function TopBar({ name, doctype, deskHref, readOnly, status, canU
     <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 px-gutter py-2 dark:border-zinc-800">
       <Link href={formHref} aria-label={`Back to ${name}`} className="rounded-md p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"><ArrowLeft className="h-4 w-4" /></Link>
       <h1 className="min-w-0 truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <span className="font-normal text-zinc-500">Print Format Builder ·</span> {name} <span className="font-normal text-zinc-400">({doctype})</span>
+        <span className="font-normal text-zinc-500">Print Format Builder ·</span> {name} <span className="font-normal text-zinc-500">({doctype})</span>
       </h1>
       <span role="status" className={`text-xs ${statusClass(status)}`}>{readOnly ? "Standard format — read only" : STATUS_TEXT[status]}</span>
       <div className="ml-auto flex flex-wrap items-center gap-1.5">

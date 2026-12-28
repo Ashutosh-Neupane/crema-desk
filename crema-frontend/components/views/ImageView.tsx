@@ -62,7 +62,7 @@ export default function ImageView({ doctype }: { doctype: string }) {
         </div>
         <ViewMenu meta={meta} doctype={doctype} current="image" />
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${fieldLabel(meta, titleField)}`} aria-label="Search" className="h-8 w-52 rounded-md border border-zinc-200 bg-white pl-7 pr-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
         </div>
         <FilterButton meta={meta} filters={filters} setFilters={setFilters} className={btn} />

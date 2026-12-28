@@ -32,9 +32,9 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
           <DialogDescription>Open Source applications for the web.</DialogDescription>
         </DialogHeader>
         <div className="space-y-2 py-2" aria-label="Installed Apps">
-          <div className="text-xs font-semibold uppercase tracking-wide text-zinc-400">Installed Apps</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Installed Apps</div>
           {isLoading ? (
-            <Loader2 className="mx-auto h-5 w-5 animate-spin text-zinc-400" aria-label="Loading" />
+            <Loader2 className="mx-auto h-5 w-5 animate-spin text-zinc-500" aria-label="Loading" />
           ) : error ? (
             <p className="text-sm text-red-600">{error instanceof Error ? error.message : "Could not load versions"}</p>
           ) : (
@@ -43,7 +43,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
                 <span className="text-zinc-700 dark:text-zinc-200">{app.title || name}</span>
                 <span className="text-zinc-500">
                   v{app.version}
-                  {app.branch ? <span className="ml-2 text-xs text-zinc-400">({app.branch})</span> : null}
+                  {app.branch ? <span className="ml-2 text-xs text-zinc-500">({app.branch})</span> : null}
                 </span>
               </div>
             ))

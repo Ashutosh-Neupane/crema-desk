@@ -64,7 +64,7 @@
   --radius-full: 9999px;
 
   /* ---- Effects (espresso) ---- */
-  --focus-default: 0px 0px 0px 2px #c9c9c9e5;
+  --focus-default: 0px 0px 0px 2px #8f8f8f; /* Frappe: #c9c9c9e5 (1.6:1 on white); 3.2:1 meets WCAG 1.4.11 */
   --focus-brand: 0px 0px 0px 2px #c9e5f9e5;
   --shadow-xs: rgba(0, 0, 0, 0.05) 0px 0.5px 0px 0px,
     rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 2px 4px 0px;
@@ -110,7 +110,7 @@
   --heading-color: #d9d9d9;
   --link-color: var(--blue-300);
 
-  --focus-default: 0px 0px 0px 2px #3f3f3fe5;
+  --focus-default: 0px 0px 0px 2px #8a8a8a; /* Frappe: #3f3f3fe5 (1.6:1 on gray-950); 5:1 */
 
   --background: var(--bg-color);
   --foreground: var(--text-color);
@@ -244,10 +244,16 @@ h5 {
   }
 }
 
-/* Frappe focus style for interactive elements */
+/* Frappe focus style for interactive elements, on every control a keyboard can reach (inputs too: Frappe's
+   `.form-control:focus` shadow never reached Crema's inputs, so tabbing through a form showed nothing) */
 button:focus-visible,
 a:focus-visible,
-[role="button"]:focus-visible {
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[contenteditable="true"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
   outline: none;
   box-shadow: var(--focus-default);
 }
@@ -904,3 +910,8 @@ select:not([multiple]):not([size]) {
 }
 .crema-col > [data-fieldtype] select:disabled { appearance: none; background-image: none; }
 .crema-col > [data-fieldtype] input:disabled ~ svg { display: none; }
+
+/* A floating button never covers the bottom bar's Save / Submit / Cancel: it sits above the bar while one is open */
+body:has([data-bottombar]) .crema-fab {
+  bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}

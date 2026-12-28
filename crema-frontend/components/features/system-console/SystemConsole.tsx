@@ -126,7 +126,7 @@ export function SystemConsole() {
                     <tr key={objectKey(row)} className="border-b border-zinc-100 dark:border-zinc-800">
                       {row.map((cell, j) => (
                         <td key={j} className="py-2 px-3 text-zinc-900 dark:text-zinc-100">
-                          {cell === null ? <span className="text-zinc-400">NULL</span> : String(cell)}
+                          {cell === null ? <span className="text-zinc-500">NULL</span> : String(cell)}
                         </td>
                       ))}
                     </tr>

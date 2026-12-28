@@ -15,10 +15,10 @@ import { timeAgo } from "@/lib/list/format";
 import LinkInput from "@/components/list/LinkInput";
 
 const card = "rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
-const head = "mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-zinc-400";
-const addBtn = "ml-auto rounded p-0.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200";
+const head = "mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-zinc-500";
+const addBtn = "ml-auto rounded p-0.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200";
 const NO_FOLLOW = new Set(["Communication", "ToDo", "Email Unsubscribe", "File", "Comment", "Email Account", "Email Domain"]);
-const chipX = "rounded-full p-0.5 text-zinc-400 hover:bg-zinc-200 hover:text-zinc-700 dark:hover:bg-zinc-700";
+const chipX = "rounded-full p-0.5 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-700 dark:hover:bg-zinc-700";
 const toggleBtn = "items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
 
 type Adding = null | "assign" | "tag" | "share";
@@ -170,7 +170,7 @@ function Assignments({ dt, dn, canWrite, act, open, onOpen, onClose, assignments
           })}
         </ul>
       ) : (
-        <p className="text-zinc-400">Nobody</p>
+        <p className="text-zinc-500">Nobody</p>
       )}
     </section>
   );
@@ -208,7 +208,7 @@ function Attachments({ dt, dn, canWrite, act, busy, attachments }: SectionProps 
           ))}
         </ul>
       ) : (
-        <p className="text-zinc-400">None</p>
+        <p className="text-zinc-500">None</p>
       )}
     </section>
   );
@@ -248,7 +248,7 @@ function Tags({ dt, dn, canWrite, act, open, onOpen, onClose, tags }: AddablePro
           ))}
         </div>
       ) : (
-        <p className="text-zinc-400">No tags</p>
+        <p className="text-zinc-500">No tags</p>
       )}
     </section>
   );
@@ -285,14 +285,14 @@ function SharedWith({ dt, dn, canWrite, act, open, onOpen, onClose, shared }: Ad
             return (
               <li key={who} className="flex items-center gap-2">
                 <span className="min-w-0 flex-1 truncate text-zinc-700 dark:text-zinc-200">{who}</span>
-                <span className="text-xs text-zinc-400">{s.write ? "can edit" : "can view"}</span>
+                <span className="text-xs text-zinc-500">{s.write ? "can edit" : "can view"}</span>
                 {canWrite && <RemoveButton label={`Stop sharing with ${who}`} onClick={() => unshare(s, who)} />}
               </li>
             );
           })}
         </ul>
       ) : (
-        <p className="text-zinc-400">Not shared</p>
+        <p className="text-zinc-500">Not shared</p>
       )}
     </section>
   );

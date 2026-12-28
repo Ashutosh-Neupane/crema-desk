@@ -37,7 +37,7 @@ function HeaderCell({ vc, doctype, sorted, grouped, p }: { vc: ViewCol; doctype:
   return (
     <th scope="col" className={`group whitespace-nowrap border-b border-r border-zinc-200 px-2 py-1.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400 ${NUMERIC.has(df.fieldtype) ? "text-right" : "text-left"}`} style={{ minWidth: 120 }} aria-sort={sorted ? (sorted === "asc" ? "ascending" : "descending") : undefined}>
       <span className="inline-flex items-center gap-1">
-        {col[1] !== doctype && <span className="text-zinc-400">{col[1]}:</span>}
+        {col[1] !== doctype && <span className="text-zinc-500">{col[1]}:</span>}
         {label}
         {sorted === "asc" && <ArrowUp className="h-3 w-3" aria-hidden />}
         {sorted === "desc" && <ArrowDown className="h-3 w-3" aria-hidden />}
@@ -149,7 +149,7 @@ export default function ReportGrid(p: GridProps) {
       <table className="w-full border-collapse text-sm" aria-label={`${doctype} report`}>
         <thead className="sticky top-0 z-10 bg-zinc-50 dark:bg-zinc-900">
           <tr>
-            <th className="w-10 border-b border-r border-zinc-200 px-2 py-2 text-right text-xs font-medium text-zinc-400 dark:border-zinc-800">#</th>
+            <th className="w-10 border-b border-r border-zinc-200 px-2 py-2 text-right text-xs font-medium text-zinc-500 dark:border-zinc-800">#</th>
             {viewCols.map((vc) => (
               <HeaderCell key={vc.k} vc={vc} doctype={doctype} sorted={sortedOf(vc.col)} grouped={!!p.groupBy} p={p} />
             ))}
@@ -158,7 +158,7 @@ export default function ReportGrid(p: GridProps) {
         <tbody>
           {rows.map((r, i) => (
             <tr key={`${r.name}|${childDts.map((c) => r[`${c}:name`]).join("|")}|${i}`} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
-              <td className="border-b border-r border-zinc-100 px-2 py-1 text-right text-xs tabular-nums text-zinc-400 dark:border-zinc-800">{i + 1}</td>
+              <td className="border-b border-r border-zinc-100 px-2 py-1 text-right text-xs tabular-nums text-zinc-500 dark:border-zinc-800">{i + 1}</td>
               {viewCols.map((vc) => (
                 <Cell key={vc.k} vc={vc} r={r} i={i} editing={editing?.i === i && editing.k === vc.k} setEditing={setEditing} p={p} />
               ))}

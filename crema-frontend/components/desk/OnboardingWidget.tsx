@@ -343,10 +343,10 @@ export default function OnboardingWidget({ data }: { data: OnboardingData }) {
           return (
             <li key={step.name} data-step={step.name} data-open={open} className={`rounded-md px-2 py-1 ${open ? "bg-zinc-50 dark:bg-zinc-800/50" : ""}`}>
               <button type="button" aria-expanded={open} onClick={() => setOpenName(step.name)} className="flex w-full items-center gap-2 py-1 text-left">
-                {step.is_complete ? <CircleCheck className="h-4 w-4 shrink-0 text-green-700" /> : step.is_skipped ? <CircleDashed className="h-4 w-4 shrink-0 text-zinc-400" /> : <Circle className={`h-4 w-4 shrink-0 ${open ? "text-zinc-700" : "text-zinc-400"}`} />}
+                {step.is_complete ? <CircleCheck className="h-4 w-4 shrink-0 text-green-700" /> : step.is_skipped ? <CircleDashed className="h-4 w-4 shrink-0 text-zinc-500" /> : <Circle className={`h-4 w-4 shrink-0 ${open ? "text-zinc-700" : "text-zinc-500"}`} />}
                 <span className={`min-w-0 flex-1 truncate text-sm ${open ? "font-medium text-zinc-900 dark:text-zinc-100" : done ? "text-zinc-500" : "text-zinc-700 dark:text-zinc-300"}`}>{step.title}</span>
                 {!!step.is_optional && <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">Optional</span>}
-                {!!step.is_skipped && !step.is_complete && <span className="text-xs text-zinc-400">Skipped</span>}
+                {!!step.is_skipped && !step.is_complete && <span className="text-xs text-zinc-500">Skipped</span>}
               </button>
               {open && (
                 <div className="flex flex-col gap-3 pb-2 pl-6">

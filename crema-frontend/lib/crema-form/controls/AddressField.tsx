@@ -100,11 +100,11 @@ export default function AddressField({ field, inputId, value, onChange, disabled
           ].join(" ")}
         />
         {/* Map pin icon */}
-        <span className="pointer-events-none absolute right-3 text-zinc-400" aria-hidden="true">📍</span>
+        <span className="pointer-events-none absolute right-3 text-zinc-500" aria-hidden="true">📍</span>
       </div>
 
       {!MAPS_API_KEY && (
-        <p className="mt-1 text-xs text-zinc-400">
+        <p className="mt-1 text-xs text-zinc-500">
           Set <code>NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> for address autocomplete
         </p>
       )}
@@ -128,7 +128,7 @@ export default function AddressField({ field, inputId, value, onChange, disabled
               }}
               className="flex w-full cursor-pointer items-start gap-2 px-3 py-2 text-left text-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100"
             >
-              <span className="mt-0.5 text-zinc-400" aria-hidden="true">📍</span>
+              <span className="mt-0.5 text-zinc-500" aria-hidden="true">📍</span>
               {p.description}
             </li>
           ))}

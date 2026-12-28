@@ -59,8 +59,8 @@ export default function MultiselectListField({ field, inputId, value, onChange, 
         onClick={() => setOpen((o) => !o)}
         className={`flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-sm ${error ? "border-red-500" : "border-zinc-300 dark:border-zinc-700"} ${readOnly ? "bg-zinc-100 dark:bg-zinc-800/70" : "bg-white dark:bg-zinc-900"}`}
       >
-        <span data-status className={`truncate ${status ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-400"}`}>{status || String(field.placeholder ?? "")}</span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-zinc-400" />
+        <span data-status className={`truncate ${status ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500"}`}>{status || String(field.placeholder ?? "")}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-zinc-500" />
       </button>
       {open && (
         <div className="absolute left-0 top-full z-40 mt-1 w-full rounded-lg border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">

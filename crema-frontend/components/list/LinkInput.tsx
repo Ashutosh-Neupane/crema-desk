@@ -111,7 +111,7 @@ export default function LinkInput({
             pick(results[active]?.value ?? text);
           } else if (e.key === "Escape") setOpen(false);
         }}
-        className={inputClassName ?? "h-8 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"}
+        className={inputClassName ?? "h-8 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"}
       />
       {open && results.length > 0 && (
         <ul

@@ -9,7 +9,7 @@ const GRID: Record<number, string> = { 2: "@xl:grid-cols-2", 3: "@xl:grid-cols-2
 const HEADING = "text-sm font-semibold text-zinc-900 dark:text-zinc-100";
 
 function Chevron({ closed }: { closed: boolean }) {
-  return <ChevronDown aria-hidden="true" className={`h-4 w-4 text-zinc-400 transition-transform ${closed ? "-rotate-90" : ""}`} />;
+  return <ChevronDown aria-hidden="true" className={`h-4 w-4 text-zinc-500 transition-transform ${closed ? "-rotate-90" : ""}`} />;
 }
 
 /** the label as a plain heading, or as the button that collapses / unfolds the section */

@@ -283,7 +283,7 @@ export default function ListSettingsDialog({
                           type="button"
                           aria-label={`Move ${f.label ?? f.fieldname} up`}
                           onClick={() => move(i, -1)}
-                          className="text-zinc-400 hover:text-zinc-700"
+                          className="text-zinc-500 hover:text-zinc-700"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -291,7 +291,7 @@ export default function ListSettingsDialog({
                           type="button"
                           aria-label={`Move ${f.label ?? f.fieldname} down`}
                           onClick={() => move(i, 1)}
-                          className="text-zinc-400 hover:text-zinc-700"
+                          className="text-zinc-500 hover:text-zinc-700"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -302,7 +302,7 @@ export default function ListSettingsDialog({
                         type="button"
                         aria-label={`Remove ${f.label ?? f.fieldname}`}
                         onClick={() => setFields((fs) => fs.filter((_, j) => j !== i))}
-                        className="text-zinc-400 hover:text-zinc-700"
+                        className="text-zinc-500 hover:text-zinc-700"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>

@@ -165,8 +165,8 @@ export default function AddMultipleDialog({
               )}
             </li>
           ))}
-          {!loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-zinc-400">No results</li>}
-          {loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-zinc-400">Searching…</li>}
+          {!loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-zinc-500">No results</li>}
+          {loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-zinc-500">Searching…</li>}
         </ul>
         <div className="flex items-center gap-2 text-xs text-zinc-500">
           {results.length >= length && (

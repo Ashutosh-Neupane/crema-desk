@@ -66,7 +66,7 @@ export function JumpToField({ meta, onClose, onPick }: { meta: DocTypeMeta; onCl
               className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-800 data-[selected=true]:bg-zinc-100 dark:text-zinc-200 dark:data-[selected=true]:bg-zinc-800"
             >
               <span className="flex-1 truncate">{f.label}</span>
-              <span className="text-xs text-zinc-400">{f.fieldtype}</span>
+              <span className="text-xs text-zinc-500">{f.fieldtype}</span>
             </Command.Item>
           ))}
         </Command.List>

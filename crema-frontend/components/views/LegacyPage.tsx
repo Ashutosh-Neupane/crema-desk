@@ -107,7 +107,7 @@ function FramedPage({
       {header ?? (
         <div className="flex items-center gap-2 border-b border-zinc-200 px-4 py-2 dark:border-zinc-800">
           <h1 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h1>
-          {loading && <Loader2 className="h-4 w-4 animate-spin text-zinc-400" aria-label="Loading" />}
+          {loading && <Loader2 className="h-4 w-4 animate-spin text-zinc-500" aria-label="Loading" />}
           <span className="ml-auto text-xs text-zinc-500">Frappe page</span>
           <a href={`/app/${route}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-zinc-600 hover:underline dark:text-zinc-300">
             Open full screen <ExternalLink className="h-3 w-3" aria-hidden />
@@ -115,7 +115,7 @@ function FramedPage({
         </div>
       )}
       <div className="relative min-h-0 flex-1">
-        {loading && header && <Loader2 className="absolute left-1/2 top-1/3 h-5 w-5 -translate-x-1/2 animate-spin text-zinc-400" aria-label="Loading" />}
+        {loading && header && <Loader2 className="absolute left-1/2 top-1/3 h-5 w-5 -translate-x-1/2 animate-spin text-zinc-500" aria-label="Loading" />}
         <iframe
           ref={frame}
           title={`Frappe page ${route}`}

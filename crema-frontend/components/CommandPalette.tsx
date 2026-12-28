@@ -57,7 +57,7 @@ function pageEntries(cremaApp: boolean): Entry[] {
 }
 
 const GROUP_CLASS =
-  "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-zinc-400";
+  "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-zinc-500";
 const ITEM_CLASS =
   "flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-zinc-800 data-[selected=true]:bg-zinc-100 dark:text-zinc-200 dark:data-[selected=true]:bg-zinc-800";
 
@@ -179,7 +179,7 @@ function EntryGroup({ heading, entries, onGo }: { heading: string; entries: Entr
         <Command.Item key={e.id} value={e.id} onSelect={() => onGo(e.href)} className={ITEM_CLASS}>
           <e.icon className="h-4 w-4 shrink-0 text-zinc-500" />
           <span className="truncate">{e.label}</span>
-          {e.hint && <span className="ml-auto truncate text-xs text-zinc-400">{e.hint}</span>}
+          {e.hint && <span className="ml-auto truncate text-xs text-zinc-500">{e.hint}</span>}
         </Command.Item>
       ))}
     </Command.Group>
@@ -201,7 +201,7 @@ function CalcGroup({ calc, onDone }: { calc: NonNullable<ReturnType<typeof calcu
         <span className="truncate">
           {calc.expr} = <span className="font-semibold">{calc.text}</span>
         </span>
-        <span className="ml-auto truncate text-xs text-zinc-400">Copy result</span>
+        <span className="ml-auto truncate text-xs text-zinc-500">Copy result</span>
       </Command.Item>
     </Command.Group>
   );
@@ -220,7 +220,7 @@ function DocsGroup({ docs, search, onGo }: { docs: DocResult[]; search: string; 
           <FileText className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
           <div className="min-w-0">
             <div className="truncate text-zinc-800 dark:text-zinc-200">{r.title || r.name}</div>
-            <div className="truncate text-xs text-zinc-400">
+            <div className="truncate text-xs text-zinc-500">
               {r.doctype}
               {r.content ? ` · ${r.content.replace(/<[^>]+>/g, "").slice(0, 90)}` : ""}
             </div>
@@ -350,20 +350,20 @@ export default function CommandPalette() {
           <div className="mt-[12vh] w-full max-w-xl overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
             <Command shouldFilter={false} loop className="flex flex-col">
               <div className="flex items-center gap-3 border-b border-zinc-200 px-4 dark:border-zinc-700">
-                <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+                <Search className="h-4 w-4 shrink-0 text-zinc-500" />
                 <Command.Input
                   autoFocus
                   value={search}
                   onValueChange={setSearch}
                   placeholder="Search for anything — e.g. Sales Order, new customer, a document name"
-                  className="h-12 w-full bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100"
+                  className="h-12 w-full bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-500 dark:text-zinc-100"
                 />
                 <kbd className="rounded border border-zinc-200 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:border-zinc-700">ESC</kbd>
               </div>
 
               <PaletteResults search={search} onGo={go} onClose={close} />
 
-              <div className="flex items-center gap-4 border-t border-zinc-200 px-4 py-2 text-[11px] text-zinc-400 dark:border-zinc-700">
+              <div className="flex items-center gap-4 border-t border-zinc-200 px-4 py-2 text-[11px] text-zinc-500 dark:border-zinc-700">
                 <span>↑↓ navigate</span>
                 <span>↵ open</span>
                 <span>esc close</span>

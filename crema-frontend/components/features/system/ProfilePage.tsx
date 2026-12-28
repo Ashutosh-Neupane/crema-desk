@@ -40,10 +40,10 @@ export function ProfilePage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <UserIcon className="h-10 w-10 text-zinc-400" />
+                  <UserIcon className="h-10 w-10 text-zinc-500" />
                 )}
               </div>
-              <span className="text-xs text-zinc-400">Profile picture</span>
+              <span className="text-xs text-zinc-500">Profile picture</span>
             </div>
 
             {/* Details */}
@@ -57,22 +57,22 @@ export function ProfilePage() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <InfoRow
-                  icon={<Mail className="h-4 w-4 text-zinc-400" />}
+                  icon={<Mail className="h-4 w-4 text-zinc-500" />}
                   label="Email"
                   value={user.email}
                 />
                 <InfoRow
-                  icon={<UserIcon className="h-4 w-4 text-zinc-400" />}
+                  icon={<UserIcon className="h-4 w-4 text-zinc-500" />}
                   label="Full Name"
                   value={user.full_name || "-"}
                 />
                 <InfoRow
-                  icon={<Globe className="h-4 w-4 text-zinc-400" />}
+                  icon={<Globe className="h-4 w-4 text-zinc-500" />}
                   label="Language"
                   value={user.language || "-"}
                 />
                 <InfoRow
-                  icon={<ImageIcon className="h-4 w-4 text-zinc-400" />}
+                  icon={<ImageIcon className="h-4 w-4 text-zinc-500" />}
                   label="User ID"
                   value={user.name || "-"}
                 />
@@ -81,7 +81,7 @@ export function ProfilePage() {
               {Array.isArray(user.roles) && user.roles.length > 0 && (
                 <div>
                   <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    <Shield className="h-4 w-4 text-zinc-400" />
+                    <Shield className="h-4 w-4 text-zinc-500" />
                     Roles
                   </p>
                   <div className="flex flex-wrap gap-1.5">

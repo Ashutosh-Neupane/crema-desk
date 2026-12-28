@@ -53,7 +53,7 @@ export default function GroupBy({
         ))}
       </select>
       <ul className="max-h-72 overflow-auto">
-        {isLoading && <li className="px-2 py-1.5 text-sm text-zinc-400">Loading…</li>}
+        {isLoading && <li className="px-2 py-1.5 text-sm text-zinc-500">Loading…</li>}
         {data?.map((g) => (
           <li key={String(g.name)}>
             <button
@@ -76,7 +76,7 @@ export default function GroupBy({
             </button>
           </li>
         ))}
-        {data && !data.length && <li className="px-2 py-1.5 text-sm text-zinc-400">No values</li>}
+        {data && !data.length && <li className="px-2 py-1.5 text-sm text-zinc-500">No values</li>}
       </ul>
     </div>
   );

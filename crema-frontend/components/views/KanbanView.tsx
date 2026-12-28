@@ -358,7 +358,7 @@ function KanbanColumn({
           ))}
         </SortableContext>
         {loading && !cards.length && <div className="h-16 animate-pulse rounded-lg bg-zinc-200/70 dark:bg-zinc-800" />}
-        {!loading && !cards.length && <p className="px-1 py-4 text-center text-xs text-zinc-400">No cards</p>}
+        {!loading && !cards.length && <p className="px-1 py-4 text-center text-xs text-zinc-500">No cards</p>}
         {data && cards.length < data.total && (
           <button type="button" onClick={onLoadMore} className="w-full rounded-md py-1.5 text-xs text-zinc-600 hover:bg-zinc-200 dark:text-zinc-400 dark:hover:bg-zinc-800">
             Load {Math.min(PAGE, data.total - cards.length)} more
@@ -413,7 +413,7 @@ function KanbanCard({
           {title}
         </Link>
         <DropdownMenu>
-          <DropdownMenuTrigger aria-label={`Move ${title}`} className="rounded p-0.5 text-zinc-400 opacity-0 hover:bg-zinc-100 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800" onPointerDown={(e) => e.stopPropagation()}>
+          <DropdownMenuTrigger aria-label={`Move ${title}`} className="rounded p-0.5 text-zinc-500 opacity-0 hover:bg-zinc-100 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800" onPointerDown={(e) => e.stopPropagation()}>
             <MoreHorizontal className="h-4 w-4" aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -439,7 +439,7 @@ function KanbanCard({
           })}
         </dl>
       )}
-      <footer className="mt-2 flex items-center gap-2 text-xs text-zinc-400">
+      <footer className="mt-2 flex items-center gap-2 text-xs text-zinc-500">
         {showAssigned && assigned.length > 0 && (
           <span className="flex -space-x-1.5">
             {assigned.slice(0, 3).map((u) => (

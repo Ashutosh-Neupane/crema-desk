@@ -166,7 +166,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 function NavIcon({ icon, color }: { icon?: string | null; color?: string }) {
   const Icon = icon ? ICON_MAP[icon] : undefined;
-  if (Icon) return <Icon className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300" />;
+  if (Icon) return <Icon className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-zinc-600 dark:group-hover:text-zinc-300" />;
   return (
     <span
       className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
@@ -238,13 +238,13 @@ function NavSection({ section, depth = 0 }: { section: DeskNavigation["sections"
             "mb-1 flex items-center gap-1.5 px-3 text-xs font-semibold uppercase tracking-wider",
             sectionActive
               ? "text-primary"
-              : "text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300",
+              : "text-zinc-500 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300",
           ].join(" ")}
         >
           {section.label}
         </Link>
       ) : (
-        <div className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+        <div className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
           {section.label}
         </div>
       )}
@@ -372,9 +372,9 @@ function AppSwitcher({ apps }: { apps: NonNullable<DeskNavigation["apps"]> }) {
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger>
         <span className="flex max-w-[40vw] items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors">
-          <Layout className="h-4 w-4 text-zinc-400" />
+          <Layout className="h-4 w-4 text-zinc-500" />
           <span className="hidden truncate sm:inline">{apps.length > 0 ? apps[0].app_title ?? apps[0].app_name : "crema"}</span>
-          <ChevronsUpDown className="h-3 w-3 text-zinc-400" />
+          <ChevronsUpDown className="h-3 w-3 text-zinc-500" />
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-56">

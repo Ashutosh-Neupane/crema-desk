@@ -89,12 +89,13 @@ function NumberCardValue({ data }: { data?: NumberCardResult }) {
 // Desk number_card_widget.js: the wording per stats interval
 const SINCE: Record<string, string> = { Daily: "since yesterday", Weekly: "since last week", Monthly: "since last month", Yearly: "since last year" };
 
-/** Percentage change against the previous interval */
+/** Percentage change against the previous interval; no change is gray without a caret (number_card_widget.js) */
 function NumberCardChange({ change, interval }: { change: number; interval: string }) {
-  const up = change >= 0;
+  const tone = change > 0 ? "text-green-700 dark:text-green-400" : change < 0 ? "text-red-600 dark:text-red-400" : "text-muted-foreground";
   return (
-    <span className={`inline-flex items-center text-xs font-medium ${up ? "text-green-700 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
-      {up ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
+    <span className={`inline-flex items-center text-xs font-medium ${tone}`}>
+      {change > 0 && <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />}
+      {change < 0 && <ArrowDownRight aria-hidden className="h-3.5 w-3.5" />}
       {Math.abs(change).toFixed(1)}%
       <span className="ml-1 font-normal text-muted-foreground">{SINCE[interval] ?? `since last ${interval.toLowerCase()}`}</span>
     </span>

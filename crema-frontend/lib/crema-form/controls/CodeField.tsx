@@ -59,7 +59,7 @@ function CodePreview({ kind, text, label }: { kind: "markdown" | "html"; text: s
       role="document"
       aria-label={`${label} preview`}
       className="crema-rich min-h-[120px] rounded-lg border border-zinc-200 px-4 py-3 text-sm text-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
-      dangerouslySetInnerHTML={{ __html: previewHtml || "<p class='text-zinc-400'>Nothing to preview</p>" }}
+      dangerouslySetInnerHTML={{ __html: previewHtml || "<p class='text-zinc-500'>Nothing to preview</p>" }}
     />
   );
 }

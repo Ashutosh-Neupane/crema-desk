@@ -102,7 +102,7 @@ export default function AskClaude() {
   }, []);
   if (!installed || HIDDEN_ON.some((p) => pathname.startsWith(p))) return null;
   return (
-    <div className="fixed right-4 bottom-4 z-40 print:hidden sm:right-6 sm:bottom-6">
+    <div className="crema-fab fixed right-4 bottom-4 z-40 print:hidden sm:right-6 sm:bottom-6">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           aria-label="Ask in Claude"

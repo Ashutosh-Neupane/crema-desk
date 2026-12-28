@@ -132,7 +132,7 @@ function StudioDialog({ mode, title, initial, meta, onApply, onClose }: {
               <h3 className="mb-1.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase">Fields of {meta.name}</h3>
               <label className="relative mb-2 block">
                 <span className="sr-only">Search fields</span>
-                <Search className="pointer-events-none absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" aria-hidden="true" />
+                <Search className="pointer-events-none absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search fields" className="h-8 w-full rounded-md border border-zinc-200 bg-transparent pr-2 pl-7 text-sm dark:border-zinc-700" />
               </label>
               <ul className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain">
@@ -147,9 +147,9 @@ function StudioDialog({ mode, title, initial, meta, onApply, onClose }: {
                       {/* the fieldname tells same-label fields apart (Grand Total / base_grand_total) */}
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-zinc-800 dark:text-zinc-100">{f.label || f.fieldname}</span>
-                        <span className="block truncate font-mono text-[11px] text-zinc-400">{f.fieldname}</span>
+                        <span className="block truncate font-mono text-[11px] text-zinc-500">{f.fieldname}</span>
                       </span>
-                      <span className="shrink-0 text-[11px] text-zinc-400">{TABLES.has(f.fieldtype) ? "rows" : f.fieldtype}</span>
+                      <span className="shrink-0 text-[11px] text-zinc-500">{TABLES.has(f.fieldtype) ? "rows" : f.fieldtype}</span>
                     </button>
                   </li>
                 ))}

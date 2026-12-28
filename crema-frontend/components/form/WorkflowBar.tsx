@@ -122,9 +122,9 @@ function Stepper({
           <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300" title={`${h.state} · ${userLabel(h.owner, user)} · ${h.creation}`}>
             <Check className="h-3 w-3 text-green-600 dark:text-green-400" aria-hidden />
             {h.state}
-            <span className="text-zinc-400">· {userLabel(h.owner, user)}, {timeAgo(h.creation)}</span>
+            <span className="text-zinc-500">· {userLabel(h.owner, user)}, {timeAgo(h.creation)}</span>
           </span>
-          <ArrowRight className="h-3 w-3 text-zinc-400" aria-hidden />
+          <ArrowRight className="h-3 w-3 text-zinc-500" aria-hidden />
         </li>
       ))}
       <li data-step="current" aria-current="step">
@@ -135,7 +135,7 @@ function Stepper({
       </li>
       {nextStates.length > 0 ? (
         <>
-          <ArrowRight className="h-3 w-3 text-zinc-400" aria-hidden />
+          <ArrowRight className="h-3 w-3 text-zinc-500" aria-hidden />
           {nextStates.map((t, i) => (
             <li key={t.next_state} data-step="next" className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
               {i > 0 && <span className="text-zinc-300 dark:text-zinc-600">/</span>}
@@ -144,7 +144,7 @@ function Stepper({
           ))}
         </>
       ) : (
-        <li className="pl-1 text-zinc-400" data-step="end">
+        <li className="pl-1 text-zinc-500" data-step="end">
           End of workflow
         </li>
       )}

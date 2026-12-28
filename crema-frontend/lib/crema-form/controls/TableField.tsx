@@ -101,7 +101,7 @@ export default function TableField({ field, value, onChange, disabled }: FieldCo
                       <button
                         type="button"
                         onClick={() => removeRow(i)}
-                        className="text-zinc-400 hover:text-red-600"
+                        className="text-zinc-500 hover:text-red-600"
                         title="Remove row"
                       >
                         <Trash2 className="h-4 w-4" />

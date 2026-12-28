@@ -68,8 +68,8 @@ function Greeting({ data, group }: { data: HomeData; group?: KpiGroup }) {
   const { own, other } = createList(data, group, canCreate);
   const first = ctx?.full_name?.split(" ")[0];
   return (
-    <header className="flex flex-wrap items-end gap-4 pt-2">
-      <div className="min-w-0 flex-1">
+    <header className="flex flex-col gap-4 pt-2 sm:flex-row sm:flex-wrap sm:items-end">
+      <div className="min-w-0 sm:flex-1">
         <p className="text-sm font-medium text-[var(--accent)]" suppressHydrationWarning>
           {hydrated ? new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) : " "}
         </p>
@@ -203,7 +203,7 @@ export default function ProviderHome({ api, fallback }: { api: HomeApi; fallback
   return (
     <div className="mx-auto max-w-[110rem] space-y-6 pb-12">
       <Greeting data={data} group={groups[active]} />
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
         <div className="min-w-0 space-y-8">
           <AtAGlance groups={groups} data={data} active={Math.min(active, groups.length - 1)} setActive={setActive} />
           <Recent data={data} />

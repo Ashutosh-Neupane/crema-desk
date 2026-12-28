@@ -197,12 +197,12 @@ export function ListFilterBar({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <div className="relative w-full sm:w-56">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={`Search ${subjectLabel}`}
-          className="h-8 w-full rounded-md border border-zinc-200 bg-white pl-8 pr-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="h-8 w-full rounded-md border border-zinc-200 bg-white pl-8 pr-2.5 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         />
       </div>
       {phone && (standardFilters.length > 0 || showSidebar) && (
@@ -289,9 +289,9 @@ export function ActiveFilters({
           key={`${f[1]}|${f[2]}|${JSON.stringify(f[3])}`}
           className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 py-0.5 pl-2.5 pr-1 text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
         >
-          <ListFilter className="h-3 w-3 text-zinc-400" />
+          <ListFilter className="h-3 w-3 text-zinc-500" />
           <span className="font-medium">{fieldLabel(meta, f[1])}</span>
-          <span className="text-zinc-400">
+          <span className="text-zinc-500">
             {OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}
           </span>
           <span>{describeValue(f[3]).replace(/^%|%$/g, "")}</span>

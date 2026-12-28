@@ -39,7 +39,7 @@ function TableToolbar({ t, result, running }: { t: ReportTableState; result: Run
   return (
     <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
       <div className="relative">
-        <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" aria-hidden />
+        <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
         <input value={t.query} onChange={(e) => t.setQuery(e.target.value)} placeholder="Search in report" aria-label="Search in report" className="h-8 w-56 rounded-md border border-zinc-200 bg-transparent pl-7 pr-2 text-sm outline-none focus:border-blue-500 dark:border-zinc-700" />
       </div>
       {t.isTree && (
@@ -98,7 +98,7 @@ function TreeCell({ item, t, children }: { item: TableRow; t: ReportTableState; 
 function BodyRow({ item, n, t, render }: { item: TableRow; n: number; t: ReportTableState; render: CellRenderer }) {
   return (
     <tr className={`border-b border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800/60 dark:hover:bg-zinc-800/40 ${item.parent ? "font-medium" : ""}`}>
-      <td className="px-2 py-1.5 text-right text-xs tabular-nums text-zinc-400">{n + 1}</td>
+      <td className="px-2 py-1.5 text-right text-xs tabular-nums text-zinc-500">{n + 1}</td>
       {t.columns.map((c, ci) => {
         // render() runs the report formatter and sanitises its HTML (sanitizeHtml)
         const cell = <span dangerouslySetInnerHTML={{ __html: render(item.row[c.fieldname], c, item.row) }} />;
@@ -144,7 +144,7 @@ function ReportGrid({ t, render, onTableClick }: { t: ReportTableState; render: 
       <table className="w-full border-collapse text-sm">
         <thead className="sticky top-0 z-10 bg-zinc-50 dark:bg-zinc-900">
           <tr>
-            <th className="w-10 border-b border-zinc-200 px-2 py-2 text-right text-xs font-medium text-zinc-400 dark:border-zinc-800">#</th>
+            <th className="w-10 border-b border-zinc-200 px-2 py-2 text-right text-xs font-medium text-zinc-500 dark:border-zinc-800">#</th>
             {t.columns.map((c) => (
               <HeaderCell key={c.fieldname} c={c} t={t} />
             ))}

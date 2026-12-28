@@ -27,7 +27,7 @@ export function Calendar({ className = "", classNames, showOutsideDays = true, .
         months_dropdown: "",
         years_dropdown: "",
         weekdays: "flex",
-        weekday: "w-8 text-center text-[11px] font-normal text-zinc-400",
+        weekday: "w-8 text-center text-[11px] font-normal text-zinc-500",
         week: "mt-1 flex w-full",
         day: "h-8 w-8 p-0 text-center",
         day_button:

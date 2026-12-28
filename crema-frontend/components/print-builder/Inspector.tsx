@@ -51,9 +51,9 @@ function TableColumnRow({ c, i, count, onWidth, onMove, onRemove }: { c: TableCo
     <li className="flex items-center gap-1">
       <span className="min-w-0 flex-1 truncate text-sm text-zinc-800 dark:text-zinc-200" title={c.fieldname}>{name}</span>
       <input type="number" min={1} max={100} aria-label={`Width of ${name}`} title="Width (% of the table)" className={`${input} w-12 px-1 text-center`} value={String(c.width ?? "")} onChange={(e) => onWidth(Number(e.target.value) || undefined)} />
-      <button type="button" aria-label={`Move ${name} up`} disabled={i === 0} onClick={() => onMove(-1)} className="rounded p-0.5 text-zinc-400 hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowUp className="h-3.5 w-3.5" /></button>
-      <button type="button" aria-label={`Move ${name} down`} disabled={i === count - 1} onClick={() => onMove(1)} className="rounded p-0.5 text-zinc-400 hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowDown className="h-3.5 w-3.5" /></button>
-      <button type="button" aria-label={`Remove column ${name}`} onClick={onRemove} className="rounded p-0.5 text-zinc-400 hover:text-red-600"><X className="h-3.5 w-3.5" /></button>
+      <button type="button" aria-label={`Move ${name} up`} disabled={i === 0} onClick={() => onMove(-1)} className="rounded p-0.5 text-zinc-500 hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowUp className="h-3.5 w-3.5" /></button>
+      <button type="button" aria-label={`Move ${name} down`} disabled={i === count - 1} onClick={() => onMove(1)} className="rounded p-0.5 text-zinc-500 hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowDown className="h-3.5 w-3.5" /></button>
+      <button type="button" aria-label={`Remove column ${name}`} onClick={onRemove} className="rounded p-0.5 text-zinc-500 hover:text-red-600"><X className="h-3.5 w-3.5" /></button>
     </li>
   );
 }
@@ -258,7 +258,7 @@ function PageInspector({ settings, setSetting }: { settings: Record<string, unkn
           <span className="text-xs text-zinc-500">Margins (mm)</span>
           <div className="grid grid-cols-4 gap-1.5">
             {MARGINS.map((k) => (
-              <label key={k} className="text-center text-[10px] capitalize text-zinc-400">
+              <label key={k} className="text-center text-[10px] capitalize text-zinc-500">
                 <input type="number" min={0} max={50} aria-label={k.replace("margin_", "Margin ")} className={`${input} mb-0.5 px-1 text-center`} value={String(settings[k] ?? 15)} onChange={(e) => setSetting(k, Number(e.target.value) || 0)} />
                 {k.replace("margin_", "")}
               </label>

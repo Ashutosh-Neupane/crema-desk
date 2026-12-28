@@ -104,7 +104,7 @@ function GroupByDropdown({
         className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 ${applied ? "border-zinc-900 text-zinc-900 dark:border-zinc-100 dark:text-zinc-100" : "border-zinc-200 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"}`}
       >
         {label}
-        <ChevronsUpDown className="h-3 w-3 text-zinc-400" />
+        <ChevronsUpDown className="h-3 w-3 text-zinc-500" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-2">
         <input
@@ -115,7 +115,7 @@ function GroupByDropdown({
           className="mb-1 h-7 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         />
         <ul aria-label={`${label} values`} className="max-h-72 overflow-auto">
-          {isLoading && <li className="px-2 py-1.5 text-sm text-zinc-400">Loading…</li>}
+          {isLoading && <li className="px-2 py-1.5 text-sm text-zinc-500">Loading…</li>}
           {items.map((i) => {
             const sel = isApplied(i.key);
             return (
@@ -141,7 +141,7 @@ function GroupByDropdown({
             );
           })}
           {data && !items.length && (
-            <li className="px-2 py-1.5 text-sm text-zinc-400">
+            <li className="px-2 py-1.5 text-sm text-zinc-500">
               {fieldname === "tags" ? "No records tagged." : "No filters found"}
             </li>
           )}
@@ -212,7 +212,7 @@ function Customize({
               </label>
             </li>
           ))}
-          {!options.length && <li className="px-2 py-1.5 text-sm text-zinc-400">No fields</li>}
+          {!options.length && <li className="px-2 py-1.5 text-sm text-zinc-500">No fields</li>}
         </ul>
       </PopoverContent>
     </Popover>

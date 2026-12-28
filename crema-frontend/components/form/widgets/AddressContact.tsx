@@ -114,7 +114,7 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
 
   const line = (icon: React.ReactNode, title: string, body: React.ReactNode) => (
     <div className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300" title={title}>
-      <span className="text-zinc-400">{icon}</span>
+      <span className="text-zinc-500">{icon}</span>
       {body}
     </div>
   );
@@ -172,7 +172,7 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
                   {!!r.phone && line(<Phone className="h-3.5 w-3.5" aria-hidden />, "Primary Phone", <a href={`tel:${s(r.phone)}`}>{s(r.phone)}</a>)}
                   {!!mobile && line(<Smartphone className="h-3.5 w-3.5" aria-hidden />, "Primary Mobile", <a href={`tel:${mobile}`}>{mobile}</a>)}
                   {!!r.email_id && line(<Mail className="h-3.5 w-3.5" aria-hidden />, "Primary Email", <a href={`mailto:${s(r.email_id)}`}>{s(r.email_id)}</a>)}
-                  {!r.designation && !r.phone && !mobile && !r.email_id && <div className="text-sm text-zinc-400">No contact details</div>}
+                  {!r.designation && !r.phone && !mobile && !r.email_id && <div className="text-sm text-zinc-500">No contact details</div>}
                 </>
               )}
             </div>

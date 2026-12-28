@@ -63,7 +63,7 @@ export default function GridColumnsDialog({
         <ol aria-label="Columns" className="divide-y divide-zinc-100 rounded-md border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
           {cols.map((c, i) => (
             <li key={c.fieldname} className="flex items-center gap-2 px-3 py-1.5 text-sm">
-              <span className="w-5 text-xs tabular-nums text-zinc-400">{i + 1}</span>
+              <span className="w-5 text-xs tabular-nums text-zinc-500">{i + 1}</span>
               <span className="min-w-0 flex-1 truncate text-zinc-900 dark:text-zinc-100">{label(c.fieldname)}</span>
               <label className="flex items-center gap-1 text-xs text-zinc-500">
                 <input

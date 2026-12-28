@@ -53,7 +53,7 @@ export function ReportSummary({ summary, currency, dateFormat }: { summary: Summ
     <div className="flex flex-wrap gap-3">
       {summary.map((s, i, all) =>
         s.type === "separator" ? (
-          <div key={`after-${String(all[i - 1]?.label ?? "start")}`} data-summary-separator className={`self-center text-lg font-semibold ${tone(s.color, "text-zinc-400")}`}>
+          <div key={`after-${String(all[i - 1]?.label ?? "start")}`} data-summary-separator className={`self-center text-lg font-semibold ${tone(s.color, "text-zinc-500")}`}>
             {String(s.value ?? "")}
           </div>
         ) : (

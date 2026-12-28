@@ -14,7 +14,7 @@ export default function ImageField({ field, value }: FieldControlProps) {
   if (!src) {
     return (
       <div className="flex h-32 w-full items-center justify-center rounded-lg border border-dashed border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-        <div className="flex flex-col items-center gap-1 text-zinc-400">
+        <div className="flex flex-col items-center gap-1 text-zinc-500">
           <ImageIcon className="h-6 w-6" aria-hidden="true" />
           <span className="text-xs">No image</span>
         </div>

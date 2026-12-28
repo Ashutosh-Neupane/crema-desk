@@ -334,7 +334,7 @@ export default function Timeline({
             ) : t.kind === "version" ? (
               <div className="text-zinc-600 dark:text-zinc-400">
                 <b className="font-medium text-zinc-800 dark:text-zinc-200">{t.by}</b> {t.lines[0]}
-                {t.lines.length > 1 && <span className="text-zinc-400"> and {t.lines.length - 1} more</span>} · {timeAgo(t.at)}
+                {t.lines.length > 1 && <span className="text-zinc-500"> and {t.lines.length - 1} more</span>} · {timeAgo(t.at)}
                 {t.lines.length > 1 && (
                   <ul className="mt-1 list-disc pl-5 text-xs text-zinc-500">
                     {t.lines.slice(1).map((l) => (

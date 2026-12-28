@@ -21,7 +21,7 @@ export default function TextEditorField({ field, inputId, value, onChange, disab
   const readOnly = disabled || !!field.read_only;
 
   if (readOnly) {
-    if (isEmptyHtml(html)) return <div id={inputId ?? field.fieldname} className="text-sm text-zinc-400">—</div>;
+    if (isEmptyHtml(html)) return <div id={inputId ?? field.fieldname} className="text-sm text-zinc-500">—</div>;
     return (
       <div
         id={inputId ?? field.fieldname}
