@@ -33,12 +33,14 @@ export function evalDependsOn(
   let expr = String(expression).trim();
   if (!expr) return true;
 
-  if (expr.startsWith("eval:")) {
+  const isEval = expr.startsWith("eval:");
+  if (isEval) {
     expr = expr.slice(5).trim();
   }
 
-  // Plain fieldname → show when that field has a value
-  if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(expr)) {
+  // Plain fieldname → show when that field has a value. Only without `eval:` (layout.js
+  // evaluate_depends_on_value): `eval:true` is the expression true, not a field named "true"
+  if (!isEval && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(expr)) {
     const v = values[expr];
     if (Array.isArray(v)) return v.length > 0;
     return !!v && v !== "0";
