@@ -218,7 +218,7 @@ export default function QueryReport({ name }: { name: string }) {
         <QueryReportNotices loading={!settings} missing={settings ? missing : null} runErr={r.runErr} prepared={r.prepared} message={shown?.message} />
         {shown && <ReportSummary summary={shown.summary} currency={currency} dateFormat={dateFormat} />}
         {shown?.chart && showChart && (
-          <div className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-lg border border-outline bg-surface-raised p-4">
             <DeskChart data={shown.chart} currency={currency} />
           </div>
         )}

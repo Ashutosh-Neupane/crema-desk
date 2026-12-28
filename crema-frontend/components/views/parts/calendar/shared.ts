@@ -18,7 +18,7 @@ export const stamp = (d: Date) => `${ymd(d)} ${pad(d.getHours())}:${pad(d.getMin
 export const parse = (v: unknown) => (v ? new Date(String(v).replace(" ", "T")) : null);
 export const DAY = 86400000;
 export const btn =
-  "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+  "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 export const STYLE: Record<string, string> = {
   success: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-100",
   info: "bg-sky-100 text-sky-900 dark:bg-sky-900/50 dark:text-sky-100",

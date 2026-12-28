@@ -23,19 +23,19 @@ function PreparedNotice({ prepared }: { prepared: PreparedState }) {
       </span>
     );
   } else if (status === "Error" || status === "Failed") body = "Report generation failed. Rebuild to try again.";
-  return <div className="rounded-lg border border-zinc-200 p-6 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">{body}</div>;
+  return <div className="rounded-lg border border-outline p-6 text-center text-sm text-ink-muted">{body}</div>;
 }
 
 export function QueryReportNotices({ loading, missing, runErr, prepared, message }: { loading: boolean; missing: ReportFilter[] | null; runErr: string | null; prepared: PreparedState | null; message?: string }) {
   return (
     <>
       {loading && (
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
+        <div className="flex items-center gap-2 text-sm text-ink-muted">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading report…
         </div>
       )}
       {missing && missing.length > 0 && (
-        <div className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+        <div className="rounded-lg border border-dashed border-outline-strong p-6 text-center text-sm text-ink-muted">
           Set {missing.map((f) => f.label ?? f.fieldname).join(", ")} to run this report.
         </div>
       )}
@@ -57,8 +57,8 @@ export function ReportSummary({ summary, currency, dateFormat }: { summary: Summ
             {String(s.value ?? "")}
           </div>
         ) : (
-          <div key={String(s.label)} data-summary-item className="min-w-40 flex-1 rounded-lg border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="text-xs text-zinc-500">{String(s.label).replace(/<[^>]+>/g, "")}</div>
+          <div key={String(s.label)} data-summary-item className="min-w-40 flex-1 rounded-lg border border-outline bg-surface-raised px-4 py-3">
+            <div className="text-xs text-ink-muted">{String(s.label).replace(/<[^>]+>/g, "")}</div>
             <div className={`mt-1 text-lg font-semibold tabular-nums ${tone(s.indicator ?? s.color, "text-zinc-900 dark:text-zinc-100")}`}>{summaryValue(s, currency, dateFormat)}</div>
           </div>
         ),

@@ -33,7 +33,7 @@ import { doctypeUrl } from "@/lib/navigation/deskUrl";
 import { ViewMenu } from "@/components/views/ViewMenu";
 
 const enc = encodeURIComponent;
-const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover disabled:opacity-50 dark:text-zinc-200";
 const DOT: Record<string, string> = {
   blue: "bg-blue-500", green: "bg-emerald-500", orange: "bg-amber-500", red: "bg-red-500", purple: "bg-violet-500",
   yellow: "bg-yellow-400", pink: "bg-pink-500", cyan: "bg-cyan-500", gray: "bg-zinc-400", darkgrey: "bg-zinc-600", "light-blue": "bg-sky-400",
@@ -70,25 +70,25 @@ export function KanbanBoards({ doctype }: { doctype: string }) {
 
   return (
     <div className="mx-auto max-w-xl space-y-4 p-6">
-      <div className="text-xs text-zinc-500">
+      <div className="text-xs text-ink-muted">
         <Link href={`${doctypeUrl(doctype)}`} className="hover:underline">
           {doctype}
         </Link>
         {" / Kanban"}
       </div>
-      <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Kanban boards</h1>
+      <h1 className="text-lg font-semibold text-ink">Kanban boards</h1>
       {isLoading || only ? (
         <div className="h-24 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800" />
       ) : (
-        <ul className="divide-y divide-zinc-200 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        <ul className="divide-y divide-outline rounded-lg border border-outline">
           {boards?.map((b) => (
             <li key={b.name}>
-              <Link href={`${doctypeUrl(doctype)}/view/kanban/${enc(b.name)}`} className="block px-4 py-2.5 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+              <Link href={`${doctypeUrl(doctype)}/view/kanban/${enc(b.name)}`} className="block px-4 py-2.5 text-sm hover:bg-surface-hover">
                 {b.name}
               </Link>
             </li>
           ))}
-          {!boards?.length && <li className="px-4 py-6 text-center text-sm text-zinc-500">No boards for {doctype} yet</li>}
+          {!boards?.length && <li className="px-4 py-6 text-center text-sm text-ink-muted">No boards for {doctype} yet</li>}
         </ul>
       )}
       <button type="button" onClick={() => setCreating(true)} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-900 px-3 text-sm font-medium text-white dark:bg-zinc-100 dark:text-zinc-900">
@@ -125,11 +125,11 @@ function NewBoardDialog({ open, onClose, meta }: { open: boolean; onClose: () =>
           <div className="space-y-3">
             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Kanban Board Name
-              <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 h-9 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm font-normal dark:border-zinc-700 dark:bg-zinc-900" />
+              <input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm font-normal" />
             </label>
             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Column Based On
-              <select value={field} onChange={(e) => setField(e.target.value)} className="mt-1 h-9 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm font-normal dark:border-zinc-700 dark:bg-zinc-900">
+              <select value={field} onChange={(e) => setField(e.target.value)} className="mt-1 h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm font-normal">
                 {selects.map((f) => (
                   <option key={f.fieldname} value={f.fieldname}>
                     {f.label ?? f.fieldname}
@@ -139,7 +139,7 @@ function NewBoardDialog({ open, onClose, meta }: { open: boolean; onClose: () =>
             </label>
           </div>
         ) : (
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">{meta.name} has no Select field to build columns from.</p>
+          <p className="text-sm text-ink-muted">{meta.name} has no Select field to build columns from.</p>
         )}
         <DialogFooter>
           <button type="button" className={btn} onClick={onClose}>
@@ -208,7 +208,7 @@ export default function KanbanView({ doctype, boardName }: { doctype: string; bo
             />
           ))}
         </div>
-        <DragOverlay>{kb.dnd.dragging ? <div className="w-72 rotate-2 rounded-lg border border-zinc-200 bg-white p-3 text-sm shadow-xl dark:border-zinc-700 dark:bg-zinc-900">{String(kb.dnd.dragging[titleField] ?? kb.dnd.dragging.name)}</div> : null}</DragOverlay>
+        <DragOverlay>{kb.dnd.dragging ? <div className="w-72 rotate-2 rounded-lg border border-outline-strong bg-surface-raised p-3 text-sm shadow-xl">{String(kb.dnd.dragging[titleField] ?? kb.dnd.dragging.name)}</div> : null}</DragOverlay>
       </DndContext>
 
       <AddColumnDialog
@@ -251,7 +251,7 @@ function BoardHeader({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <div className="min-w-0 flex-1">
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-ink-muted">
           <Link href={`${doctypeUrl(doctype)}`} className="hover:underline">
             {doctype}
           </Link>
@@ -260,7 +260,7 @@ function BoardHeader({
             Kanban
           </Link>
         </div>
-        <h1 className="truncate text-lg font-semibold text-zinc-900 dark:text-zinc-100">{board.name}</h1>
+        <h1 className="truncate text-lg font-semibold text-ink">{board.name}</h1>
       </div>
       <ViewMenu meta={meta} doctype={doctype} current="kanban" label={board.name} />
       <FilterButton meta={meta} filters={filters} setFilters={setFilters} className={btn} />
@@ -294,7 +294,7 @@ function AddColumnDialog({ value, onChange, fieldLabel, onAdd }: { value: string
           <DialogTitle>Add column</DialogTitle>
           <DialogDescription>Cards in this column get this value in {fieldLabel}.</DialogDescription>
         </DialogHeader>
-        <input aria-label="Column name" value={value ?? ""} onChange={(e) => onChange(e.target.value)} className="h-9 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+        <input aria-label="Column name" value={value ?? ""} onChange={(e) => onChange(e.target.value)} className="h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm" />
         <DialogFooter>
           <button type="button" className={btn} onClick={() => onChange(null)}>
             Cancel
@@ -331,14 +331,14 @@ function KanbanColumn({
     <section aria-label={`${column.column_name} column`} className={`flex w-72 shrink-0 flex-col rounded-xl bg-zinc-100/70 dark:bg-zinc-900/60 ${isOver ? "ring-2 ring-blue-400" : ""}`}>
       <header className="flex items-center gap-2 px-3 py-2">
         <span className={`h-2 w-2 rounded-full ${DOT[String(column.indicator ?? "gray").toLowerCase()] ?? DOT.gray}`} aria-hidden />
-        <h2 className="truncate text-sm font-medium text-zinc-800 dark:text-zinc-200">{column.column_name}</h2>
-        <span className="text-xs tabular-nums text-zinc-500">{data?.total ?? 0}</span>
+        <h2 className="truncate text-sm font-medium text-ink">{column.column_name}</h2>
+        <span className="text-xs tabular-nums text-ink-muted">{data?.total ?? 0}</span>
         <div className="ml-auto flex items-center">
-          <button type="button" onClick={onAdd} aria-label={`Add to ${column.column_name}`} className="rounded p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+          <button type="button" onClick={onAdd} aria-label={`Add to ${column.column_name}`} className="rounded p-1 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-800">
             <Plus className="h-4 w-4" aria-hidden />
           </button>
           <DropdownMenu>
-            <DropdownMenuTrigger aria-label={`${column.column_name} column menu`} className="rounded p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+            <DropdownMenuTrigger aria-label={`${column.column_name} column menu`} className="rounded p-1 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-800">
               <MoreHorizontal className="h-4 w-4" aria-hidden />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -358,9 +358,9 @@ function KanbanColumn({
           ))}
         </SortableContext>
         {loading && !cards.length && <div className="h-16 animate-pulse rounded-lg bg-zinc-200/70 dark:bg-zinc-800" />}
-        {!loading && !cards.length && <p className="px-1 py-4 text-center text-xs text-zinc-500">No cards</p>}
+        {!loading && !cards.length && <p className="px-1 py-4 text-center text-xs text-ink-muted">No cards</p>}
         {data && cards.length < data.total && (
-          <button type="button" onClick={onLoadMore} className="w-full rounded-md py-1.5 text-xs text-zinc-600 hover:bg-zinc-200 dark:text-zinc-400 dark:hover:bg-zinc-800">
+          <button type="button" onClick={onLoadMore} className="w-full rounded-md py-1.5 text-xs text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-800">
             Load {Math.min(PAGE, data.total - cards.length)} more
           </button>
         )}
@@ -407,13 +407,13 @@ function KanbanCard({
     assigned = [];
   }
   return (
-    <article className="group rounded-lg border border-zinc-200 bg-white p-3 text-sm shadow-sm hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700">
+    <article className="group rounded-lg border border-outline bg-white p-3 text-sm shadow-sm hover:border-zinc-300 dark:bg-zinc-950 dark:hover:border-zinc-700">
       <div className="flex items-start gap-2">
-        <Link href={`${doctypeUrl(doctype)}/${enc(card.name)}`} className="min-w-0 flex-1 font-medium text-zinc-900 hover:underline dark:text-zinc-100" onPointerDown={(e) => e.stopPropagation()}>
+        <Link href={`${doctypeUrl(doctype)}/${enc(card.name)}`} className="min-w-0 flex-1 font-medium text-ink hover:underline" onPointerDown={(e) => e.stopPropagation()}>
           {title}
         </Link>
         <DropdownMenu>
-          <DropdownMenuTrigger aria-label={`Move ${title}`} className="rounded p-0.5 text-zinc-500 opacity-0 hover:bg-zinc-100 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800" onPointerDown={(e) => e.stopPropagation()}>
+          <DropdownMenuTrigger aria-label={`Move ${title}`} className="rounded p-0.5 text-ink-muted opacity-0 hover:bg-surface-hover focus:opacity-100 group-hover:opacity-100" onPointerDown={(e) => e.stopPropagation()}>
             <MoreHorizontal className="h-4 w-4" aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -425,21 +425,21 @@ function KanbanCard({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      {title !== card.name && <div className="mt-0.5 text-xs text-zinc-500">{card.name}</div>}
+      {title !== card.name && <div className="mt-0.5 text-xs text-ink-muted">{card.name}</div>}
       {cardFields.length > 0 && (
         <dl className="mt-2 space-y-0.5 text-xs">
           {cardFields.map((f) => {
             const v = formatCell(card[f.fieldname], f, card, { dateFormat });
             return v ? (
               <div key={f.fieldname} className="flex gap-1.5">
-                <dt className="text-zinc-500">{f.label}:</dt>
+                <dt className="text-ink-muted">{f.label}:</dt>
                 <dd className="truncate text-zinc-700 dark:text-zinc-300">{v}</dd>
               </div>
             ) : null;
           })}
         </dl>
       )}
-      <footer className="mt-2 flex items-center gap-2 text-xs text-zinc-500">
+      <footer className="mt-2 flex items-center gap-2 text-xs text-ink-muted">
         {showAssigned && assigned.length > 0 && (
           <span className="flex -space-x-1.5">
             {assigned.slice(0, 3).map((u) => (

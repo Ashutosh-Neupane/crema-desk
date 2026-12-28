@@ -36,5 +36,5 @@ export const STD: Record<string, Partial<DocField>> = {
 export const colKey = (c: Col, doctype: string) => (c[1] === doctype ? c[0] : `${c[1]}:${c[0]}`);
 export const sqlCol = (c: Col) => `\`tab${c[1]}\`.\`${c[0]}\``;
 export const sameCol = (a: Col, b: Col) => a[0] === b[0] && a[1] === b[1];
-export const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+export const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover disabled:opacity-50 dark:text-zinc-200";
 export const primaryBtn = "inline-flex h-8 items-center gap-1.5 rounded-md bg-zinc-900 px-3 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900";

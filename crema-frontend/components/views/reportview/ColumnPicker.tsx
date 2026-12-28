@@ -24,17 +24,17 @@ export default function ColumnPicker({ open, onClose, meta, childMetas, value, o
           <DialogTitle>Pick Columns</DialogTitle>
           <DialogDescription>Child table columns show one row per child record, like Desk.</DialogDescription>
         </DialogHeader>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search fields" aria-label="Search fields" className="h-8 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search fields" aria-label="Search fields" className="h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm" />
         <div className="max-h-[55vh] space-y-4 overflow-auto pr-1">
           {groups.map((g) => {
             const fs = g.fields.filter((f) => !needle || String(f.label ?? f.fieldname).toLowerCase().includes(needle) || f.fieldname.includes(needle));
             if (!fs.length) return null;
             return (
               <section key={g.doctype}>
-                <h3 className="mb-1.5 text-xs font-semibold text-zinc-500">{g.doctype}</h3>
+                <h3 className="mb-1.5 text-xs font-semibold text-ink-muted">{g.doctype}</h3>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
                   {fs.map((f) => (
-                    <label key={f.fieldname} className="flex cursor-pointer items-center gap-2 truncate rounded px-1 py-0.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                    <label key={f.fieldname} className="flex cursor-pointer items-center gap-2 truncate rounded px-1 py-0.5 text-sm hover:bg-surface-hover">
                       <input type="checkbox" checked={has([f.fieldname, g.doctype])} disabled={f.fieldname === "name" && g.doctype === meta.name} onChange={() => toggle([f.fieldname, g.doctype])} />
                       <span className="truncate">{f.label || f.fieldname}</span>
                     </label>

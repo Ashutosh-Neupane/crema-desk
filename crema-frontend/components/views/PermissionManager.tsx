@@ -19,9 +19,9 @@ import { doctypeUrl } from "@/lib/navigation/deskUrl";
 const PM = "frappe.core.page.permission_manager.permission_manager";
 const enc = encodeURIComponent;
 const RIGHTS = ["select", "read", "write", "create", "delete", "submit", "cancel", "amend", "print", "email", "report", "import", "export", "share", "mask"];
-const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover disabled:opacity-50 dark:text-zinc-200";
 const primary = "inline-flex h-8 items-center gap-1.5 rounded-md bg-zinc-900 px-3 text-sm font-medium text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900";
-const select = "h-9 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900";
+const select = "h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm disabled:opacity-60";
 
 interface Perm {
   name: string;
@@ -113,7 +113,7 @@ export default function PermissionManager({ doctype }: { doctype: string }) {
   return (
     <div className="space-y-4 p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-lg font-semibold text-zinc-900 dark:text-zinc-100">Role Permissions Manager</h1>
+        <h1 className="mr-auto text-lg font-semibold text-ink">Role Permissions Manager</h1>
         <Link href="/desk/user-permission" className={btn}>
           <Users className="h-4 w-4" aria-hidden /> Set User Permissions
         </Link>
@@ -129,13 +129,13 @@ export default function PermissionManager({ doctype }: { doctype: string }) {
 
       <div className="flex flex-wrap gap-3">
         <div className="w-64">
-          <label htmlFor="pm-doctype" className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+          <label htmlFor="pm-doctype" className="mb-1 block text-xs font-medium text-ink-muted">
             Document Type
           </label>
           <LinkInput id="pm-doctype" doctype="DocType" value={doctype} onChange={(v) => v !== doctype && go(v, role)} getQuery={() => ({ filters: { istable: 0 } })} />
         </div>
         <div className="w-64">
-          <label htmlFor="pm-role" className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+          <label htmlFor="pm-role" className="mb-1 block text-xs font-medium text-ink-muted">
             Role
           </label>
           <LinkInput id="pm-role" doctype="Role" value={role} onChange={(v) => v !== role && go(doctype, v)} />
@@ -144,8 +144,8 @@ export default function PermissionManager({ doctype }: { doctype: string }) {
 
       <RulesBody error={optsQ.error} empty={!doctype && !role} loading={permsQ.isLoading} perms={perms} ptypeMap={ptypeMap} busy={busy} onToggle={toggle} onRemove={remove} onUsers={setUsersOf} />
 
-      <details className="rounded-lg border border-zinc-200 p-4 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-        <summary className="cursor-pointer font-medium text-zinc-800 dark:text-zinc-200">How permissions work</summary>
+      <details className="rounded-lg border border-outline p-4 text-sm text-ink-muted">
+        <summary className="cursor-pointer font-medium text-ink">How permissions work</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>Rules are set per Document Type and Role; a user gets the combined rights of all their roles.</li>
           <li>Level 0 controls the document itself. Higher levels control fields whose Perm Level matches; a role needs level 0 read before field levels apply.</li>
@@ -172,18 +172,18 @@ interface RowActions {
 
 function RulesBody({ error, empty, loading, perms, ptypeMap, busy, onToggle, onRemove, onUsers }: RowActions & { error: unknown; empty: boolean; loading: boolean; perms: Perm[]; ptypeMap: Record<string, string[]> }) {
   if (error) return <p className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{errText(error, "Not permitted")}</p>;
-  if (empty) return <p className="py-20 text-center text-sm text-zinc-500">Select Document Type or Role to start.</p>;
+  if (empty) return <p className="py-20 text-center text-sm text-ink-muted">Select Document Type or Role to start.</p>;
   if (loading)
     return (
-      <p className="flex justify-center py-20 text-zinc-500">
+      <p className="flex justify-center py-20 text-ink-muted">
         <Loader2 className="h-5 w-5 animate-spin" aria-label="Loading" />
       </p>
     );
-  if (!perms.length) return <p className="py-20 text-center text-sm text-zinc-500">No Permissions set for this criteria.</p>;
+  if (!perms.length) return <p className="py-20 text-center text-sm text-ink-muted">No Permissions set for this criteria.</p>;
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="overflow-x-auto rounded-lg border border-outline bg-surface-raised">
       <table className="w-full text-sm" aria-label="Permission rules">
-        <thead className="bg-zinc-50 text-left text-xs text-zinc-500 dark:bg-zinc-900">
+        <thead className="bg-surface-base text-left text-xs text-ink-muted">
           <tr>
             <th scope="col" className="w-44 px-3 py-2 font-medium">Document Type</th>
             <th scope="col" className="w-48 px-3 py-2 font-medium">Role</th>
@@ -204,9 +204,9 @@ function RulesBody({ error, empty, loading, perms, ptypeMap, busy, onToggle, onR
 
 function PermRow({ p, rights, busy, onToggle, onRemove, onUsers }: RowActions & { p: Perm; rights: string[] }) {
   return (
-    <tr aria-label={`${p.parent} ${p.role} level ${p.permlevel}`} className="border-t border-zinc-100 align-top dark:border-zinc-800">
+    <tr aria-label={`${p.parent} ${p.role} level ${p.permlevel}`} className="border-t border-outline align-top">
       <td className="px-3 py-3">
-        <Link href={`${doctypeUrl(p.parent)}`} className="text-zinc-900 hover:underline dark:text-zinc-100">
+        <Link href={`${doctypeUrl(p.parent)}`} className="text-ink hover:underline">
           {p.parent}
         </Link>
       </td>
@@ -215,7 +215,7 @@ function PermRow({ p, rights, busy, onToggle, onRemove, onUsers }: RowActions & 
           {p.role}
         </button>
         {!p.permlevel && (
-          <label className="mt-3 flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+          <label className="mt-3 flex items-center gap-2 text-xs text-ink-muted">
             <input type="checkbox" checked={!!Number(p.if_owner)} disabled={busy === `${p.name}:if_owner`} onChange={(e) => void onToggle(p, "if_owner", e.target.checked)} />
             Only if Creator
           </label>
@@ -233,7 +233,7 @@ function PermRow({ p, rights, busy, onToggle, onRemove, onUsers }: RowActions & 
         </div>
       </td>
       <td className="px-3 py-3">
-        <button type="button" aria-label={`Remove ${p.role} level ${p.permlevel}`} disabled={busy === p.name} onClick={() => void onRemove(p)} className="rounded-md p-1 text-zinc-500 hover:bg-red-50 hover:text-red-600 disabled:opacity-50 dark:hover:bg-red-950/40">
+        <button type="button" aria-label={`Remove ${p.role} level ${p.permlevel}`} disabled={busy === p.name} onClick={() => void onRemove(p)} className="rounded-md p-1 text-ink-muted hover:bg-red-50 hover:text-red-600 disabled:opacity-50 dark:hover:bg-red-950/40">
           <X className="h-4 w-4" aria-hidden />
         </button>
       </td>
@@ -292,7 +292,7 @@ function AddRule({ options, doctype, role, onClose, onAdded }: { options: Option
                 <option key={i}>{i}</option>
               ))}
             </select>
-            <p className="mt-1 text-xs text-zinc-500">Level 0 is for document level permissions, higher levels for field level permissions.</p>
+            <p className="mt-1 text-xs text-ink-muted">Level 0 is for document level permissions, higher levels for field level permissions.</p>
           </div>
         </div>
         <DialogFooter>
@@ -322,7 +322,7 @@ function RoleUsers({ role, onClose }: { role: string; onClose: () => void }) {
           <ul className="max-h-72 space-y-1 overflow-auto text-sm" aria-label={`Users with ${role}`}>
             {data.map((u) => (
               <li key={u}>
-                <Link href={`/desk/user/${enc(u)}`} className="block truncate rounded px-2 py-1 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                <Link href={`/desk/user/${enc(u)}`} className="block truncate rounded px-2 py-1 hover:bg-surface-hover">
                   {u}
                 </Link>
               </li>
@@ -362,14 +362,14 @@ function ResetDialog({ doctype, custom, onClose, onReset }: { doctype: string; c
         </DialogHeader>
         <div className="max-h-72 space-y-2 overflow-auto text-sm" aria-label="Standard Permissions">
           {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin text-zinc-500" aria-label="Loading" />
+            <Loader2 className="h-4 w-4 animate-spin text-ink-muted" aria-label="Loading" />
           ) : (
             std.map((d) => (
               <div key={`${d.role}-${d.permlevel}-${d.if_owner ?? 0}`} className="grid grid-cols-5 gap-2">
                 <div className="col-span-2">
                   <b>{d.role}</b>, Level {d.permlevel || 0}
                 </div>
-                <div className="col-span-3 text-zinc-600 dark:text-zinc-400">
+                <div className="col-span-3 text-ink-muted">
                   {[...RIGHTS, ...custom].filter((r) => d[r]).map(label).join(", ")}
                 </div>
               </div>

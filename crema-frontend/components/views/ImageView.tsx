@@ -18,7 +18,7 @@ import { ViewMenu } from "@/components/views/ViewMenu";
 
 const enc = encodeURIComponent;
 const PAGE = 40;
-const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 type Row = Awaited<ReturnType<typeof fetchRows>>[number];
 
@@ -46,24 +46,24 @@ export default function ImageView({ doctype }: { doctype: string }) {
 
   if (error) return <p className="p-6 text-sm text-red-600">{(error as Error).message}</p>;
   if (!meta) return <div className="m-4 h-64 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />;
-  if (!imageField) return <p className="p-6 text-sm text-zinc-500">{doctype} has no image field.</p>;
+  if (!imageField) return <p className="p-6 text-sm text-ink-muted">{doctype} has no image field.</p>;
 
   return (
     <div className="space-y-3 p-4">
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1">
-          <div className="text-xs text-zinc-500">
+          <div className="text-xs text-ink-muted">
             <Link href={`${doctypeUrl(doctype)}`} className="hover:underline">
               {doctype}
             </Link>
             {" / Images"}
           </div>
-          <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{doctype}</h1>
+          <h1 className="text-lg font-semibold text-ink">{doctype}</h1>
         </div>
         <ViewMenu meta={meta} doctype={doctype} current="image" />
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${fieldLabel(meta, titleField)}`} aria-label="Search" className="h-8 w-52 rounded-md border border-zinc-200 bg-white pl-7 pr-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" aria-hidden />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${fieldLabel(meta, titleField)}`} aria-label="Search" className="h-8 w-52 rounded-md border border-outline-strong bg-surface-raised pl-7 pr-2 text-sm" />
         </div>
         <FilterButton meta={meta} filters={filters} setFilters={setFilters} className={btn} />
       </div>
@@ -75,7 +75,7 @@ export default function ImageView({ doctype }: { doctype: string }) {
           <ImageCard key={r.name} row={r} doctype={doctype} imageField={imageField} titleField={titleField} />
         ))}
       </ul>
-      {!loading && !rows.length && <p className="py-10 text-center text-sm text-zinc-500">No {doctype} found</p>}
+      {!loading && !rows.length && <p className="py-10 text-center text-sm text-ink-muted">No {doctype} found</p>}
       {rows.length < total && (
         <div className="text-center">
           <button type="button" onClick={more} className={btn}>
@@ -92,7 +92,7 @@ function ImageCard({ row, doctype, imageField, titleField }: { row: Row; doctype
   const title = String(row[titleField] || row.name);
   return (
     <li>
-      <Link href={`${doctypeUrl(doctype)}/${enc(row.name)}`} className="group block overflow-hidden rounded-xl border border-zinc-200 bg-white hover:border-zinc-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
+      <Link href={`${doctypeUrl(doctype)}/${enc(row.name)}`} className="group block overflow-hidden rounded-xl border border-outline bg-surface-raised hover:border-zinc-300 hover:shadow-sm dark:hover:border-zinc-700">
         <div className="flex aspect-square items-center justify-center bg-zinc-50 dark:bg-zinc-800/60">
           {img ? (
             // eslint-disable-next-line @next/next/no-img-element -- served by the Frappe file proxy at runtime
@@ -103,7 +103,7 @@ function ImageCard({ row, doctype, imageField, titleField }: { row: Row; doctype
             </span>
           )}
         </div>
-        <div className="truncate px-3 py-2 text-sm font-medium text-zinc-800 group-hover:underline dark:text-zinc-200">{title}</div>
+        <div className="truncate px-3 py-2 text-sm font-medium text-ink group-hover:underline">{title}</div>
       </Link>
     </li>
   );

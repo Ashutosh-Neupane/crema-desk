@@ -26,7 +26,7 @@ interface Entry {
 
 const enc = encodeURIComponent;
 const PAGE = 40;
-const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover disabled:opacity-50 dark:text-zinc-200";
 
 export default function FileManager() {
   const qc = useQueryClient();
@@ -81,16 +81,16 @@ export default function FileManager() {
     <div className="space-y-3 p-4">
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1">
-          <div className="text-xs text-zinc-500">
+          <div className="text-xs text-ink-muted">
             <Link href="/desk/file" className="hover:underline">
               File
             </Link>
             {" / Home"}
           </div>
-          <nav aria-label="Folder path" className="flex flex-wrap items-center gap-1 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+          <nav aria-label="Folder path" className="flex flex-wrap items-center gap-1 text-lg font-semibold text-ink">
             {crumbs.map((c, i) => (
               <span key={crumbs.slice(0, i + 1).join("/")} className="flex items-center gap-1">
-                {i > 0 && <ChevronRight className="h-4 w-4 text-zinc-500" aria-hidden />}
+                {i > 0 && <ChevronRight className="h-4 w-4 text-ink-muted" aria-hidden />}
                 {i < crumbs.length - 1 ? (
                   <button type="button" onClick={() => open(crumbs.slice(0, i + 1).join("/"))} className="hover:underline">
                     {c}
@@ -103,8 +103,8 @@ export default function FileManager() {
           </nav>
         </div>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search files" aria-label="Search files" className="h-8 w-52 rounded-md border border-zinc-200 bg-white pl-7 pr-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" aria-hidden />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search files" aria-label="Search files" className="h-8 w-52 rounded-md border border-outline-strong bg-surface-raised pl-7 pr-2 text-sm" />
         </div>
         <button type="button" className={btn} onClick={() => setNewFolder("")}>
           <FolderPlus className="h-4 w-4" aria-hidden /> New Folder
@@ -127,8 +127,8 @@ export default function FileManager() {
       </div>
 
       {selected.size > 0 && (
-        <div className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <span className="text-zinc-600 dark:text-zinc-300">{selected.size} selected</span>
+        <div className="flex items-center gap-2 rounded-lg border border-outline bg-surface-base px-3 py-2 text-sm">
+          <span className="text-ink-muted">{selected.size} selected</span>
           <button type="button" className={btn} onClick={() => setMoving(true)}>
             Move to…
           </button>
@@ -138,9 +138,9 @@ export default function FileManager() {
         </div>
       )}
 
-      <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="overflow-hidden rounded-lg border border-outline bg-surface-raised">
         <table className="w-full text-sm" aria-label={`Files in ${folder}`}>
-          <thead className="bg-zinc-50 text-xs text-zinc-500 dark:bg-zinc-900">
+          <thead className="bg-surface-base text-xs text-ink-muted">
             <tr>
               <th className="w-10 px-3 py-2" />
               <th scope="col" className="px-3 py-2 text-left font-medium">
@@ -153,7 +153,7 @@ export default function FileManager() {
           </thead>
           <tbody>
             {entries.map((e) => (
-              <tr key={e.name} className="border-t border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/40">
+              <tr key={e.name} className="border-t border-outline hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                 <td className="px-3 py-1.5">
                   {e.name !== "Home/Attachments" && (
                     <input
@@ -173,7 +173,7 @@ export default function FileManager() {
                 </td>
                 <td className="px-3 py-1.5">
                   {e.is_folder ? (
-                    <button type="button" onClick={() => open(e.name)} className="inline-flex items-center gap-2 font-medium text-zinc-900 hover:underline dark:text-zinc-100">
+                    <button type="button" onClick={() => open(e.name)} className="inline-flex items-center gap-2 font-medium text-ink hover:underline">
                       <Folder className="h-4 w-4 text-amber-500" aria-hidden /> {e.file_name}
                     </button>
                   ) : (
@@ -182,21 +182,21 @@ export default function FileManager() {
                         // eslint-disable-next-line @next/next/no-img-element -- served by the Frappe file proxy
                         <img src={e.file_url} alt="" width={24} height={24} loading="lazy" decoding="async" className="h-6 w-6 rounded object-cover" />
                       ) : (
-                        <FileIcon className="h-4 w-4 text-zinc-500" aria-hidden />
+                        <FileIcon className="h-4 w-4 text-ink-muted" aria-hidden />
                       )}
-                      <Link href={`/desk/file/${enc(e.name)}`} className="text-zinc-800 hover:underline dark:text-zinc-200">
+                      <Link href={`/desk/file/${enc(e.name)}`} className="text-ink hover:underline">
                         {e.file_name}
                       </Link>
-                      {e.file_url?.startsWith("/private/") && <Lock className="h-3 w-3 text-zinc-500" aria-label="Private" />}
+                      {e.file_url?.startsWith("/private/") && <Lock className="h-3 w-3 text-ink-muted" aria-label="Private" />}
                     </span>
                   )}
                 </td>
-                <td className="px-3 py-1.5 text-xs text-zinc-500">{timeAgo(e.modified)}</td>
+                <td className="px-3 py-1.5 text-xs text-ink-muted">{timeAgo(e.modified)}</td>
               </tr>
             ))}
             {!listQ.isLoading && !entries.length && (
               <tr>
-                <td colSpan={3} className="p-8 text-center text-sm text-zinc-500">
+                <td colSpan={3} className="p-8 text-center text-sm text-ink-muted">
                   {q ? "No files match" : "This folder is empty"}
                 </td>
               </tr>
@@ -218,7 +218,7 @@ export default function FileManager() {
             <DialogTitle>New Folder</DialogTitle>
             <DialogDescription>Created inside {folder}.</DialogDescription>
           </DialogHeader>
-          <input aria-label="Folder name" value={newFolder ?? ""} onChange={(e) => setNewFolder(e.target.value)} className="h-9 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+          <input aria-label="Folder name" value={newFolder ?? ""} onChange={(e) => setNewFolder(e.target.value)} className="h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm" />
           <DialogFooter>
             <button type="button" className={btn} onClick={() => setNewFolder(null)}>
               Cancel
@@ -255,7 +255,7 @@ export default function FileManager() {
                     const list = entries.filter((x) => selected.has(x.name)).map((x) => ({ name: x.name }));
                     void act(`Moved to ${f.name}`, () => deskCall("frappe.core.api.file.move_file", { file_list: JSON.stringify(list), new_parent: f.name, old_parent: folder }));
                   }}
-                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-surface-hover"
                 >
                   <Folder className="h-4 w-4 text-amber-500" aria-hidden /> {f.file_name}
                 </button>

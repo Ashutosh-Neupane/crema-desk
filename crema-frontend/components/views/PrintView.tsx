@@ -33,7 +33,7 @@ function savePick(doctype: string, format: string) {
     /* private mode: the pick lasts for this page only */
   }
 }
-const sel = "h-8 rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+const sel = "h-8 rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100";
 
 /**
  * The builder autosaves to the format's draft (print_format.py save_draft) and prints use what was applied, so a
@@ -170,8 +170,8 @@ export default function PrintView({ doctype, name }: { doctype: string; name: st
 
   return (
     <div className="flex h-[calc(100vh-3rem)] flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 bg-white px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-950">
-        <Link href={`${doctypeUrl(doctype)}/${enc(name)}`} className="inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
+      <div className="flex flex-wrap items-center gap-2 border-b border-outline bg-white px-4 py-2.5 dark:bg-zinc-950">
+        <Link href={`${doctypeUrl(doctype)}/${enc(name)}`} className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink">
           <ArrowLeft className="h-4 w-4" aria-hidden /> {name}
         </Link>
         <h1 className="sr-only">
@@ -190,7 +190,7 @@ export default function PrintView({ doctype, name }: { doctype: string; name: st
               <option key={l.name}>{l.name}</option>
             ))}
           </select>
-          <button type="button" onClick={() => void downloadPdf()} disabled={pdfBusy} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-3 text-sm text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+          <button type="button" onClick={() => void downloadPdf()} disabled={pdfBusy} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-3 text-sm text-zinc-700 hover:bg-surface-hover disabled:opacity-50 dark:text-zinc-200">
             {pdfBusy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />} PDF
           </button>
           <button type="button" onClick={() => frame.current?.contentWindow?.print()} disabled={!data} className="inline-flex h-8 items-center gap-1.5 rounded-md bg-zinc-900 px-3 text-sm font-medium text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900">
@@ -201,7 +201,7 @@ export default function PrintView({ doctype, name }: { doctype: string; name: st
       <DraftNotice format={fmt} />
       <div className="relative flex-1 overflow-auto bg-zinc-100 p-6 dark:bg-zinc-900">
         {isFetching && (
-          <div className="absolute right-6 top-6 flex items-center gap-2 text-xs text-zinc-500" role="status">
+          <div className="absolute right-6 top-6 flex items-center gap-2 text-xs text-ink-muted" role="status">
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> Rendering…
           </div>
         )}

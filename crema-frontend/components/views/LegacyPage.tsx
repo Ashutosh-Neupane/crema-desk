@@ -44,7 +44,7 @@ function OpenInFrappe({ route }: { route: string }) {
     window.location.replace(`/app/${route}${window.location.search}${window.location.hash}`);
   }, [route]);
   return (
-    <div className="flex h-[calc(100vh-3rem)] items-center justify-center gap-2 text-sm text-zinc-500">
+    <div className="flex h-[calc(100vh-3rem)] items-center justify-center gap-2 text-sm text-ink-muted">
       <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Opening the Frappe page…
     </div>
   );
@@ -105,17 +105,17 @@ function FramedPage({
   return (
     <div className="flex h-[calc(100vh-3rem)] flex-col">
       {header ?? (
-        <div className="flex items-center gap-2 border-b border-zinc-200 px-4 py-2 dark:border-zinc-800">
-          <h1 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h1>
-          {loading && <Loader2 className="h-4 w-4 animate-spin text-zinc-500" aria-label="Loading" />}
-          <span className="ml-auto text-xs text-zinc-500">Frappe page</span>
-          <a href={`/app/${route}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-zinc-600 hover:underline dark:text-zinc-300">
+        <div className="flex items-center gap-2 border-b border-outline px-4 py-2">
+          <h1 className="truncate text-sm font-semibold text-ink">{title}</h1>
+          {loading && <Loader2 className="h-4 w-4 animate-spin text-ink-muted" aria-label="Loading" />}
+          <span className="ml-auto text-xs text-ink-muted">Frappe page</span>
+          <a href={`/app/${route}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-ink-muted hover:underline">
             Open full screen <ExternalLink className="h-3 w-3" aria-hidden />
           </a>
         </div>
       )}
       <div className="relative min-h-0 flex-1">
-        {loading && header && <Loader2 className="absolute left-1/2 top-1/3 h-5 w-5 -translate-x-1/2 animate-spin text-zinc-500" aria-label="Loading" />}
+        {loading && header && <Loader2 className="absolute left-1/2 top-1/3 h-5 w-5 -translate-x-1/2 animate-spin text-ink-muted" aria-label="Loading" />}
         <iframe
           ref={frame}
           title={`Frappe page ${route}`}

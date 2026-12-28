@@ -44,17 +44,17 @@ export default function PrintFormatBuilderHost({ name, ui = "crema" }: { name: s
         route={route}
         frameCss={FRAME_CSS}
         header={
-          <div className="flex items-center gap-3 border-b border-zinc-200 px-gutter py-2 dark:border-zinc-800">
-            <Link href={formHref} aria-label={`Back to ${name}`} className="rounded-md p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
+          <div className="flex items-center gap-3 border-b border-outline px-gutter py-2">
+            <Link href={formHref} aria-label={`Back to ${name}`} className="rounded-md p-1 text-ink-muted hover:bg-surface-hover hover:text-ink">
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <h1 className="min-w-0 truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              <span className="font-normal text-zinc-500">Print Format Builder ·</span> {name}
+            <h1 className="min-w-0 truncate text-sm font-semibold text-ink">
+              <span className="font-normal text-ink-muted">Print Format Builder ·</span> {name}
             </h1>
             <Link href={base} className="ml-auto text-xs font-medium text-zinc-700 hover:underline dark:text-zinc-200">
               Crema builder
             </Link>
-            <a href={`/app/${route}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-zinc-600 hover:underline dark:text-zinc-300">
+            <a href={`/app/${route}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-ink-muted hover:underline">
               Open in Desk <ExternalLink className="h-3 w-3" aria-hidden />
             </a>
           </div>

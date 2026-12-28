@@ -67,7 +67,7 @@ export default function MultiSelectFilter({ id, f, value, onChange }: { id: stri
 
   return (
     <div className="relative">
-      <div className="flex min-h-8 flex-wrap items-center gap-1 rounded-md border border-zinc-200 bg-white px-1.5 py-1 dark:border-zinc-700 dark:bg-zinc-900">
+      <div className="flex min-h-8 flex-wrap items-center gap-1 rounded-md border border-outline-strong bg-surface-raised px-1.5 py-1">
         {selected.map((s) => (
           <span key={s} className="inline-flex items-center gap-1 rounded bg-zinc-100 px-1.5 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             {s}
@@ -102,7 +102,7 @@ export default function MultiSelectFilter({ id, f, value, onChange }: { id: stri
         />
       </div>
       {shown && (
-        <ul id={listId} role="listbox" aria-multiselectable className="absolute z-30 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-zinc-200 bg-white p-1 text-sm shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+        <ul id={listId} role="listbox" aria-multiselectable className="absolute z-30 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-outline-strong bg-surface-raised p-1 text-sm shadow-lg">
           {options.map((o, i) => (
             <li
               key={o.value}
@@ -113,11 +113,11 @@ export default function MultiSelectFilter({ id, f, value, onChange }: { id: stri
                 e.preventDefault();
                 toggle(o.value);
               }}
-              className={`flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 ${i === active ? "bg-zinc-100 dark:bg-zinc-800" : ""}`}
+              className={`flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1 text-left hover:bg-surface-hover ${i === active ? "bg-zinc-100 dark:bg-zinc-800" : ""}`}
             >
               <span aria-hidden className={`inline-block h-3.5 w-3.5 shrink-0 rounded-sm border ${chosen.has(o.value) ? "border-blue-600 bg-blue-600" : "border-zinc-400"}`} />
               <span className="truncate">{o.value}</span>
-              {o.description && <span className="ml-auto truncate text-xs text-zinc-500">{o.description}</span>}
+              {o.description && <span className="ml-auto truncate text-xs text-ink-muted">{o.description}</span>}
             </li>
           ))}
         </ul>

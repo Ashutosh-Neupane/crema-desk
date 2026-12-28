@@ -27,7 +27,7 @@ export function CalendarGrid({ doctype, mode, cursor, days, byDay, styleMap, onD
   const limit = mode === "month" ? 4 : 50;
   return (
     <DndContext sensors={sensors} onDragEnd={(e) => void onDragEnd(e)}>
-      <div className="grid grid-cols-7 border-b border-zinc-200 text-center text-xs font-medium text-zinc-500 dark:border-zinc-800">
+      <div className="grid grid-cols-7 border-b border-outline text-center text-xs font-medium text-ink-muted">
         {WEEK.map((d) => (
           <div key={d} className="py-1.5">
             {d}
@@ -35,7 +35,7 @@ export function CalendarGrid({ doctype, mode, cursor, days, byDay, styleMap, onD
         ))}
       </div>
       <div
-        className={`grid min-h-0 flex-1 grid-cols-7 ${mode === "month" ? "grid-rows-6" : "grid-rows-1"} overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800`}
+        className={`grid min-h-0 flex-1 grid-cols-7 ${mode === "month" ? "grid-rows-6" : "grid-rows-1"} overflow-hidden rounded-lg border border-outline`}
         role="grid"
         aria-label={`${doctype} calendar`}
       >
@@ -62,7 +62,7 @@ export function CalendarGrid({ doctype, mode, cursor, days, byDay, styleMap, onD
                 />
               ))}
               {mode === "month" && list.length > 4 && (
-                <button type="button" onClick={() => onMore(d)} className="px-1 text-left text-[11px] text-zinc-500 hover:underline">
+                <button type="button" onClick={() => onMore(d)} className="px-1 text-left text-[11px] text-ink-muted hover:underline">
                   +{list.length - 4} more
                 </button>
               )}
@@ -95,14 +95,14 @@ function DayCell({
   const dayCls = today
     ? "bg-zinc-900 font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900"
     : muted
-      ? "text-zinc-500"
+      ? "text-ink-muted"
       : "text-zinc-700 dark:text-zinc-300";
   return (
     <div
       ref={setNodeRef}
       role="gridcell"
       aria-label={label}
-      className={`group flex min-h-0 flex-col gap-0.5 overflow-hidden border-b border-r border-zinc-100 p-1 dark:border-zinc-800 ${muted ? "bg-zinc-50/70 dark:bg-zinc-900/40" : "bg-white dark:bg-zinc-950"} ${isOver ? "ring-2 ring-inset ring-blue-400" : ""}`}
+      className={`group flex min-h-0 flex-col gap-0.5 overflow-hidden border-b border-r border-outline p-1 ${muted ? "bg-zinc-50/70 dark:bg-zinc-900/40" : "bg-white dark:bg-zinc-950"} ${isOver ? "ring-2 ring-inset ring-blue-400" : ""}`}
     >
       <div className="flex items-center">
         <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${dayCls}`}>{dayNum}</span>
@@ -110,7 +110,7 @@ function DayCell({
           type="button"
           onClick={onNew}
           aria-label={`New on ${label}`}
-          className="ml-auto rounded p-0.5 text-zinc-500 opacity-0 hover:bg-zinc-100 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800"
+          className="ml-auto rounded p-0.5 text-ink-muted opacity-0 hover:bg-surface-hover focus:opacity-100 group-hover:opacity-100"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden />
         </button>

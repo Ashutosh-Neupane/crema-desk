@@ -21,7 +21,7 @@ export function ReportFilterBar({ visible, values, onChange }: { visible: Report
   const groups = more ? groupOptions(shown.filter((f) => f.fieldtype === "Check"), labelOf) : [];
   const control = (f: ReportFilter) => <FilterControl key={f.fieldname} f={f} value={values[f.fieldname]} values={values} onChange={(v) => onChange(f, v)} />;
   return (
-    <div className="-mx-gutter border-b border-zinc-200 bg-zinc-50/60 px-gutter py-3 dark:border-zinc-800 dark:bg-zinc-900/40">
+    <div className="-mx-gutter border-b border-outline bg-zinc-50/60 px-gutter py-3 dark:bg-zinc-900/40">
       <div className="flex flex-wrap items-end gap-3">
         {fields.map(control)}
         {split.more.length > 0 && (
@@ -29,17 +29,17 @@ export function ReportFilterBar({ visible, values, onChange }: { visible: Report
             type="button"
             aria-expanded={more}
             onClick={() => setMore((m) => !m)}
-            className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm text-ink-muted hover:bg-surface-hover hover:text-ink"
           >
             {more ? "Fewer filters" : `More filters (${split.more.length})`}
           </button>
         )}
       </div>
       {groups.length > 0 && (
-        <div className="mt-3 grid gap-x-6 gap-y-3 border-t border-zinc-200 pt-3 sm:grid-cols-2 lg:grid-cols-3 dark:border-zinc-800">
+        <div className="mt-3 grid gap-x-6 gap-y-3 border-t border-outline pt-3 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((g) => (
             <fieldset key={g.label || "options"} className="min-w-0">
-              {g.label && <legend className="mb-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">{g.label}</legend>}
+              {g.label && <legend className="mb-1 text-xs font-medium text-ink-muted">{g.label}</legend>}
               <div className="flex flex-col">{g.filters.map(control)}</div>
             </fieldset>
           ))}
