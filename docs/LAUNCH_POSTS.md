@@ -22,6 +22,8 @@ What makes it different from a custom frontend:
   changes keep working. A custom app gets the new UI without frontend work.
 - **Same server, same rules.** Every action goes through Frappe's own APIs (savedocs, submit, workflow, permissions).
   No new backend, no data migration, and classic Desk keeps working alongside it.
+- **Measured, not claimed.** ERPNext, HRMS and Frappe's form scripts make 8,733 calls to Desk's API; Crema implements
+  the APIs behind 93.8 % of them ([how it's measured](https://github.com/Ashutosh-Neupane/crema-desk/blob/main/docs/FRAPPE_API.md)).
 - **Checked against Desk.** 100+ browser suites do the same action in Crema and check the result on the server.
 
 Things Desk doesn't have yet: a home that learns what you use, Connections with counts, read-only documents that read
