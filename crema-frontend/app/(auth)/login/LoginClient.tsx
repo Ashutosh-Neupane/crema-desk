@@ -14,8 +14,8 @@ import { loginTarget } from "@/lib/navigation/loginRedirect";
 const noopSubscribe = () => () => {};
 
 const POINTS = [
-  { icon: Workflow, title: "Everything your site already has", text: "Every DocType, report, workflow and app on your Frappe site, with nothing to migrate." },
-  { icon: Command, title: "Built for the keyboard", text: "⌘K jumps to any document, list or report. Forms save with ⌘S." },
+  { icon: Workflow, title: "Everything you already use", text: "Every form, list, report and approval your team works with, with nothing to move." },
+  { icon: Command, title: "Built for the keyboard", text: "⌘K opens any order, invoice, list or report by name. ⌘S saves." },
   { icon: Sparkles, title: "Claude, when you want it", text: "Connect Claude and ask about the page you're on." },
 ];
 
@@ -38,9 +38,9 @@ function AboutPanel() {
       <div className="relative mt-auto max-w-md">
         {/* colour set inline: the global heading colour would otherwise win over a utility class */}
         <h2 className="text-3xl leading-tight font-semibold tracking-tight" style={{ color: "#fafaf9" }}>
-          Your Frappe site, at the <span style={{ color: "#fcd34d" }}>speed you work.</span>
+          Your business, at the <span style={{ color: "#fcd34d" }}>speed you work.</span>
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-stone-400">Crema is a faster, calmer desk for the business you already run on Frappe and ERPNext.</p>
+        <p className="mt-3 text-sm leading-relaxed text-stone-400">Crema is a faster, calmer way into the system your business already runs on.</p>
         <ul className="mt-10 space-y-6">
           {POINTS.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex gap-4">
@@ -55,7 +55,7 @@ function AboutPanel() {
           ))}
         </ul>
       </div>
-      <p className="relative mt-12 text-xs text-stone-400">Runs on your Frappe site · your data stays there</p>
+      <p className="relative mt-12 text-xs text-stone-400">Runs on your own site · your data stays there</p>
     </section>
   );
 }
