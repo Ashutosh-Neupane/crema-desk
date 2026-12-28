@@ -7,6 +7,7 @@
  * ==========================================================================*/
 
 :root {
+  color-scheme: light;
   /* ---- Frappe gray scale (espresso light) ---- */
   --gray-50: #f8f8f8;
   --gray-100: #f3f3f3;
@@ -91,6 +92,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark; /* native checkboxes, date inputs, selects and scrollbars follow the theme */
   /* Raw gray scale stays fixed in dark mode (same as Frappe); the semantic
      surface/ink aliases flip instead — exactly how espresso dark works. */
   --bg-color: #171717; /* surface-base = gray-950 */
