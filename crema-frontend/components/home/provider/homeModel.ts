@@ -2,8 +2,7 @@
  * Pure helpers for the app-supplied home (useProviderHome): links, ordering, the headline and the create list.
  * Rules follow the Desk home they mirror: most-used first, waiting work before the rest.
  */
-import { docUrl, doctypeUrl, reportUrl, workspaceUrl } from "@/lib/navigation/deskUrl";
-import type { NavLinkItem, NavSection } from "@/lib/navigation";
+import { docUrl, doctypeUrl, reportUrl } from "@/lib/navigation/deskUrl";
 import type { Cue, HomeData, KpiGroup, RecentRow } from "./useProviderHome";
 
 /** documents worth a Create button when the site configured none (common business documents) */
@@ -28,15 +27,34 @@ export function recentHref(r: RecentRow): string | null {
 
 export const cueHref = (c: Cue) => `${doctypeUrl(c.doctype)}${c.filters?.length ? `?filters=${encodeURIComponent(JSON.stringify(c.filters))}` : ""}`;
 
-/** "NPR 31.8L": amounts on cues are totals, read at a glance */
-const COMPACT = new Intl.NumberFormat("en-IN", { notation: "compact", maximumFractionDigits: 2 });
-export function compactAmount(v: number | undefined, currency?: string): string {
-  if (!v) return "";
-  const n = COMPACT.format(v);
-  return currency ? `${currency} ${n}` : n;
+/**
+ * Home amounts in one style: the currency's symbol (Rs, $, €), as the server's fmt_money gives a document's amount.
+ * Totals are compact ("Rs 44.38L"); a single document's amount stays exact.
+ */
+const FORMATS = new Map<string, Intl.NumberFormat>();
+function formatter(compact: boolean, currency?: string): Intl.NumberFormat {
+  const key = `${compact}:${currency ?? ""}`;
+  let f = FORMATS.get(key);
+  if (!f) {
+    const opts: Intl.NumberFormatOptions = compact ? { notation: "compact", maximumFractionDigits: 2 } : { maximumFractionDigits: 2, minimumFractionDigits: 2 };
+    try {
+      f = new Intl.NumberFormat("en-IN", currency ? { ...opts, style: "currency", currency, currencyDisplay: "narrowSymbol" } : opts);
+    } catch {
+      f = new Intl.NumberFormat("en-IN", opts); // not an ISO code: money() prefixes it as given
+    }
+    FORMATS.set(key, f);
+  }
+  return f;
 }
 
-/** KPI tabs: the modules the user works in most first */
+export function money(v: number | undefined, currency?: string, compact = true): string {
+  if (!v) return "";
+  const f = formatter(compact, currency);
+  const n = f.format(v);
+  return currency && f.resolvedOptions().style !== "currency" ? `${currency} ${n}` : n;
+}
+
+/** the modules the user works in most first */
 export function orderedGroups(data: HomeData): KpiGroup[] {
   const used = data.usage?.modules ?? {};
   return (data.kpis ?? []).map((g, i) => ({ g, i })).sort((a, b) => (used[b.g.module] ?? 0) - (used[a.g.module] ?? 0) || a.i - b.i).map((x) => x.g);
@@ -77,41 +95,4 @@ export function createList(data: HomeData, group: KpiGroup | undefined, canCreat
   const own = creatable(configured.length ? configured : (group?.doctypes ?? []), canCreate, used).slice(0, CREATE_MAX);
   const mine = new Set(own);
   return { own, other: general.filter((dt) => !mine.has(dt)).slice(0, CREATE_MAX) };
-}
-
-function findSection(sections: NavSection[], names: Set<string>): NavSection | null {
-  for (const s of sections) {
-    if (names.has(s.label) || names.has(s.id)) return s;
-    const inner = findSection(s.items.filter((i): i is NavSection => i.type === "section"), names);
-    if (inner) return inner;
-  }
-  return null;
-}
-
-export interface QuickLink {
-  href: string;
-  label: string;
-  count?: number;
-  tone?: string;
-  hint?: string;
-}
-
-/** the module's lists and reports from its sidebar, those with waiting work (and their count) first */
-export function quickLinks(sections: NavSection[], group: KpiGroup, cues: Cue[], limit = 6): QuickLink[] {
-  const section = findSection(sections, new Set([group.workspace ?? "", group.module].filter(Boolean)));
-  if (!section) return [];
-  const cueAt = new Map(cues.filter((c) => c.count).map((c) => [doctypeUrl(c.doctype), c]));
-  // lists and reports only: the workspace and dashboard have their own tiles, and "Home" / "Dashboard" pages
-  // in a module's sidebar are not where work is
-  const skip = new Set([group.workspace ? workspaceUrl(group.workspace) : "", "/desk", "/desk/home", "/desk/dashboard"]);
-  const links = section.items.filter((i): i is NavLinkItem => i.type === "link" && i.href.startsWith("/desk/") && !skip.has(i.href.split("?")[0]) && !/^(home|dashboard)$/i.test(i.label));
-  return links
-    .map((l, i) => {
-      const path = l.href.split("?")[0];
-      const cue = cueAt.get(path);
-      return { link: { href: l.href, label: l.label, count: cue?.count, tone: cue?.tone, hint: cue?.label }, rank: (cue ? -1000 : 0) + i };
-    })
-    .sort((a, b) => a.rank - b.rank)
-    .slice(0, limit)
-    .map((x) => x.link);
 }

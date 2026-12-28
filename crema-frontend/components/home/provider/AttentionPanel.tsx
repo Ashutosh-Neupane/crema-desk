@@ -1,21 +1,22 @@
 "use client";
 
 /**
- * "Needs your attention" beside the app-supplied home: workflow approvals (act here, after a confirm that names the
- * document), tasks assigned to the user, the counts of waiting documents per module, and upcoming events.
+ * The work queue that is the app-supplied home's main column: workflow approvals (act here, after a confirm that
+ * names the document), tasks assigned to the user, and the counts of waiting documents per module. Events are
+ * beside it (ComingUp).
  */
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { CalendarDays, CheckCheck, ChevronDown, ListTodo, TriangleAlert } from "lucide-react";
+import { CheckCheck, ChevronDown, ListTodo, TriangleAlert } from "lucide-react";
 import { docUrl } from "@/lib/navigation/deskUrl";
 import { toastError } from "@/lib/frappe/errors";
 import { timeAgo } from "@/lib/list/format";
 import { applyWorkflowAction, type Approval, type Assigned, type Cue, type HomeData, type HomeEvent } from "./useProviderHome";
-import { compactAmount, cueHref, today } from "./homeModel";
+import { cueHref, money, today } from "./homeModel";
 
 const CARD = "rounded-xl border border-[var(--outline-default)] bg-[var(--surface-raised)]";
-const GROUPS_SHOWN = 3;
+const GROUPS_SHOWN = 6;
 
 const TONE: Record<string, string> = {
   danger: "text-[var(--status-danger-fg)]",
@@ -54,9 +55,12 @@ function ApprovalRow({ item, onDone }: { item: Approval; onDone: () => void }) {
       <div className="flex items-start gap-3">
         <Link href={docUrl(item.doctype, item.name)} className="min-w-0 flex-1 hover:underline">
           <span className="block truncate text-sm font-medium text-[var(--ink-default)]">{item.title}</span>
-          <span className="block truncate text-xs text-[var(--ink-muted)]">
-            {item.name} · {item.state}
-            {item.waiting_since ? ` · ${timeAgo(item.waiting_since)}` : ""}
+          <span className="flex min-w-0 items-center gap-2 text-xs text-[var(--ink-muted)]">
+            <span className="truncate">
+              {item.name}
+              {item.waiting_since ? ` · ${timeAgo(item.waiting_since)}` : ""}
+            </span>
+            <span className="shrink-0 rounded-full bg-[var(--surface-sunken)] px-2 py-0.5 text-[var(--ink-default)]">{item.state}</span>
           </span>
         </Link>
         <div className="shrink-0 text-right">
@@ -122,6 +126,7 @@ function CueGroups({ cues, currency }: { cues: Cue[]; currency?: string }) {
   const shown = all ? modules : modules.slice(0, GROUPS_SHOWN);
   return (
     <div className="py-1">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-x-4">
       {shown.map((m) => (
         <section key={m} aria-label={m} className="px-4 py-2">
           <h4 className="mb-1 text-xs font-semibold text-[var(--ink-muted)]">{m}</h4>
@@ -133,7 +138,7 @@ function CueGroups({ cues, currency }: { cues: Cue[]; currency?: string }) {
                   <Link href={cueHref(c)} className="-mx-2 flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-[var(--surface-hover)]">
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm text-[var(--ink-default)]">{c.label}</span>
-                      {c.amount ? <span className="block text-xs text-[var(--ink-muted)]">{compactAmount(c.amount, currency)}</span> : null}
+                      {c.amount ? <span className="block text-xs text-[var(--ink-muted)]">{money(c.amount, currency)}</span> : null}
                     </span>
                     <span className={`tabular text-base font-semibold ${TONE[c.tone ?? ""] ?? "text-[var(--ink-default)]"}`}>
                       {c.count}
@@ -145,6 +150,7 @@ function CueGroups({ cues, currency }: { cues: Cue[]; currency?: string }) {
           </ul>
         </section>
       ))}
+      </div>
       {modules.length > GROUPS_SHOWN && (
         <button type="button" onClick={() => setAll((a) => !a)} className="flex w-full items-center justify-center gap-1 border-t border-[var(--outline-default)] py-2 text-xs text-[var(--ink-link)] hover:bg-[var(--surface-hover)]">
           {all ? "Show less" : `Show ${modules.length - GROUPS_SHOWN} more modules`}
@@ -155,9 +161,13 @@ function CueGroups({ cues, currency }: { cues: Cue[]; currency?: string }) {
   );
 }
 
-function Events({ events }: { events: HomeEvent[] }) {
+/** upcoming events, beside the queue */
+export function ComingUp({ events }: { events: HomeEvent[] }) {
+  if (!events.length) return null;
   return (
-    <ul className="py-1">
+    <section aria-label="Coming up" className="space-y-2">
+      <h2 className="text-sm font-medium text-[var(--ink-muted)]">Coming up</h2>
+    <ul className={`${CARD} py-1`}>
       {events.slice(0, 5).map((e) => (
         <li key={`${e.name}:${e.starts_on}`}>
           <Link href={docUrl("Event", e.name)} className="flex items-center gap-3 px-4 py-2 hover:bg-[var(--surface-hover)]">
@@ -167,6 +177,7 @@ function Events({ events }: { events: HomeEvent[] }) {
         </li>
       ))}
     </ul>
+    </section>
   );
 }
 
@@ -174,10 +185,9 @@ export function AttentionPanel({ data, onChanged }: { data: HomeData; onChanged:
   const approvals = data.approvals?.items ?? [];
   const assigned = data.assigned?.items ?? [];
   const cues = (data.cues?.items ?? []).filter((c) => c.count);
-  const events = data.events ?? [];
   const clear = !approvals.length && !assigned.length;
   return (
-    <aside aria-label="Needs your attention" className="space-y-4">
+    <section aria-label="Needs your attention" className="space-y-4">
       <h2 className="text-sm font-medium text-[var(--ink-muted)]">Needs your attention</h2>
       {clear && (
         <div className={`${CARD} flex items-center gap-3 px-4 py-4 text-sm text-[var(--ink-muted)]`}>
@@ -208,16 +218,9 @@ export function AttentionPanel({ data, onChanged }: { data: HomeData; onChanged:
       {cues.length > 0 && (
         <section className={CARD} aria-label="In your modules">
           <CardHead icon={TriangleAlert} title="In your modules" />
-          <p className="px-4 pt-2 text-xs text-[var(--ink-muted)]">Documents whose status says something is waiting.</p>
           <CueGroups cues={cues} currency={data.cues?.currency} />
         </section>
       )}
-      {events.length > 0 && (
-        <section className={CARD} aria-label="Coming up">
-          <CardHead icon={CalendarDays} title="Coming up" />
-          <Events events={events} />
-        </section>
-      )}
-    </aside>
+    </section>
   );
 }
