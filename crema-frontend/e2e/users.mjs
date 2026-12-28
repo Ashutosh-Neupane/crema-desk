@@ -27,6 +27,10 @@ await roles.getByLabel("Filter roles").fill("Sales User");
 await roles.getByRole("checkbox", { name: "Sales User", exact: true }).check();
 await roles.getByLabel("Filter roles").fill("Stock User");
 await roles.getByRole("checkbox", { name: "Stock User", exact: true }).check();
+// a new user can start as a Website User; Desk shows "Allow Modules" only for System Users (sb_allow_modules
+// depends_on), which the server makes it once a desk role is saved
+await page.getByRole("button", { name: /^Save$/ }).click();
+await page.waitForTimeout(3000);
 const modules = page.getByRole("group", { name: "Modules" });
 await modules.getByLabel("Filter modules").fill("Assets");
 await modules.getByRole("checkbox", { name: "Assets", exact: true }).uncheck();
