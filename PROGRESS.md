@@ -2,6 +2,30 @@
 
 Newest entries on top. Each session: append what was done, what's verified, what's next.
 
+## 2026-12-28 — More apps: CRM, Helpdesk, Learning, Payments
+- A test site on the local bench with ERPNext, HR, Payments, Telephony, CRM, Helpdesk and Learning. Their workspaces,
+  lists, forms and reports were walked side by side with Desk. PR #106–#108:
+  - App switcher: lists the boot's `app_data` with logos and opens each app's landing route; a portal app (`/crm`,
+    `/lms`) is a page load. Before, its items did nothing.
+  - Sidebar header: shows the app's own title, and a dock-less app's logo.
+  - A DocType no sidebar lists (HD Ticket) opens in its `canonical_shell`.
+  - Breadcrumbs: name DocTypes and workspaces ("CRM Lead", not "Crm Lead"), from `/api/desk/route-names`.
+  - Workspace blocks:
+    - chart and number card blocks are found by label (Learning's charts showed "not found");
+    - header and paragraph blocks keep their links;
+    - URL shortcuts to another app's frontend are page loads, and `/app/…` points at `/desk/…`.
+  - Forms: `frm.add_web_link`, `show_web_link` and `frm.sidebar.add_user_action` ("See on Website", "Open in Portal").
+  - Relative times are read in the site's time zone (a new document showed "10 h" on a site in another zone).
+- e2e: `apps.shell` and `apps.forms`. They take the site from the server Crema runs against, run their app checks only
+  when the app is installed, and clean up.
+- Bench note: with nginx in front, `FRAPPE_BACKEND_URL` must use the site's host name (`http://<site>:8050`). The proxy
+  overwrites `X-Frappe-Site-Name` from the Host header, so `localhost:8050` serves the default site.
+- Not done:
+  - Helpdesk's own frontend doesn't build against the bench's Frappe (`@framework/ui/EmailAccounts` is missing), so
+    `/helpdesk` is the site's 404.
+  - `lib/list/routeFilters.test.mts` fails under `npm run test:unit`: Node can't resolve the `@/` import in
+    `filterModel.ts`. This was already the case on main.
+
 ## 2026-12-03 — Forms, Connections, security, brand; builder audit
 - PR #78–#83 merged:
   - Customize Form works; Sales Order → Create → Purchase Order fixed, and dialogs with a table are sized to the screen (about 72%).
