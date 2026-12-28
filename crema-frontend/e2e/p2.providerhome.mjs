@@ -1,6 +1,6 @@
 // Home supplied by an installed app (frappe.boot.home_api; components/home/provider): greeting and what waits today,
-// "At a glance" tabs per module, approvals with a confirm before acting, waiting-work counts that open the filtered
-// list, Recent. Skips (passes) when the site's apps supply no home.
+// the work queue (approvals with a confirm before acting, waiting-work counts that open the filtered list), Recent and
+// the user's workspaces. Skips (passes) when the site's apps supply no home.
 //   BASE=http://localhost:3001 NEW_LAYOUT=0|1 OUT=/tmp/shots node e2e/p2.providerhome.mjs (both layouts use it)
 import { start, BASE } from "./lib.mjs";
 
@@ -16,20 +16,26 @@ if (!api) {
   process.exit(0);
 }
 
-step("/desk: greeting and At a glance");
+step("/desk: greeting and the work queue");
 await page.goto(`${BASE}/desk`, { waitUntil: "domcontentloaded" });
-await page.getByRole("region", { name: "At a glance" }).waitFor({ timeout: 60000 });
+await page.getByRole("region", { name: "Needs your attention" }).waitFor({ timeout: 60000 });
 check(/Good (morning|afternoon|evening)/.test(await page.locator("main h1").first().innerText()), "greeting shown");
+check((await page.getByRole("region", { name: "At a glance" }).count()) === 0, "no KPI cards on home: they live on the workspaces");
 
-step("switching tab shows that module");
-const glance = page.getByRole("region", { name: "At a glance" });
-const tabs = glance.getByRole("tab");
-if ((await tabs.count()) > 1) {
-  const second = (await tabs.nth(1).innerText()).trim();
-  await tabs.nth(1).click();
-  await glance.getByRole("tabpanel", { name: second }).waitFor({ timeout: 10000 });
-  check((await tabs.nth(1).getAttribute("aria-selected")) === "true", `tab ${second} selected`);
-}
+step("workspaces beside the queue");
+const spaces = page.getByRole("region", { name: "Workspaces" });
+if (await spaces.isVisible().catch(() => false)) {
+  const links = spaces.getByRole("link");
+  check((await links.count()) <= 5, `at most 5 workspaces before More (${await links.count()})`);
+  const more = spaces.getByRole("button", { name: /more$/ });
+  if (await more.isVisible().catch(() => false)) {
+    const before = await links.count();
+    await more.click();
+    check((await links.count()) > before, "More shows the rest");
+  }
+  const href = await links.first().getAttribute("href");
+  check(!!href?.startsWith("/desk/"), `a workspace link (${href})`);
+} else check(true, "no workspaces for this user");
 await shot("p2_providerhome", false);
 
 step("approvals ask before acting");
