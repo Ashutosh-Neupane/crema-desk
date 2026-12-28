@@ -1,0 +1,19 @@
+name: Something differs from Desk / a bug
+description: Crema does something differently from Frappe Desk, or breaks.
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes: { label: What you did, description: Steps on a test site, placeholder: "1. Open a Sales Order\n2. …" }
+    validations: { required: true }
+  - type: textarea
+    id: crema
+    attributes: { label: What Crema did, description: Screenshot or console / network error if you have one }
+    validations: { required: true }
+  - type: textarea
+    id: desk
+    attributes: { label: What Desk does instead }
+  - type: input
+    id: versions
+    attributes: { label: Versions, placeholder: "Crema commit abc1234, Frappe 16.x, ERPNext 16.x, browser" }
+    validations: { required: true }

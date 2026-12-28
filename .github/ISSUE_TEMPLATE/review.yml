@@ -1,0 +1,25 @@
+name: Review or audit report
+description: Findings from reviewing an area of Crema (see docs/REVIEWING.md). Security vulnerabilities go to a private report instead.
+labels: [review]
+body:
+  - type: dropdown
+    id: area
+    attributes: { label: Area, options: [Desk parity, Security (non-sensitive), Accessibility, Performance, Code, Docs] }
+    validations: { required: true }
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings
+      description: One per item, most important first, each with steps and what you expected.
+      placeholder: "1. …\n2. …"
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Versions, placeholder: "Crema commit abc1234, Frappe 16.x, ERPNext 16.x" }
+    validations: { required: true }
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: Credit me in the release notes
