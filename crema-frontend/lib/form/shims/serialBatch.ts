@@ -14,26 +14,89 @@ import { SBDialog, type SBRow } from "./SerialBatchDialog";
 import type { ShimOptions } from "./index";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- ERPNext child rows / frm are untyped Desk objects */
-type Fn = (...a: any[]) => any;
-type Item = Record<string, any>;
-type Frm = Record<string, any>;
-/* eslint-enable @typescript-eslint/no-explicit-any */
+/** the fields of an ERPNext item row this port reads or sets (Stock Entry, Purchase Receipt, Delivery Note, …) */
+interface Item {
+  doctype: string;
+  name: string;
+  parent?: string;
+  item_code: string;
+  title?: string;
+  qty: number;
+  stock_qty?: number;
+  transfer_qty?: number;
+  rejected_qty?: number;
+  conversion_factor?: number;
+  warehouse?: string;
+  s_warehouse?: string;
+  t_warehouse?: string;
+  rejected_warehouse?: string;
+  has_serial_no?: number;
+  has_batch_no?: number;
+  is_rejected?: number;
+  is_finished_item?: number;
+  serial_no?: string;
+  batch_no?: string;
+  serial_and_batch_bundle?: string;
+  rejected_serial_and_batch_bundle?: string;
+  type_of_transaction?: string;
+  scio_detail?: string;
+}
+
+/** the parts of Desk's frm this port uses */
+interface Frm {
+  doc: {
+    doctype: string;
+    name: string;
+    company?: string;
+    purpose?: string;
+    work_order?: string;
+    is_return?: number;
+    return_against?: string;
+    posting_date?: string;
+    posting_time?: string;
+  };
+  is_new(): boolean;
+  save(): Promise<unknown>;
+}
+
+/** what add_serial_batch_ledgers returns and the selector's callback receives: the Serial and Batch Bundle */
+interface Bundle {
+  name: string;
+  total_qty: number;
+  warehouse?: string;
+  avg_rate?: number;
+}
+
+type Reply<T> = { message?: T };
+
+/** the parts of the runtime's frappe this port calls */
+interface DeskFrappe {
+  call(o: Record<string, unknown>): Promise<Reply<unknown>>;
+  throw(message: string): never;
+  msgprint(message: string): void;
+  confirm(message: string, yes: () => void): { indicator?: string; set_indicator?: () => void };
+  set_route(...route: string[]): Promise<void>;
+  provide(ns: string): Record<string, unknown>;
+  model: { set_value(doctype: string, name: string, field: string | Record<string, unknown>, value?: unknown): Promise<unknown> };
+  db: { get_value(doctype: string, name: string, fields: string[]): Promise<Reply<{ has_batch_no?: number; has_serial_no?: number }>> };
+}
 
 export function install(rt: Runtime, opts: ShimOptions) {
-  const g = rt.globals as Record<string, Fn>;
-  const frappe = rt.frappe as unknown as Record<string, any> & Record<string, Fn>; // eslint-disable-line @typescript-eslint/no-explicit-any
-  const __ = (s: string, args?: unknown[]) => g.__(s, args) as string;
+  const g = rt.globals;
+  const frappe = rt.frappe as unknown as DeskFrappe;
+  const __ = (s: string, args?: unknown[]) => (g.__ as (s: string, args?: unknown[]) => string)(s, args);
   const flt = g.flt as (v: unknown, p?: number) => number;
-  const provide = frappe.provide as unknown as (ns: string) => Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
-  const erpnext = provide("erpnext");
-  const stock = provide("erpnext.stock");
-  const stockUtils = provide("erpnext.stock.utils");
+  const formatNumber = (n: number) => (g.format_number as (n: number) => string)(n);
+  const precision = (field: string, row: Item) => (g.precision as (field: string, row: Item) => number)(field, row);
+  const erpnext = frappe.provide("erpnext");
+  const stock = frappe.provide("erpnext.stock");
+  const stockUtils = frappe.provide("erpnext.stock.utils");
   const SB = "erpnext.stock.doctype.serial_and_batch_bundle.serial_and_batch_bundle";
-  const call = (o: Record<string, unknown>) => (frappe.call as Fn)(o) as Promise<{ message?: any }>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  /** frappe.call with the reply shape this port expects from the method */
+  const call = <T,>(o: Record<string, unknown>) => frappe.call(o) as Promise<Reply<T>>;
 
   // erpnext.stock.utils.get_serial_range (public/js/utils.js)
-  stockUtils.get_serial_range = (rangeString: string, separator: string) => {
+  const getSerialRange = (rangeString: string, separator: string) => {
     if (!rangeString) return;
     const [startStr, endStr] = rangeString.trim().split(separator);
     if (!startStr || !endStr) return;
@@ -47,17 +110,18 @@ export function install(rt: Runtime, opts: ShimOptions) {
       .map((x) => x + startInt - 1)
       .map((val) => startStr.substring(0, lengthDifference) + val.toString().padStart(endStr.length, "0"));
   };
+  stockUtils.get_serial_range = getSerialRange;
 
-  erpnext.SerialBatchPackageSelector = class SerialNoBatchBundleUpdate {
+  class SerialNoBatchBundleUpdate {
     frm: Frm;
     item: Item;
     qty: number;
-    callback?: Fn;
+    callback?: (bundle?: Bundle) => unknown;
     bundle?: string;
     based_on?: string;
     dialog!: SBDialog;
 
-    constructor(frm: Frm, item: Item, callback?: Fn) {
+    constructor(frm: Frm, item: Item, callback?: (bundle?: Bundle) => unknown) {
       this.frm = frm;
       this.item = item;
       this.qty = item.qty;
@@ -68,7 +132,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
 
     async init() {
       try {
-        this.based_on = await stock.get_pick_serial_batch_based_on();
+        this.based_on = await (stock.get_pick_serial_batch_based_on as () => Promise<string>)();
       } catch {
         this.based_on = "FIFO";
       }
@@ -111,8 +175,8 @@ export function install(rt: Runtime, opts: ShimOptions) {
         batchQuery: () => this.get_batch_query(),
         on: {
           warehouse: () => {
-            if (this.item?.is_rejected) this.item.rejected_warehouse = this.dialog.get_value("warehouse");
-            else this.item.warehouse = this.dialog.get_value("warehouse");
+            if (this.item?.is_rejected) this.item.rejected_warehouse = this.dialog.get_value("warehouse") as string;
+            else this.item.warehouse = this.dialog.get_value("warehouse") as string;
             return this.get_auto_data();
           },
           qty: () => this.get_auto_data(),
@@ -136,7 +200,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
       this.dialog.show();
 
       let qty = this.item.stock_qty || this.item.transfer_qty || this.item.qty;
-      if (this.item?.is_rejected) qty = this.item.rejected_qty;
+      if (this.item?.is_rejected) qty = this.item.rejected_qty ?? 0;
       qty = Math.abs(qty);
       if (qty > 0) {
         void this.dialog.set_value("qty", qty).then(() => {
@@ -191,17 +255,17 @@ export function install(rt: Runtime, opts: ShimOptions) {
     set_serial_nos_from_range() {
       const serial_no_range = this.dialog.get_value("serial_no_range") as string;
       if (!serial_no_range) return;
-      const serial_nos = stockUtils.get_serial_range(serial_no_range, "::");
+      const serial_nos = getSerialRange(serial_no_range, "::");
       if (serial_nos) void this.dialog.set_value("upload_serial_nos", serial_nos.join("\n"));
     }
 
     create_serial_nos() {
       const { upload_serial_nos } = this.dialog.get_values() as { upload_serial_nos?: string };
       if (!upload_serial_nos) frappe.throw(__("Please enter Serial Nos"));
-      return call({
+      return call<SBRow[]>({
         method: `${SB}.create_serial_nos`,
         args: { item_code: this.item.item_code, serial_nos: upload_serial_nos },
-        callback: (r: { message?: any }) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+        callback: (r: Reply<SBRow[]>) => {
           if (r.message) {
             this.dialog.fields_dict.entries.df.data = [];
             this.set_data(r.message);
@@ -226,9 +290,9 @@ export function install(rt: Runtime, opts: ShimOptions) {
       return call({
         method: `${SB}.upload_csv_file`,
         args: { item_code: this.item.item_code, file_path },
-        callback: (r: { message: any }) => { // eslint-disable-line @typescript-eslint/no-explicit-any
-          if (r.message.serial_nos && r.message.serial_nos.length) this.set_data(r.message.serial_nos);
-          else if (r.message.batch_nos && r.message.batch_nos.length) this.set_data(r.message.batch_nos);
+        callback: (r: Reply<{ serial_nos?: SBRow[]; batch_nos?: SBRow[] }>) => {
+          if (r.message?.serial_nos?.length) this.set_data(r.message.serial_nos);
+          else if (r.message?.batch_nos?.length) this.set_data(r.message.batch_nos);
         },
       });
     }
@@ -247,7 +311,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
     include_expired_batches() {
       return (
         this.frm.doc.doctype === "Stock Reconciliation" ||
-        (this.frm.doc.doctype === "Stock Entry" && ["Material Receipt", "Material Transfer", "Material Issue"].includes(this.frm.doc.purpose))
+        (this.frm.doc.doctype === "Stock Entry" && ["Material Receipt", "Material Transfer", "Material Issue"].includes(this.frm.doc.purpose ?? ""))
       );
     }
 
@@ -347,11 +411,10 @@ export function install(rt: Runtime, opts: ShimOptions) {
       const total_qty = entries!.reduce((total, row) => total + (flt(row.qty) || 1.0), 0);
 
       if (flt(total_qty, 6) !== flt(qty_to_fetch, 6)) {
-        const format_number = g.format_number as (n: number) => string;
         const confirm_dialog = frappe.confirm(
           __(
             "<strong>Total qty</strong> of the rows (<strong>{0}</strong>) does not match the <strong>Qty to Fetch</strong> (<strong>{1}</strong>). Qty of the item will be changed to <strong>{0}</strong>. Are you sure want to proceed?",
-            [format_number(total_qty), format_number(qty_to_fetch)],
+            [formatNumber(total_qty), formatNumber(qty_to_fetch)],
           ),
           () => this.create_bundle_entries(entries!, warehouse),
         );
@@ -363,7 +426,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
     }
 
     async create_bundle_entries(entries: SBRow[], warehouse: string) {
-      const r = await call({
+      const r = await call<Bundle>({
         method: `${SB}.add_serial_batch_ledgers`,
         args: { entries, child_row: this.item, doc: this.frm.doc, warehouse },
       });
@@ -402,7 +465,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
 
     render_data() {
       if (this.bundle || (this.frm.doc.is_return && this.frm.doc.return_against)) {
-        void call({
+        void call<SBRow[]>({
           method: `${SB}.get_serial_batch_ledgers`,
           args: {
             item_code: this.item.item_code,
@@ -425,7 +488,10 @@ export function install(rt: Runtime, opts: ShimOptions) {
       this.dialog.fields_dict.entries.grid.refresh();
       if (this.dialog.fields_dict.entries.df.data?.length) void this.dialog.set_value("enter_manually", 0);
     }
-  };
+  }
+  erpnext.SerialBatchPackageSelector = SerialNoBatchBundleUpdate;
+  /** an app may replace the class (as in Desk), so callers construct whatever erpnext holds now */
+  const Selector = () => erpnext.SerialBatchPackageSelector as typeof SerialNoBatchBundleUpdate;
 
   // erpnext.show_serial_batch_selector (public/js/controllers/transaction.js)
   erpnext.show_serial_batch_selector = (frm: Frm, item_row: Item) => {
@@ -445,7 +511,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
         existing_stock = true;
         warehouse = item_row.s_warehouse;
       }
-      warehouse_field = ["Material Transfer", "Send to Subcontractor", "Material Issue", "Material Consumption for Manufacture", "Material Transfer for Manufacture"].includes(frm.doc.purpose)
+      warehouse_field = ["Material Transfer", "Send to Subcontractor", "Material Issue", "Material Consumption for Manufacture", "Material Transfer for Manufacture"].includes(frm.doc.purpose ?? "")
         ? "s_warehouse"
         : "t_warehouse";
     } else {
@@ -460,7 +526,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
     if (["Sales Invoice", "Delivery Note"].includes(frm.doc.doctype)) item_row.type_of_transaction = frm.doc.is_return ? "Inward" : "Outward";
     else item_row.type_of_transaction = frm.doc.is_return ? "Outward" : "Inward";
 
-    return new erpnext.SerialBatchPackageSelector(frm, item_row, (r: Record<string, any>) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    return new (Selector())(frm, item_row, (r?: Bundle) => {
       if (r) {
         const update_values: Record<string, unknown> = { serial_and_batch_bundle: r.name, qty: Math.abs(r.total_qty) };
         if (r.warehouse) update_values[warehouse_field] = r.warehouse;
@@ -471,18 +537,18 @@ export function install(rt: Runtime, opts: ShimOptions) {
 
   // erpnext.stock.select_batch_and_serial_no (stock_entry.js): the "Add Serial / Batch No" row button
   stock.select_batch_and_serial_no = (frm: Frm, item: Item) =>
-    frappe.db.get_value("Item", item.item_code, ["has_batch_no", "has_serial_no"]).then((r: { message?: Record<string, any> }) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+    frappe.db.get_value("Item", item.item_code, ["has_batch_no", "has_serial_no"]).then((r) => {
       if (r.message && (r.message.has_batch_no || r.message.has_serial_no)) {
         item.has_serial_no = r.message.has_serial_no;
         item.has_batch_no = r.message.has_batch_no;
         item.type_of_transaction = item.s_warehouse ? "Outward" : "Inward";
-        new erpnext.SerialBatchPackageSelector(frm, item, (b: Record<string, any>) => { // eslint-disable-line @typescript-eslint/no-explicit-any
+        new (Selector())(frm, item, (b?: Bundle) => {
           if (b) {
             return frappe.model.set_value(item.doctype, item.name, {
               serial_and_batch_bundle: b.name,
               use_serial_batch_fields: 0,
               basic_rate: b.avg_rate,
-              qty: Math.abs(b.total_qty) / flt(item.conversion_factor || 1, (g.precision as Fn)("conversion_factor", item)),
+              qty: Math.abs(b.total_qty) / flt(item.conversion_factor || 1, precision("conversion_factor", item)),
             });
           }
         });

@@ -16,6 +16,12 @@ import { sanitizeHtml } from "@/lib/report/columns";
 // Feature-detect the native BarcodeDetector API (Chrome 83+, Edge 83+) after hydration,
 // so server and first client render match
 const subscribeNoop = () => () => {};
+/** the Shape Detection API's BarcodeDetector; TypeScript's DOM library doesn't declare it yet */
+interface BarcodeDetectorLike {
+  detect(source: HTMLVideoElement): Promise<{ rawValue: string }[]>;
+}
+type BarcodeDetectorClass = new (opts: { formats: string[] }) => BarcodeDetectorLike;
+
 function useHasBarcodeDetector() {
   return useSyncExternalStore(subscribeNoop, () => "BarcodeDetector" in window, () => false);
 }
@@ -55,8 +61,8 @@ function useBarcodeCamera(hasBarcodeDetector: boolean, onDetected: (v: string) =
   }, []);
 
   const scanLoop = useCallback(() => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const detector = new (window as any).BarcodeDetector({ formats: DETECT_FORMATS });
+    const Detector = (window as unknown as { BarcodeDetector: BarcodeDetectorClass }).BarcodeDetector;
+    const detector = new Detector({ formats: DETECT_FORMATS });
     const scan = async () => {
       if (!videoRef.current || !streamRef.current) return;
       try {
