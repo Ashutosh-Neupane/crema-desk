@@ -45,6 +45,8 @@ export interface NavSection {
 export interface DeskNavigation {
   sections: NavSection[];
   apps: InstalledApp[];
+  /** Crema path → the shell an entity opens in (boot.canonical_shell, lib/navigation/apps.ts canonicalPaths) */
+  canonical?: Record<string, string>;
   modules: Array<{ name: string; app: string; color: string; icon: string | null }>;
 }
 

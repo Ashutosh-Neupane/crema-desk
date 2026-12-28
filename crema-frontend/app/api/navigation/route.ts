@@ -26,7 +26,7 @@ import {
   type NavLinkItem,
 } from "@/lib/navigation";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
-import { appsFromBoot } from "@/lib/navigation/apps";
+import { appsFromBoot, canonicalPaths } from "@/lib/navigation/apps";
 
 interface ModuleDef {
   name: string;
@@ -158,6 +158,7 @@ export async function GET() {
     const navigation: DeskNavigation = {
       sections: workspaceSections,
       apps: appsSig,
+      canonical: canonicalPaths(deskBoot?.canonical_shell),
       modules,
     };
 
