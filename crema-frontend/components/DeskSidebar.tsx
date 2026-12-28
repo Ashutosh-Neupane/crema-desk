@@ -21,7 +21,7 @@ import {
 } from "@/components/shadcn/dropdown-menu";
 import type { DeskNavigation, NavLinkItem, NavSection } from "@/lib/navigation";
 import { isCremaRoute } from "@/lib/navigation";
-import { moduleForPath, sectionLinks } from "@/lib/navigation/apps";
+import { defaultModule, moduleForPath, sectionLinks } from "@/lib/navigation/apps";
 import type { InstalledApp } from "@/lib/frappe/types";
 import AppLogo from "@/components/AppLogo";
 
@@ -178,10 +178,8 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
 
   // Route decides first; an explicit pick from the switcher holds until the route says otherwise
   const routeModule = moduleForPath(sections, pathname, navigation.canonical);
-  // with nothing picked, the first business workspace (an app's module), not a framework one like Build (critique F40)
-  const firstBusiness = modules.find((m) => m.app && m.app !== "frappe" && (m.href || sectionLinks(m).length)) ?? modules[0];
   const active =
-    routeModule ?? sections.find((s) => s.id === picked) ?? firstBusiness ?? sections[0];
+    routeModule ?? sections.find((s) => s.id === picked) ?? defaultModule(sections) ?? sections[0];
 
   if (!active) return null;
 
