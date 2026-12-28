@@ -44,6 +44,11 @@ await page.getByText("Missing fields").waitFor({ timeout: 10000 });
 check(await page.getByRole("dialog").getByText("Description").isVisible(), "Missing fields dialog lists Description");
 await page.getByRole("button", { name: "OK" }).click();
 check(page.url().endsWith("/new"), "still on /new");
+await page.waitForTimeout(800);
+check(
+  await page.evaluate(() => !!document.activeElement?.closest('[data-fieldname="description"]')),
+  "closing it focuses the missing field (Desk: scroll_to_field)",
+);
 
 step("fill Description and save");
 const desc = `Crema e2e ${Date.now()}`;

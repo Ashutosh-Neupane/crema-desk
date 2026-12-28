@@ -236,7 +236,12 @@ function DocFormView({
       <MissingFieldsDialog
         doctype={doctype}
         missing={actions.missing}
-        onClose={() => actions.setMissing(null)}
+        onClose={() => {
+          actions.setMissing(null);
+          // then on to the first missing field, its tab opened (Desk save.js: frm.scroll_to_field(error_fields[0]))
+          const first = Object.keys(snap.errors)[0]?.split(".")[0];
+          if (first) setFocusRequest((r) => ({ fieldname: first, n: (r?.n ?? 0) + 1 }));
+        }}
       />
       <ConfirmDialog
         kind={actions.confirm}
