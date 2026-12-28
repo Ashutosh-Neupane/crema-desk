@@ -87,6 +87,24 @@ if (appSection) {
   }
 } else console.log("  (only Framework / ERPNext modules on this site; skipped)");
 
+step("a DocType no sidebar lists opens in its canonical shell (sidebar.js canonical_shell_for)");
+{
+  const linked = new Set();
+  const walk = (items) => items.forEach((i) => (i.type === "link" ? linked.add(i.href) : walk(i.items ?? [])));
+  nav.sections.forEach((s) => walk(s.items));
+  const shells = new Map(nav.sections.filter((s) => s.id.startsWith("module:")).map((s) => [s.id.slice(7), s]));
+  const entries = Object.entries(nav.canonical ?? {}).filter(([path, shell]) => /^\/desk\/[^/]+$/.test(path) && !linked.has(path) && shells.has(shell) && shells.get(shell).app !== "frappe");
+  const pick = entries.find(([path]) => path === "/desk/hd-ticket") ?? entries[0];
+  if (pick) {
+    const [path, shell] = pick;
+    await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
+    const label = shells.get(shell).label;
+    const head = page.locator("aside, nav").getByText(label, { exact: true }).first();
+    await head.waitFor({ timeout: 60000 }).catch(() => {});
+    check(await head.isVisible(), `${path} shows the ${label} sidebar`);
+  } else console.log("  (every doctype is listed in a sidebar; skipped)");
+}
+
 step("breadcrumbs name the DocType");
 // a doctype whose name a slug cannot spell back (capitals, as in CRM Lead / HD Ticket / BOM / ToDo)
 let dt = "ToDo";

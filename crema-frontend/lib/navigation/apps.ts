@@ -5,6 +5,7 @@
  * that, a Desk app opens its first docked module.
  */
 import type { AppData } from "@/lib/frappe/deskBoot";
+import { dashboardUrl, doctypeUrl, pageUrl, reportUrl } from "@/lib/navigation/deskUrl";
 import type { InstalledApp } from "@/lib/frappe/types";
 import type { NavLinkItem, NavSection } from "@/lib/navigation";
 
@@ -63,13 +64,36 @@ export function sectionLinks(section: NavSection): NavLinkItem[] {
   return section.items.flatMap((i) => (i.type === "link" ? [i] : sectionLinks(i)));
 }
 
-/** Module whose links best match the current path (longest href wins). */
-export function moduleForPath(sections: NavSection[], pathname: string): NavSection | undefined {
+/**
+ * boot.canonical_shell ({ DocType: { "HD Ticket": "Helpdesk" }, Report: …, Page: …, Dashboard: … }, sidebar.py
+ * build_canonical_shells) → { "<Crema path>": "<shell>" }: where an entity opens when no sidebar lists it.
+ */
+export function canonicalPaths(map: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  const kinds = (map ?? {}) as Record<string, Record<string, string> | undefined>;
+  const urls: Record<string, (name: string) => string> = { DocType: (n) => doctypeUrl(n), Report: reportUrl, Page: pageUrl, Dashboard: dashboardUrl };
+  for (const [kind, toUrl] of Object.entries(urls)) {
+    for (const [name, shell] of Object.entries(kinds[kind] ?? {})) if (typeof shell === "string") out[toUrl(name)] = shell;
+  }
+  return out;
+}
+
+/**
+ * The module the sidebar shows for a path: the one whose links best match it (longest href wins), else the entity's
+ * canonical shell (ui/sidebar/sidebar.js shell_for_route → canonical_shell_for). HD Ticket is listed under "more not
+ * shown" in no sidebar's links, yet Desk opens it in Helpdesk.
+ */
+export function moduleForPath(sections: NavSection[], pathname: string, canonical?: Record<string, string>): NavSection | undefined {
   let best: { s: NavSection; len: number } | undefined;
   for (const s of sections) {
     for (const l of [...sectionLinks(s), ...(s.href ? [{ href: s.href } as NavLinkItem] : [])]) {
       if (isActive(pathname, l.href) && (!best || l.href.length > best.len)) best = { s, len: l.href.length };
     }
   }
-  return best?.s;
+  if (best || !canonical) return best?.s;
+  let shell: { name: string; len: number } | undefined;
+  for (const [path, name] of Object.entries(canonical)) {
+    if (isActive(pathname, path) && (!shell || path.length > shell.len)) shell = { name, len: path.length };
+  }
+  return shell ? sections.find((s) => s.id === `module:${shell.name}`) : undefined;
 }

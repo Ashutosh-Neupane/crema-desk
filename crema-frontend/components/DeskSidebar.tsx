@@ -23,6 +23,7 @@ import type { DeskNavigation, NavLinkItem, NavSection } from "@/lib/navigation";
 import { isCremaRoute } from "@/lib/navigation";
 import { moduleForPath, sectionLinks } from "@/lib/navigation/apps";
 import type { InstalledApp } from "@/lib/frappe/types";
+import AppLogo from "@/components/AppLogo";
 
 const ICONS = new Set<string>(iconNames);
 
@@ -77,15 +78,12 @@ const APP_TITLES: Record<string, string> = { frappe: "Framework", erpnext: "ERPN
  * icon; a dock-less app (Helpdesk, Learning) has nothing else on screen naming it, so the header takes the app's logo.
  */
 function HeaderMark({ section, app }: { section: NavSection; app?: InstalledApp }) {
-  if (app?.logo && !app.docked) {
-    // eslint-disable-next-line @next/next/no-img-element -- the app's own logo, served by the site
-    return <img src={app.logo} alt="" className="h-7 w-7 rounded-md object-contain" />;
-  }
-  return (
+  const icon = (
     <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
       <SidebarIcon name={section.icon} className="h-4 w-4" />
     </span>
   );
+  return app?.logo && !app.docked ? <AppLogo src={app.logo} className="h-7 w-7 rounded-md object-contain" fallback={icon} /> : icon;
 }
 
 function SidebarLink({ item, nested }: { item: NavLinkItem; nested?: boolean }) {
@@ -171,7 +169,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
   }, [modules]);
 
   // Route decides first; an explicit pick from the switcher holds until the route says otherwise
-  const routeModule = moduleForPath(sections, pathname);
+  const routeModule = moduleForPath(sections, pathname, navigation.canonical);
   const active =
     routeModule ?? sections.find((s) => s.id === picked) ?? modules[0] ?? sections[0];
 
