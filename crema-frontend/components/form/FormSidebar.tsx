@@ -8,11 +8,12 @@
  */
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { Eye, EyeOff, Heart, Loader2, Paperclip, Plus, Share2, Tag, UserPlus, X } from "lucide-react";
+import { ExternalLink, Eye, EyeOff, Heart, Loader2, Paperclip, Plus, Share2, Tag, UserPlus, X } from "lucide-react";
 import { deskCall, type Doc, type DocInfo } from "@/lib/frappe/form";
 import { fileNameFromUrl, uploadFile } from "@/lib/frappe/upload";
 import { timeAgo } from "@/lib/list/format";
 import LinkInput from "@/components/list/LinkInput";
+import type { UserAction } from "@/lib/form/FormController";
 
 /** one group of the sidebar: flat, divided from the one above by a rule (Desk form/sidebar), not a box each */
 const card = "border-t border-[var(--border-color)] pt-3 first:border-t-0 first:pt-0";
@@ -53,7 +54,10 @@ export default function FormSidebar({
   canWrite,
   trackChanges,
   onChanged,
+  userActions = [],
 }: {
+  /** frm.add_web_link / frm.sidebar.add_user_action rows */
+  userActions?: UserAction[];
   doc: Doc;
   docinfo: DocInfo;
   user?: string;
@@ -89,6 +93,7 @@ export default function FormSidebar({
 
   return (
     <aside className="space-y-stack text-sm" aria-label="Document sidebar">
+      <UserActions actions={userActions} />
       <Assignments {...addable("assign")} assignments={(docinfo.assignments ?? []) as AssignmentRow[]} />
       <Attachments {...base} busy={busy === "attach"} attachments={(docinfo.attachments ?? []) as AttachmentRow[]} />
       <Tags {...addable("tag")} tags={tags} />
@@ -111,6 +116,29 @@ export default function FormSidebar({
         </p>
       </div>
     </aside>
+  );
+}
+
+/** form_sidebar.js user actions: each a link with the external-link mark ("See on Website") */
+function UserActions({ actions }: { actions: UserAction[] }) {
+  if (!actions.length) return null;
+  const cls = "flex w-full items-center gap-1.5 rounded-md px-1 py-0.5 text-left text-xs text-ink-muted hover:bg-surface-hover hover:text-ink";
+  return (
+    <div className={`${card} space-y-0.5`}>
+      {actions.map((a) =>
+        a.href ? (
+          <a key={`${a.label}|${a.href}`} href={a.href} target={a.newTab ? "_blank" : undefined} rel={a.newTab ? "noopener noreferrer" : undefined} onClick={() => a.onClick?.()} className={cls}>
+            <span className="truncate">{a.label}</span>
+            <ExternalLink className="ml-auto h-3 w-3 shrink-0" aria-hidden />
+          </a>
+        ) : (
+          <button key={a.label} type="button" onClick={() => a.onClick?.()} className={cls}>
+            <span className="truncate">{a.label}</span>
+            <ExternalLink className="ml-auto h-3 w-3 shrink-0" aria-hidden />
+          </button>
+        ),
+      )}
+    </div>
   );
 }
 

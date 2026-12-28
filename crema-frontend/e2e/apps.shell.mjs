@@ -117,7 +117,9 @@ try {
       { id: "cac0000001", type: "chart", data: { chart_name: "Open work", col: 6 } },
       { id: "can0000001", type: "number_card", data: { number_card_name: "All to-dos", col: 4 } },
       { id: "cax0000001", type: "chart", data: { chart_name: "No such row", col: 6 } },
+      { id: "cas0000001", type: "shortcut", data: { shortcut_name: "Old prefix", col: 3 } },
     ]),
+    shortcuts: [{ type: "URL", url: "/app/todo", label: "Old prefix" }],
     charts: [{ chart_name: CHART, label: "Open work" }],
     number_cards: [{ number_card_name: cardName, label: "All to-dos" }],
   });
@@ -134,6 +136,7 @@ try {
   check((await page.getByText("No such row").count()) === 0, "a block with no matching row renders nothing (as in Desk)");
   check((await page.getByRole("link", { name: "Visit the portal" }).getAttribute("href")) === "/lms", "paragraph keeps its link");
   check(!(await page.evaluate(() => window.__wsLeak)), "paragraph markup is sanitised");
+  check((await page.getByRole("link", { name: /Old prefix/ }).getAttribute("href")) === "/desk/todo", "a URL shortcut to /app/… points at /desk/…");
   await shot("apps_ws_blocks");
   await page.getByRole("link", { name: "Open the ToDo list" }).click();
   await page.waitForURL((u) => u.pathname === "/desk/todo", { timeout: 60000 }).catch(() => {});

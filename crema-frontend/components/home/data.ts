@@ -1,3 +1,4 @@
+import { systemEpoch } from "@/lib/frappe/format";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
 /**
  * "My work" (docs/GAPS.md § 3.4 Home) — pure helpers shared by the fetchers and the views.
@@ -54,10 +55,10 @@ export function stripHtml(s: unknown): string {
     .trim();
 }
 
-/** Frappe datetime ("2026-11-18 10:02:03.123456") → ms; the server's wall clock is close enough for "2h ago". */
+/** Frappe datetime ("2026-11-18 10:02:03.123456") → ms, read in the site's time zone (lib/frappe/format systemEpoch) */
 export function parseFrappeDate(s: unknown): number | undefined {
   if (typeof s !== "string" || !s) return undefined;
-  const t = Date.parse(s.replace(" ", "T").slice(0, 23));
+  const t = systemEpoch(s);
   return Number.isNaN(t) ? undefined : t;
 }
 

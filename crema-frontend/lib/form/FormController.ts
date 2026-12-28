@@ -39,8 +39,19 @@ export interface CustomButton {
 export type QueryFn = (doc: Record<string, unknown>, cdt?: string, cdn?: string) => { filters?: unknown; query?: string; params?: Record<string, unknown> } | undefined;
 export type Watcher = (ctx: { fieldname: string; value: unknown; cdt?: string; cdn?: string; table?: string }) => unknown;
 
+/** A row in the form sidebar's user actions (form_sidebar.js add_user_action): frm.add_web_link's "See on Website" */
+export interface UserAction {
+  label: string;
+  href?: string;
+  /** a link opens in a new tab, as Desk's web link does */
+  newTab?: boolean;
+  onClick?: () => unknown;
+}
+
 export interface FormSnapshot {
   doc: Doc;
+  /** sidebar user actions (frm.add_web_link, frm.sidebar.add_user_action) */
+  userActions: UserAction[];
   dirty: boolean;
   overrides: Record<string, Record<string, unknown>>;
   buttons: CustomButton[];
@@ -90,6 +101,7 @@ export class FormController {
   readonly undoManager = new UndoManager();
   private overrides: Record<string, Record<string, unknown>> = {};
   private buttons: CustomButton[] = [];
+  private userActions: UserAction[] = [];
   private pagePrimary: FormSnapshot["pagePrimary"] = null;
   private pageTitle: string | null = null;
   private refreshing = false;
@@ -155,7 +167,7 @@ export class FormController {
   };
   snapshot = (): FormSnapshot => {
     if (!this.snap) {
-      this.snap = { doc: this.doc, dirty: this.dirty, overrides: this.overrides, buttons: this.buttons, dashboard: this.dash.state, errors: this.errors, pagePrimary: this.pagePrimary, pageTitle: this.pageTitle, version: this.version };
+      this.snap = { doc: this.doc, userActions: this.userActions, dirty: this.dirty, overrides: this.overrides, buttons: this.buttons, dashboard: this.dash.state, errors: this.errors, pagePrimary: this.pagePrimary, pageTitle: this.pageTitle, version: this.version };
     }
     return this.snap;
   };
@@ -827,7 +839,9 @@ export class FormController {
       }),
       dashboard: lenient(self.dash.api(), false),
       timeline: { insert_comment() {} },
-      sidebar: { add_user_action() {} },
+      sidebar: lenient({ add_user_action: (label: string, click?: () => unknown) => self.addUserAction({ label, onClick: click }) }, false),
+      // form.js add_web_link(path, label): a "See on Website" row in the sidebar, opening in a new tab
+      add_web_link: (path?: string, label?: string) => self.addUserAction({ label: label || "See on Website", href: path || `/${String(self.doc.route ?? "")}`, newTab: true }),
       set_value: (f: string | Record<string, unknown>, v?: unknown) => self.set_value(f, v),
       get_value: (f: string) => self.doc[f],
       refresh_field: () => {},
@@ -1071,6 +1085,55 @@ export class FormController {
     return handle;
   }
 
+  /**
+   * form_sidebar.js add_user_action: returns the row's jQuery link, which scripts chain on (`.attr("href", path)
+   * .attr("target", "_blank")`, form.js add_web_link) — `attr` sets the link, `remove` drops the row.
+   */
+  private addUserAction(a: UserAction): unknown {
+    const same = (x: UserAction) => x.label === a.label && x.href === a.href;
+    if (!this.userActions.some(same)) {
+      this.userActions = [...this.userActions, a];
+      this.emit();
+    }
+    let row = this.userActions.find(same) ?? a;
+    const update = (patch: Partial<UserAction>) => {
+      const next = { ...row, ...patch };
+      this.userActions = this.userActions.map((x) => (x === row ? next : x));
+      row = next;
+      this.emit();
+    };
+    const handle: unknown = new Proxy(function () {}, {
+      get: (_t, prop) => {
+        if (prop === "length") return 1;
+        if (typeof prop === "symbol" || prop === "then") return undefined;
+        if (prop === "attr") {
+          return (name: unknown, value?: unknown) => {
+            if (value === undefined) return name === "href" ? row.href ?? "" : "";
+            if (name === "href") update({ href: String(value) });
+            if (name === "target") update({ newTab: value === "_blank" });
+            return handle;
+          };
+        }
+        if (prop === "remove") {
+          return () => {
+            this.userActions = this.userActions.filter((x) => x !== row);
+            this.emit();
+            return handle;
+          };
+        }
+        return () => handle;
+      },
+    });
+    return handle;
+  }
+
+  /** form.js show_web_link: a published website generator links to its page */
+  private showWebLink() {
+    const onload = (this.doc as { __onload?: { is_website_generator?: unknown; published?: unknown } }).__onload;
+    if (isNewDoc(this.doc) || !onload?.is_website_generator || !onload.published) return;
+    this.addUserAction({ label: "See on Website", href: `/${String(this.doc.route ?? "")}`, newTab: true });
+  }
+
   private addButton(b: CustomButton): unknown {
     if (this.buttons.some((x) => x.label === b.label && (x.group ?? "") === (b.group ?? ""))) return this.buttonHandle(b.label, b.group);
     const action = b.action;
@@ -1166,6 +1229,8 @@ export class FormController {
 
   private async loadEvents(first: boolean) {
     this.buttons = [];
+    // the refresh handlers add their sidebar rows again (lms_course.js add_web_link runs on every refresh)
+    this.userActions = [];
     this.pagePrimary = null;
     // Desk refresh_header: layout.show_message() + dashboard.refresh() before the refresh handlers
     this.dash.reset();
@@ -1176,6 +1241,7 @@ export class FormController {
       await this.trigger("onload");
     }
     this.cleanupRefresh();
+    this.showWebLink();
     await this.trigger("refresh");
     if (first) await this.trigger("onload_post_render");
     this.emit();

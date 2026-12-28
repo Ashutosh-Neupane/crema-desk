@@ -1,6 +1,6 @@
 /** Cell formatting for list/report views (Desk: frappe.format with doc context). */
 import type { DocField } from "@/lib/frappe/types";
-import { formatValue, strToUser } from "@/lib/frappe/format";
+import { formatValue, strToUser, systemEpoch } from "@/lib/frappe/format";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -15,7 +15,8 @@ export function formatDate(v: unknown, dateFormat?: string): string {
 
 export function timeAgo(v: unknown): string {
   if (!v) return "";
-  const t = new Date(String(v).replace(" ", "T")).getTime();
+  // utils/pretty_date.js prettyDate reads the value in the site's time zone (convert_to_user_tz) before comparing
+  const t = systemEpoch(v);
   const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
   if (s < 60) return "now";
   if (s < 3600) return `${Math.floor(s / 60)} m`;

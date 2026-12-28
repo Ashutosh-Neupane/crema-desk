@@ -267,6 +267,25 @@ function convertTz(v: unknown, from?: string, to?: string): string {
   }
 }
 
+/**
+ * The instant a DB datetime names. Datetimes are stored in the site's system time zone, which need not be the
+ * browser's: read in the browser's zone, a document made a minute ago on a site in New York reads "10 h" ago in
+ * Kathmandu. Without the site's time zone (no boot yet) the browser's zone is used.
+ */
+export function systemEpoch(v: unknown): number {
+  const s = cstr(v);
+  const w = parseWall(s);
+  const tz = settings.timeZone?.system;
+  if (w && tz) {
+    try {
+      return epochOf(w, tz);
+    } catch {
+      /* unknown zone: fall through */
+    }
+  }
+  return new Date(s.replace(" ", "T")).getTime();
+}
+
 /** frappe.datetime.convert_to_user_tz: DB datetimes are in the system time zone */
 export const convertToUserTz = (v: unknown) => convertTz(v, settings.timeZone?.system, settings.timeZone?.user);
 /** frappe.datetime.convert_to_system_tz: what a user types is in their own time zone */

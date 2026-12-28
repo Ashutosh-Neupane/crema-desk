@@ -93,7 +93,20 @@ function WorkspaceText({ as: Tag, html, className }: { as: "h2" | "p"; html: unk
 function linkHref(l: { link_type?: string; type?: string; link_to?: string; url?: string; is_query_report?: 0 | 1; doc_view?: string }): string | null {
   const t = (l.link_type ?? l.type) as "DocType" | "Report" | "Page" | "URL" | "Dashboard";
   if (t === "DocType" && l.doc_view === "New") return `${doctypeUrl(l.link_to ?? "")}/new`;
-  return sidebarItemHref({ link_type: t, link_to: l.link_to ?? null, url: l.url ?? null });
+  const href = sidebarItemHref({ link_type: t, link_to: l.link_to ?? null, url: l.url ?? null });
+  // a URL shortcut or link to `/app/…` is Desk's old prefix for `/desk/…` (router.js)
+  return href ? href.replace(/^\/app(\/|$)/, "/desk$1") : null;
+}
+
+/**
+ * A workspace link: Crema's own routes navigate client-side; another app's frontend (a URL shortcut to `/crm`,
+ * `/lms`) is a page load, as Desk renders a URL item as a plain link (widgets/shortcut_widget.js); an absolute URL
+ * opens in a new tab.
+ */
+function WsLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  if (/^https?:/.test(href)) return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>;
+  if (!isCremaRoute(href)) return <a href={href} className={className}>{children}</a>;
+  return <Link href={href} className={className}>{children}</Link>;
 }
 
 function Shortcut({ s }: { s: NonNullable<WorkspaceDoc["shortcuts"]>[number] }) {
@@ -125,11 +138,7 @@ function Shortcut({ s }: { s: NonNullable<WorkspaceDoc["shortcuts"]>[number] }) 
   );
   const cls = "group flex h-full items-center gap-3 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/60";
   if (!href) return <div className={cls}>{body}</div>;
-  return href.startsWith("http") ? (
-    <a href={href} target="_blank" rel="noreferrer" className={cls}>{body}</a>
-  ) : (
-    <Link href={href} className={cls}>{body}</Link>
-  );
+  return <WsLink href={href} className={cls}>{body}</WsLink>;
 }
 
 function LinkCard({ title, links }: { title: string; links: LinkRow[] }) {
@@ -141,9 +150,9 @@ function LinkCard({ title, links }: { title: string; links: LinkRow[] }) {
           return (
             <li key={`${l.link_type}-${l.link_to}-${l.label}`}>
               {href ? (
-                <Link href={href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
+                <WsLink href={href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
                   <span className={l.onboard ? "font-medium text-zinc-900 dark:text-zinc-100" : ""}>{l.label}</span>
-                </Link>
+                </WsLink>
               ) : (
                 <span className="block px-2 py-1.5 text-[13px] text-zinc-500">{l.label}</span>
               )}
