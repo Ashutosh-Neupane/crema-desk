@@ -48,8 +48,10 @@ if (await approvals.isVisible().catch(() => false)) {
   const confirm = first.getByRole("group", { name: "Confirm" });
   await confirm.waitFor({ timeout: 5000 });
   check((await confirm.innerText()).includes(label), `confirm names the action (${label})`);
-  await confirm.getByRole("button", { name: "Cancel" }).click();
-  check(!(await confirm.isVisible().catch(() => false)), "Cancel leaves the document alone");
+  check(await confirm.getByRole("button", { name: /^Yes, / }).evaluate((el) => el === document.activeElement), "the confirm takes focus");
+  await confirm.getByRole("button", { name: "Not now" }).click();
+  check(!(await confirm.isVisible().catch(() => false)), "Not now leaves the document alone");
+  check(await action.evaluate((el) => el === document.activeElement), "focus goes back to the action");
 } else check(true, "no approvals waiting");
 
 step("a waiting-work count opens the filtered list");

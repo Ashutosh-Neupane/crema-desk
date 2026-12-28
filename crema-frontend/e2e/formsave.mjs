@@ -69,7 +69,7 @@ check(true, "timeline shows the change from the savedocs docinfo");
 
 step("submit → timeline reads like Desk");
 await submit.click();
-await page.getByRole("button", { name: "Yes" }).click();
+await page.getByRole("dialog").getByRole("button", { name: "Submit", exact: true }).click();
 await page.getByRole("button", { name: /^Cancel$/ }).waitFor({ timeout: 30000 });
 await page.waitForTimeout(1500);
 const text = await activity.innerText();

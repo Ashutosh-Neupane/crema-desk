@@ -162,14 +162,14 @@ function ConfirmDialog({
         </DialogHeader>
         <DialogFooter>
           <button type="button" onClick={onNo} className={ghostBtn}>
-            No
+            Keep {count === 1 ? "it" : "them"}
           </button>
           <button
             type="button"
             onClick={onYes}
-            className={`rounded-lg px-4 py-2 text-sm font-medium text-white ${kind === "delete" ? "bg-red-600 hover:bg-red-700" : "bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900"}`}
+            className={`rounded-lg px-4 py-2 text-sm font-medium text-white ${kind === "delete" || kind === "cancel" ? "bg-red-600 hover:bg-red-700" : "bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900"}`}
           >
-            Yes
+            {kind === null ? "" : `${confirmLabelOf(kind)} ${count}`}
           </button>
         </DialogFooter>
       </DialogContent>

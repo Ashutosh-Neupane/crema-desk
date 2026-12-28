@@ -85,7 +85,7 @@ const saveSubmit = async (dt) => {
   made.push([dt, name]);
   await page.getByRole("button", { name: /^Submit$/ }).waitFor({ timeout: 30000 });
   await page.getByRole("button", { name: /^Submit$/ }).click();
-  await page.getByRole("button", { name: "Yes" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Submit", exact: true }).click();
   let doc;
   for (let i = 0; i < 30; i++) {
     doc = await get(dt, name);

@@ -406,9 +406,9 @@ function ThemeMenu() {
   };
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger>
-        <span className="rounded-lg p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors inline-flex" aria-label="Theme" title="Theme">
-          <ThemeIcon className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+      <DropdownMenuTrigger aria-label="Theme" title="Theme">
+        <span className="rounded-lg p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors inline-flex">
+          <ThemeIcon className="h-4 w-4 text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -491,7 +491,7 @@ export default function CremaShell({ children }: { children: React.ReactNode }) 
         {/* Mobile overlay — click to close sidebar */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 z-20 mt-12 bg-black/30 md:hidden"
+            className="fixed inset-0 z-[34] mt-12 bg-black/30 md:hidden"
             onClick={toggleSidebar}
             aria-hidden="true"
           />
@@ -500,7 +500,7 @@ export default function CremaShell({ children }: { children: React.ReactNode }) 
         {/* Sidebar — Frappe: gray-50 sidebar surface, 220px wide */}
         <aside
           className={[
-            "fixed inset-y-0 left-0 z-30 mt-12 w-[var(--sidebar-width)] border-r border-[var(--border-color)] bg-[var(--navbar-bg)] transition-[width,transform] duration-300 ease-in-out motion-reduce:transition-none",
+            "fixed inset-y-0 left-0 z-[35] mt-12 w-[var(--sidebar-width)] border-r border-[var(--border-color)] bg-[var(--navbar-bg)] transition-[width,transform] duration-300 ease-in-out motion-reduce:transition-none",
             sidebarOpen ? "translate-x-0" : "-translate-x-full",
           ].join(" ")}
           aria-label="Sidebar navigation"

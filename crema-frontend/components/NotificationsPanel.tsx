@@ -75,12 +75,17 @@ export default function NotificationsPanel() {
     <>
       {/* Notification bell trigger */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="relative rounded-lg p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        title="Notifications"
+        className="relative rounded-lg p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
       >
-        <Bell className="h-5 w-5 text-zinc-600 dark:text-zinc-400" />
+        <Bell className="h-4 w-4 text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-semibold leading-none text-white tabular-nums">
+          <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-semibold leading-none text-white tabular-nums">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}

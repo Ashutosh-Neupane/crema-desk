@@ -5,7 +5,7 @@
  * names the document), tasks assigned to the user, and the counts of waiting documents per module. Events are
  * beside it (ComingUp).
  */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { CheckCheck, ChevronDown, ListTodo, TriangleAlert } from "lucide-react";
@@ -37,6 +37,12 @@ function CardHead({ icon: Icon, title, count }: { icon: typeof CheckCheck; title
 function ApprovalRow({ item, onDone }: { item: Approval; onDone: () => void }) {
   const [asking, setAsking] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // keyboard users stay where they were: the confirm takes focus, and dismissing it gives it back to the action
+  const returnTo = useRef<string | null>(null);
+  const dismiss = () => {
+    returnTo.current = asking;
+    setAsking(null);
+  };
   const act = async (action: string) => {
     setBusy(true);
     try {
@@ -73,11 +79,11 @@ function ApprovalRow({ item, onDone }: { item: Approval; onDone: () => void }) {
           <span className="min-w-0 flex-1 text-[var(--ink-default)]">
             {asking} {item.name}?
           </span>
-          <button type="button" disabled={busy} onClick={() => void act(asking)} className="rounded-md bg-[var(--ink-default)] px-2.5 py-1 font-medium text-[var(--surface-raised)] disabled:opacity-50">
+          <button type="button" ref={(el) => el?.focus()} disabled={busy} onClick={() => void act(asking)} className="rounded-md bg-[var(--ink-default)] px-2.5 py-1 font-medium text-[var(--surface-raised)] disabled:opacity-50">
             Yes, {asking.toLowerCase()}
           </button>
-          <button type="button" disabled={busy} onClick={() => setAsking(null)} className="rounded-md px-2 py-1 text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]">
-            Cancel
+          <button type="button" disabled={busy} onClick={dismiss} className="rounded-md px-2 py-1 text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]">
+            Not now
           </button>
         </div>
       ) : (
@@ -86,6 +92,12 @@ function ApprovalRow({ item, onDone }: { item: Approval; onDone: () => void }) {
             <button
               key={a}
               type="button"
+              ref={(el) => {
+                if (el && returnTo.current === a) {
+                  returnTo.current = null;
+                  el.focus();
+                }
+              }}
               onClick={() => setAsking(a)}
               className={i === 0 ? "rounded-md bg-[var(--accent)] px-3 py-1 text-xs font-medium text-[var(--accent-fg)] hover:opacity-90" : "rounded-md border border-[var(--outline-default)] px-3 py-1 text-xs text-[var(--ink-default)] hover:bg-[var(--surface-hover)]"}
             >

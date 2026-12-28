@@ -97,7 +97,7 @@ await page.getByRole("button", { name: /^Submit$/ }).waitFor({ timeout: 20000 })
 
 step("submit");
 await page.getByRole("button", { name: /^Submit$/ }).click();
-await page.getByRole("button", { name: "Yes" }).click();
+await page.getByRole("dialog").getByRole("button", { name: "Submit", exact: true }).click();
 await page.waitForTimeout(3000);
 const sub = (await api(`api/resource/Sales Order/${encodeURIComponent(name)}`)).data;
 check(sub?.docstatus === 1, `docstatus 1 (${sub?.status})`);
@@ -108,7 +108,7 @@ await shot("so_submitted");
 
 step("cancel");
 await page.getByRole("button", { name: /^Cancel$/ }).click();
-await page.getByRole("button", { name: "Yes" }).click();
+await page.getByRole("dialog").getByRole("button", { name: "Cancel document", exact: true }).click();
 await page.waitForTimeout(3000);
 check((await api(`api/resource/Sales Order/${encodeURIComponent(name)}`)).data?.docstatus === 2, "docstatus 2 (cancelled)");
 
@@ -125,7 +125,7 @@ check(am?.amended_from === name, `${amended} amended_from ${am?.amended_from}`);
 step("delete the amended draft");
 await page.getByRole("button", { name: "More actions" }).click();
 await page.getByRole("menuitem", { name: /Delete/ }).click();
-await page.getByRole("button", { name: "Yes" }).click();
+await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
 await page.waitForURL(/sales-order$/, { timeout: 20000 });
 const gone = await page.request.get(`${BASE}/api/frappe/api/resource/Sales%20Order/${encodeURIComponent(amended)}`);
 check(gone.status() === 404, "deleted on server");
