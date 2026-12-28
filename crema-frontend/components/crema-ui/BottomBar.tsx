@@ -31,6 +31,7 @@ export function BottomBar({
         <div
           role="region"
           aria-label={label}
+          data-bottombar=""
           className={cn(
             placement === "fixed" ? "fixed inset-x-0 bottom-0" : "sticky bottom-0",
             "z-[var(--z-bottombar)] border-t border-[var(--border-color)] bg-[var(--card)] pb-[env(safe-area-inset-bottom)] shadow-elev-3",
