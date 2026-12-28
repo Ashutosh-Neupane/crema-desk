@@ -4,9 +4,9 @@
  * Loads a query report's meta + JS (frappe.desk.query_report.get_script) into Settings and owns the
  * filter values the report JS reads synchronously (Desk: query_report.js load_report / get_report_settings).
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { reportHelpers } from "@/lib/desk-runtime/appHelpers";
+import { installedAppsOf, reportHelpers } from "@/lib/desk-runtime/appHelpers";
 import { deskCall } from "@/lib/frappe/form";
 import { buildSettings, type ReportBridge, type RuntimeContext } from "./buildSettings";
 import { enc, initialFilterValues, type FilterValues, type InnerButton, type ReportDocInfo, type ReportFilter, type RunResult, type Settings } from "./queryReportTypes";
@@ -22,7 +22,7 @@ async function loadReport(name: string, ctx: RuntimeContext, bridge: ReportBridg
   if (isCancelled()) return null;
   const m = (s.env.message ?? {}) as { script?: string; filters?: ReportFilter[] };
   // the app's shared report JS the script builds on (erpnext.financial_statements, erpnext.utils, …)
-  const helpers = await reportHelpers(m.script ?? "");
+  const helpers = await reportHelpers(m.script ?? "", installedAppsOf(ctx.boot));
   if (isCancelled()) return null;
   const info = (meta?.env.message ?? {}) as ReportDocInfo;
   if (info.report_type === "Report Builder" && info.ref_doctype) return { redirect: `${doctypeUrl(info.ref_doctype)}/view/report/${enc(name)}` };
@@ -59,6 +59,8 @@ export function useQueryReportSettings(name: string, ctx: RuntimeContext | undef
     [setFilterValues],
   );
   const bumpRun = useCallback(() => setRunToken((t) => t + 1), []);
+  // a filter control's refresh() after a script changed its df (options, reqd, hidden): render the filters again
+  const [filterRev, refreshFilters] = useReducer((n: number) => n + 1, 0);
 
   const bridge = useMemo<ReportBridge>(
     () => ({
@@ -66,10 +68,11 @@ export function useQueryReportSettings(name: string, ctx: RuntimeContext | undef
       resultRef,
       setFilterValues,
       bumpRun,
+      refreshFilters,
       addInnerButton: (b) => setInnerButtons((list) => (list.some((x) => x.label === b.label) ? list : [...list, b])),
       navigate: (url) => router.push(url),
     }),
-    [setFilterValues, bumpRun, router],
+    [setFilterValues, bumpRun, refreshFilters, router],
   );
 
   useEffect(() => {
@@ -108,5 +111,5 @@ export function useQueryReportSettings(name: string, ctx: RuntimeContext | undef
     };
   }, [name, ctx, bridge, router]);
 
-  return { values, valuesRef, resultRef, changedRef, setFilterValues, editFilter, runToken, bumpRun, innerButtons, settings, reportDoc, loadErr };
+  return { filterRev, values, valuesRef, resultRef, changedRef, setFilterValues, editFilter, runToken, bumpRun, innerButtons, settings, reportDoc, loadErr };
 }

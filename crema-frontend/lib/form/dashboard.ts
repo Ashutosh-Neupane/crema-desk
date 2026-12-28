@@ -37,6 +37,18 @@ export interface DashboardState {
   hidden: boolean;
 }
 
+/** where a new section waits, in the document but out of sight, until FormDashboard mounts it */
+let stageNode: HTMLDivElement | null = null;
+function stage() {
+  if (!stageNode || !stageNode.isConnected) {
+    stageNode = document.createElement("div");
+    stageNode.hidden = true;
+    stageNode.dataset.cremaDashboardStage = "";
+    document.body.appendChild(stageNode);
+  }
+  return stageNode;
+}
+
 const EMPTY: DashboardState = { headlines: [], indicators: [], progress: [], sections: [], hidden: false };
 let seq = 0;
 
@@ -64,6 +76,7 @@ export class FormDashboard {
   /** dashboard.reset(): progress, indicators (stats) and custom sections */
   reset() {
     if (!this.state.indicators.length && !this.state.progress.length && !this.state.sections.length) return;
+    for (const x of this.state.sections) if (x.node.parentNode === stageNode) x.node.remove();
     this.state = { ...this.state, indicators: [], progress: [], sections: [] };
   }
 
@@ -126,10 +139,21 @@ export class FormDashboard {
       format_percent: formatPercent,
       add_section: (body_html: string, label: string | null = null, css_class = "custom", hidden = false) => {
         if (typeof document === "undefined") return this.$();
+        // dashboard.js add_section → section.js: a `form-dashboard-section <css_class>` wrapper around the body it
+        // returns. It is in the document from the start (parked until the dashboard mounts it), so a script that
+        // clears its old sections first — leave_application.js: $("div").remove(".form-dashboard-section.custom")
+        // — finds and removes them as in Desk; a removed wrapper drops out of the dashboard.
         const node = document.createElement("div");
-        node.innerHTML = body_html ?? "";
-        this.set({ sections: [...this.state.sections, { id: ++seq, label, css_class, hidden, node }] });
-        return this.$(node);
+        node.className = `form-dashboard-section ${css_class ?? ""}`.trim();
+        const body = document.createElement("div");
+        // crema-rich: the light table / text-right styling Desk HTML (bootstrap .table) expects
+        body.className = "section-body crema-rich";
+        body.innerHTML = body_html ?? "";
+        node.appendChild(body);
+        stage().appendChild(node);
+        const live = this.state.sections.filter((x) => x.node.parentNode);
+        this.set({ sections: [...live, { id: ++seq, label, css_class, hidden, node }] });
+        return this.$(body);
       },
       set_headline: (html: string, color?: string, permanent = false) => this.showMessage(html, color, permanent),
       set_headline_alert: (text: string, color?: string, permanent = false) => (text ? this.showMessage(`<div>${text}</div>`, color, permanent) : this.showMessage()),

@@ -288,6 +288,17 @@ export function installFormCompat(rt: Runtime, opts: { frm: Record<string, unkno
     return cscript;
   };
   g.cur_frm = opts.frm;
+  // frappe/form/script_helpers.js: window-level helpers older form scripts still call (employee_checkin.js hides
+  // its geolocation field with hide_field, salary_slip.js fills a Select with set_field_options)
+  const setDf = (n: string, prop: string, v: unknown) => (opts.frm.set_df_property as (f: string, p: string, v: unknown) => void)(n, prop, v);
+  const toggleField = (n: string, hidden: 0 | 1) => setDf(n, "hidden", hidden);
+  const eachField = (n: string | string[], fn: (f: string) => void) => (typeof n === "string" ? fn(n) : Array.from(n ?? []).forEach(fn));
+  g.toggle_field = toggleField;
+  g.hide_field = (n: string | string[]) => eachField(n, (f) => toggleField(f, 1));
+  g.unhide_field = (n: string | string[]) => eachField(n, (f) => toggleField(f, 0));
+  g.set_field_options = (n: string, txt: unknown) => setDf(n, "options", txt);
+  g.refresh_field = (n: string | string[], docname?: string, table?: string) => (opts.frm.refresh_field as (n: unknown, d?: string, t?: string) => void)?.(n, docname, table);
+  g.refresh_many = (list: string[], docname?: string, table?: string) => Array.from(list ?? []).forEach((n) => (g.refresh_field as (n: string, d?: string, t?: string) => void)(n, docname, table));
   // Desk keeps the open form at window.cur_frm too (people inspect it from the browser console)
   // … and `frappe` itself: the open form's runtime, so `frappe.get_route()` or `frappe.model.get_value` work there as in Desk
   if (typeof window !== "undefined") Object.assign(window as unknown as Record<string, unknown>, { cur_frm: opts.frm, frappe });

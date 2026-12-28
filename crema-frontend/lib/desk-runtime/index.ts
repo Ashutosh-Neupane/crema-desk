@@ -10,12 +10,13 @@
  */
 import { markdownToHtml } from "@/lib/frappe/markdown";
 import { toast } from "sonner";
-import { deskCall } from "@/lib/frappe/form";
+import { deskCall, deskCallSync } from "@/lib/frappe/form";
 import { showServerMessages } from "./serverMessages";
 import { fetchDoctypeMetaClient } from "@/lib/frappe/doctype";
 import type { DocTypeMeta, DocField } from "@/lib/frappe/types";
 import { MultiSelectDialog } from "./multiSelect";
 import { makeLenientJQuery } from "./jquery";
+import { makeMicrotemplate } from "./microtemplate";
 import { deskRouteToUrl, deskSlug } from "@/lib/navigation/deskRoute";
 import { DeskDialog, confirm as deskConfirm, prompt as deskPrompt } from "./dialogs";
 import * as fmt from "@/lib/frappe/format";
@@ -228,8 +229,35 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
   const afterAjax = async () => {
     while (inflight.size) await Promise.allSettled([...inflight]);
   };
-  const call = async (opts: string | { method: string; args?: Record<string, unknown>; callback?: (r: unknown) => void; freeze?: boolean; doc?: Record<string, unknown> }, args?: Record<string, unknown>) => {
+  // request.js: a callback that throws is logged ("Unable to handle success response"), not shown to the user;
+  // employee_leave_balance.js reads data.message[0] of an empty reply when the site has no Leave Period
+  const runCallback = (cb: ((r: unknown) => void) | undefined, env: unknown) => {
+    try {
+      cb?.(env);
+    } catch (e) {
+      console.error("[desk-runtime] frappe.call callback failed", e);
+    }
+  };
+  const failed = (err: unknown) => {
+    // Desk's frappe.call shows the server message and the chain simply stops
+    // (a failed jQuery deferred) — never an unhandled rejection that crashes the page
+    toast.error(err instanceof Error ? err.message : String(err), { duration: 8000 });
+    return new Promise<never>(() => {});
+  };
+  const call = async (opts: string | { method: string; args?: Record<string, unknown>; callback?: (r: unknown) => void; freeze?: boolean; doc?: Record<string, unknown>; async?: boolean }, args?: Record<string, unknown>) => {
     const o = typeof opts === "string" ? { method: opts, args } : opts;
+    // request.js: `async: false` blocks until the reply is in and its callback has run (before any await here)
+    if (o.async === false && !o.doc && typeof XMLHttpRequest !== "undefined") {
+      let res: ReturnType<typeof deskCallSync>;
+      try {
+        res = deskCallSync(o.method, o.args ?? {});
+      } catch (err) {
+        return failed(err);
+      }
+      showServerMessages(res.env._server_messages);
+      runCallback(o.callback, res.env);
+      return res.env;
+    }
     // request.js: frappe.call({ doc, method }) runs a method of that document (cmd run_doc_method); the docs it
     // returns are synced back (stock_entry.js get_item_details fills the row this way)
     const req = o.doc
@@ -245,13 +273,10 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
       // request.js: messages a successful call printed are shown too (Customize Form's "Not allowed to disable
       // Mandatory for standard fields" comes back with a 200 and the property quietly put back)
       showServerMessages(env._server_messages);
-      o.callback?.(env);
+      runCallback(o.callback, env);
       return env;
     } catch (err) {
-      // Desk's frappe.call shows the server message and the chain simply stops
-      // (a failed jQuery deferred) — never an unhandled rejection that crashes the page
-      toast.error(err instanceof Error ? err.message : String(err), { duration: 8000 });
-      return new Promise<never>(() => {});
+      return failed(err);
     } finally {
       inflight.delete(req);
     }
@@ -610,6 +635,9 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
     }
   };
   (frappe.utils as Record<string, unknown>).eval = (code: string) => evalExpr(code, "frappe.utils.eval");
+  // microtemplate.js: frappe.templates (filled by the meta's __js and app bundles), frappe.render_template
+  const tpl = makeMicrotemplate(scope, (m) => (frappe.throw as (m: unknown) => never)(m));
+  Object.assign(frappe, { template: tpl.template, templates: tpl.templates, render: tpl.render, render_template: tpl.render_template });
 
   return { frappe: globals.frappe as Runtime["frappe"], globals, evalScript, evalExpr, afterAjax };
 }
