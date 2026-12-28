@@ -121,6 +121,20 @@ docs/                    Feature audit (GAPS.md), phase 2 design, phase 3 plan, 
 scripts/                 Demo data seed for an ERPNext site
 ```
 
+## Help review Crema
+
+Crema is checked against Desk by its own tests, but outside eyes find what tests miss. If you use Frappe or ERPNext:
+
+- **Try a screen you know** and [tell us what differs from Desk](../../issues/new?template=bug.yml).
+- **Review or audit an area** (Desk parity, security, accessibility, performance, code) with
+  [`docs/REVIEWING.md`](docs/REVIEWING.md), and file a [review report](../../issues/new?template=review.yml).
+- **Security issues** go to a [private report](../../security/advisories/new), see [SECURITY.md](SECURITY.md).
+- **Contribute**: [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](docs/ROADMAP.md), and issues labelled
+  `good first issue`.
+
+Crema isn't affiliated with Frappe Technologies. The companion Frappe app is
+[crema](https://github.com/Ashutosh-Neupane/crema).
+
 ## License
 
 Copyright (C) 2026 Ashutosh Neupane. Crema is free software under the [GNU General Public License v3.0](LICENSE)
