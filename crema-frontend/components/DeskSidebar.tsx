@@ -98,12 +98,13 @@ function SidebarLink({ item, nested }: { item: NavLinkItem; nested?: boolean }) 
         "group flex items-center gap-2 rounded-md px-2 py-[5px] text-[13px] transition-colors",
         nested ? "pl-7" : "",
         active
-          ? "bg-white font-medium text-zinc-900 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-800 dark:text-zinc-100"
-          : "text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100",
+          ? // one treatment in both themes: a raised pill with a hairline, never the hover fill
+            "bg-white font-medium text-zinc-900 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-800 dark:text-zinc-100 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.4)]"
+          : "text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-100",
       ].join(" ")}
     >
       {!nested && (
-        <span className={active ? "text-zinc-700 dark:text-zinc-200" : "text-zinc-500 group-hover:text-zinc-600"}>
+        <span className={active ? "text-zinc-700 dark:text-zinc-200" : "text-zinc-500 group-hover:text-zinc-600 dark:group-hover:text-zinc-300"}>
           <SidebarIcon name={item.icon} />
         </span>
       )}
