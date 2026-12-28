@@ -3,7 +3,7 @@
 import CremaMark from "@/components/CremaMark";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/frappe/auth";
 import { useDeskContext } from "@/lib/hooks/useDeskContext";
 import { useUIStore } from "@/lib/stores/ui.store";
@@ -30,9 +30,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/shadcn/dropdown-menu";
-import type { DeskNavigation } from "@/lib/navigation";
+import { isCremaRoute, type DeskNavigation, type NavSection } from "@/lib/navigation";
+import { moduleForPath, toDeskRoute } from "@/lib/navigation/apps";
 import { useNewLayout } from "@/lib/ui/newLayout";
 import {
   Moon,
@@ -61,6 +63,7 @@ import {
   Settings2,
   Globe,
   Layout,
+  LayoutGrid,
   Users,
   ScrollText,
   StickyNote,
@@ -366,25 +369,53 @@ function SidebarToggle() {
   );
 }
 
-function AppSwitcher({ apps }: { apps: NonNullable<DeskNavigation["apps"]> }) {
+/**
+ * The app switcher (ui/sidebar/sidebar_header.js "switch-app"): every app on the apps screen in Desk's order, each
+ * with its own logo, opening its landing route (lib/navigation/apps.ts) — a Desk route in Crema, another app's
+ * frontend (`/crm`, `/lms`) as a page load, an absolute URL in a new tab — then "All apps". The trigger names the
+ * app whose module the sidebar shows.
+ */
+function AppSwitcher({ apps, sections }: { apps: NonNullable<DeskNavigation["apps"]>; sections: NavSection[] }) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+  const listed = apps.some((a) => a.on_apps_screen !== undefined) ? apps.filter((a) => a.on_apps_screen) : apps;
+  // the app of the module the sidebar shows: the route's, else its first module (DeskSidebar's fallback)
+  const currentApp = (moduleForPath(sections, pathname) ?? sections.find((s) => s.id.startsWith("module:")))?.app;
+  const current = apps.find((a) => a.app_name === currentApp) ?? listed[0];
+  const openApp = (route?: string) => {
+    const to = route || "/desk";
+    if (/^https?:/.test(to)) window.open(to, "_blank", "noopener");
+    else if (isCremaRoute(toDeskRoute(to))) router.push(toDeskRoute(to));
+    else window.location.assign(to);
+  };
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger>
-        <span className="flex max-w-[40vw] items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors">
-          <Layout className="h-4 w-4 text-zinc-500" />
-          <span className="hidden truncate sm:inline">{apps.length > 0 ? apps[0].app_title ?? apps[0].app_name : "crema"}</span>
-          <ChevronsUpDown className="h-3 w-3 text-zinc-500" />
+      <DropdownMenuTrigger aria-label="Switch app">
+        <span className="flex max-w-[40vw] items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-hover">
+          <Layout className="h-4 w-4 text-ink-muted" />
+          <span className="hidden truncate sm:inline">{current ? current.app_title || current.app_name : "Apps"}</span>
+          <ChevronsUpDown className="h-3 w-3 text-ink-muted" />
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-56">
-        {apps.length === 0 && <DropdownMenuItem>No apps detected</DropdownMenuItem>}
-        {apps.map((app) => (
-          <DropdownMenuItem key={app.app_name}>
-            <Layout className="mr-2 h-4 w-4" />
-            {app.app_title ?? app.app_name}
+        {listed.length === 0 && <DropdownMenuItem disabled>No apps detected</DropdownMenuItem>}
+        {listed.map((app) => (
+          <DropdownMenuItem key={app.app_name} data-app={app.app_name} onClick={() => openApp(app.app_route)} className="gap-2">
+            {app.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element -- the app's own logo, served by the site
+              <img src={app.logo} alt="" className="h-4 w-4 shrink-0 object-contain" />
+            ) : (
+              <Layout className="h-4 w-4 shrink-0" />
+            )}
+            <span className="truncate">{app.app_title || app.app_name}</span>
           </DropdownMenuItem>
         ))}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => router.push("/desk")} className="gap-2">
+          <LayoutGrid className="h-4 w-4 shrink-0" />
+          All apps
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -426,7 +457,7 @@ function ThemeMenu() {
   );
 }
 
-function ShellHeader({ apps, onShortcuts }: { apps: NonNullable<DeskNavigation["apps"]>; onShortcuts: () => void }) {
+function ShellHeader({ apps, sections, onShortcuts }: { apps: NonNullable<DeskNavigation["apps"]>; sections: NavSection[]; onShortcuts: () => void }) {
   const { user, logout } = useAuth();
   return (
     /* Header — Frappe navbar: 48px tall, surface-base bg, outline-gray-1 border */
@@ -441,7 +472,7 @@ function ShellHeader({ apps, onShortcuts }: { apps: NonNullable<DeskNavigation["
             <span className="hidden text-base font-semibold text-foreground sm:inline">Crema</span>
           </Link>
 
-          <AppSwitcher apps={apps} />
+          <AppSwitcher apps={apps} sections={sections} />
         </div>
 
         <div className="flex min-w-0 items-center justify-end gap-0.5">
@@ -485,7 +516,7 @@ export default function CremaShell({ children }: { children: React.ReactNode }) 
 
   return (
     <div className="min-h-screen bg-[var(--bg-color)]">
-      <ShellHeader apps={apps} onShortcuts={openShortcuts} />
+      <ShellHeader apps={apps} sections={sections} onShortcuts={openShortcuts} />
 
       <div className="flex">
         {/* Mobile overlay — click to close sidebar */}

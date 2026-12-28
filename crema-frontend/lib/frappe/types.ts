@@ -61,6 +61,11 @@ export interface InstalledApp {
   icon?: string;
   url?: string;
   has_permission?: boolean;
+  /** from the Desk boot's app_data (lib/navigation/apps.ts) */
+  logo?: string;
+  on_apps_screen?: boolean;
+  /** the app has dock entries (a docked Desk app), as opposed to a dock-less app such as Helpdesk */
+  docked?: boolean;
 }
 
 export interface BootInfo {
