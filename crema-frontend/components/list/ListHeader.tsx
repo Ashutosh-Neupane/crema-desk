@@ -26,13 +26,13 @@ import { ViewMenu } from "@/components/views/ViewMenu";
 
 const enc = encodeURIComponent;
 const iconBtn =
-  "rounded-lg border border-zinc-200 p-2 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800";
+  "rounded-lg border border-outline-strong p-2 text-ink-muted hover:bg-surface-hover";
 
 
 function PageTitle({ doctype, pageState }: { doctype: string; pageState: PageState }) {
   return (
     <>
-      <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+      <h1 className="text-xl font-semibold text-ink">
         {pageState.title || doctype}
       </h1>
       {/* page.set_indicator from an app's onload / refresh */}

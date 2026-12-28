@@ -131,17 +131,17 @@ export default function ExportDialog({
   const group = (dt: string, label: string, fields: DocField[]) => (
     <section key={dt}>
       <div className="mb-1.5 flex items-center gap-2">
-        <h3 className="text-xs font-semibold text-zinc-500">{label}</h3>
+        <h3 className="text-xs font-semibold text-ink-muted">{label}</h3>
         <button
           type="button"
-          className="text-xs text-zinc-500 hover:underline"
+          className="text-xs text-ink-muted hover:underline"
           onClick={() => setAll(dt, fields, true)}
         >
           All
         </button>
         <button
           type="button"
-          className="text-xs text-zinc-500 hover:underline"
+          className="text-xs text-ink-muted hover:underline"
           onClick={() => setAll(dt, fields, false)}
         >
           None
@@ -149,7 +149,7 @@ export default function ExportDialog({
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
         {dt === doctype && (
-          <label className="flex items-center gap-2 text-sm text-zinc-500">
+          <label className="flex items-center gap-2 text-sm text-ink-muted">
             <input type="checkbox" checked disabled /> ID
           </label>
         )}
@@ -195,7 +195,7 @@ export default function ExportDialog({
             <select
               value={records}
               onChange={(e) => setRecords(e.target.value as Records)}
-              className="mt-1 h-9 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm font-normal dark:border-zinc-700 dark:bg-zinc-900"
+              className="mt-1 h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm font-normal"
             >
               <option value="all">All records</option>
               <option value="by_filter" disabled={!filters.length}>
@@ -213,7 +213,7 @@ export default function ExportDialog({
             <select
               value={fileType}
               onChange={(e) => setFileType(e.target.value as "CSV" | "Excel")}
-              className="mt-1 h-9 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm font-normal dark:border-zinc-700 dark:bg-zinc-900"
+              className="mt-1 h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm font-normal"
             >
               <option value="CSV">CSV</option>
               <option value="Excel">Excel</option>
@@ -239,7 +239,7 @@ export default function ExportDialog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200"
+            className="rounded-lg border border-outline-strong px-4 py-2 text-sm dark:text-zinc-200"
           >
             Cancel
           </button>

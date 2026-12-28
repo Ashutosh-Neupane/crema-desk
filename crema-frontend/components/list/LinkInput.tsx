@@ -111,13 +111,13 @@ export default function LinkInput({
             pick(results[active]?.value ?? text);
           } else if (e.key === "Escape") setOpen(false);
         }}
-        className={inputClassName ?? "h-8 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm text-zinc-900 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"}
+        className={inputClassName ?? "h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm text-ink placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none"}
       />
       {open && results.length > 0 && (
         <ul
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 z-50 mt-1 max-h-64 overflow-auto rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+          className="absolute left-0 right-0 z-50 mt-1 max-h-64 overflow-auto rounded-lg border border-outline-strong bg-surface-raised py-1 shadow-lg"
         >
           {results.map((r, i) => (
             <li
@@ -131,11 +131,11 @@ export default function LinkInput({
               }}
               className={`block w-full cursor-pointer px-3 py-1.5 text-left text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/60 ${i === active ? "bg-zinc-100 dark:bg-zinc-800" : ""}`}
             >
-              <span className="block truncate text-zinc-900 dark:text-zinc-100">
+              <span className="block truncate text-ink">
                 {r.label || r.value}
               </span>
               {r.description && (
-                <span className="block truncate text-xs text-zinc-500">{r.description}</span>
+                <span className="block truncate text-xs text-ink-muted">{r.description}</span>
               )}
             </li>
           ))}

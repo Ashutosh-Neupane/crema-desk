@@ -44,7 +44,7 @@ export default function GroupBy({
         aria-label="Group by field"
         value={field}
         onChange={(e) => setField(e.target.value)}
-        className="h-8 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+        className="h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100"
       >
         {candidates.map((c) => (
           <option key={c.fieldname} value={c.fieldname}>
@@ -53,7 +53,7 @@ export default function GroupBy({
         ))}
       </select>
       <ul className="max-h-72 overflow-auto">
-        {isLoading && <li className="px-2 py-1.5 text-sm text-zinc-500">Loading…</li>}
+        {isLoading && <li className="px-2 py-1.5 text-sm text-ink-muted">Loading…</li>}
         {data?.map((g) => (
           <li key={String(g.name)}>
             <button
@@ -65,18 +65,18 @@ export default function GroupBy({
                     : [meta.name, field, g.name == null ? "is" : "=", g.name ?? "not set"]
                 )
               }
-              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-surface-hover"
             >
               <span className="min-w-0 flex-1 truncate text-zinc-700 dark:text-zinc-200">
                 {g.title || g.name || "Not set"}
               </span>
-              <span className="rounded-full bg-zinc-100 px-1.5 text-xs tabular-nums text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="rounded-full bg-zinc-100 px-1.5 text-xs tabular-nums text-ink-muted dark:bg-zinc-800">
                 {g.count}
               </span>
             </button>
           </li>
         ))}
-        {data && !data.length && <li className="px-2 py-1.5 text-sm text-zinc-500">No values</li>}
+        {data && !data.length && <li className="px-2 py-1.5 text-sm text-ink-muted">No values</li>}
       </ul>
     </div>
   );

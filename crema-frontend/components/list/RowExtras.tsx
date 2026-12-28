@@ -44,7 +44,7 @@ export function AssigneeAvatars({
       {extra > 0 && (
         <span
           title={users.slice(shown.length).join(", ")}
-          className="flex h-5 min-w-5 items-center justify-center rounded-full border border-white bg-zinc-100 px-1 text-[9px] font-semibold text-zinc-600 dark:border-zinc-900 dark:bg-zinc-800 dark:text-zinc-300"
+          className="flex h-5 min-w-5 items-center justify-center rounded-full border border-white bg-zinc-100 px-1 text-[9px] font-semibold text-ink-muted dark:border-zinc-900 dark:bg-zinc-800"
         >
           +{extra}
         </span>
