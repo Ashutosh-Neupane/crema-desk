@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import Providers from "./providers";
@@ -26,8 +26,15 @@ export const metadata: Metadata = {
     default: "Crema",
     template: "%s | Crema",
   },
-  description: "Modern frontend for Crema, built on Frappe",
+  description: "Crema: a modern Desk for Frappe and ERPNext",
   metadataBase: appUrl(),
+  // a signed-in back office: keep it out of search engines (Frappe's own website pages are proxied, unaffected)
+  robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 /** NEXT_PUBLIC_APP_URL may be misconfigured — fall back rather than crash every page */
@@ -50,8 +57,6 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning data-layout={prefs.newLayout ? "new" : "classic"} data-density={prefs.density}>
       <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Preconnect to Frappe backend for faster first API call */}
         <link
           rel="preconnect"
