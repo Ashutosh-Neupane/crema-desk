@@ -3,6 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Home } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+
+/** slug → DocType / workspace name for this session (app/api/desk/route-names) */
+function useRouteNames(): Record<string, string> {
+  const { data } = useQuery<{ names: Record<string, string> } | null>({
+    queryKey: ["desk-route-names"],
+    queryFn: async () => {
+      const r = await fetch("/api/desk/route-names");
+      return r.ok ? r.json() : null;
+    },
+    staleTime: 5 * 60_000,
+  });
+  return data?.names ?? {};
+}
 
 const HREFS: Record<string, string> = { "/desk/query-report": "/desk/reports" };
 
@@ -26,6 +40,7 @@ const ROUTE_WORDS = new Set(["new", "view", "edit", "builder", "report", "kanban
 export default function Breadcrumbs() {
   const pathname = usePathname();
   const segments = pathname.split("/").filter(Boolean);
+  const names = useRouteNames();
 
   const items = segments.map((segment, index) => {
     const href = "/" + segments.slice(0, index + 1).join("/");
@@ -42,7 +57,10 @@ export default function Breadcrumbs() {
     // prettified ("sales-order" → "Sales Order"), anything else (a record name) is shown as it is
     const isSlug = index === 1 || /^[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(label) || ROUTE_WORDS.has(label);
     const isData = index >= 2 && ((DATA_ROUTES.has(segments[1]) && !ROUTE_WORDS.has(label)) || !isSlug);
-    const display = LABEL_OVERRIDES[label] || (isData ? label : label.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
+    // a slug that names a DocType or workspace reads as that name, like Desk's breadcrumbs ("crm-lead" → "CRM Lead",
+    // "bom" → "BOM"); other slugs are prettified
+    const named = isSlug && !ROUTE_WORDS.has(label) && index <= 2 ? names[label] : undefined;
+    const display = LABEL_OVERRIDES[label] || named || (isData ? label : label.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
 
     // /desk/query-report has no index of its own: the crumb opens the reports page
     return { href: HREFS[href] ?? href, label: display, isLast, skip: segment === "view" && index >= 2 };
