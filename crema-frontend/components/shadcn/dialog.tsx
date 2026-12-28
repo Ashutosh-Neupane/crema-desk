@@ -56,7 +56,7 @@ export function Dialog({ open, onOpenChange, children }: { open: boolean; onOpen
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
           <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" onClick={() => onOpenChange(false)} aria-hidden="true" />
           {/* react-doctor-disable-next-line react-doctor/prefer-html-dialog -- showModal() puts the panel in the top layer, which would hide the body-portaled Link / Date pickers used inside dialogs */}
-          <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descriptionId} className={`relative z-50 max-h-[90vh] w-full ${width} overflow-y-auto rounded-xl bg-white p-6 shadow-2xl dark:bg-zinc-900`}>
+          <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descriptionId} className={`relative z-50 max-h-[90vh] w-full ${width} overflow-y-auto overscroll-contain rounded-xl bg-white p-6 shadow-2xl dark:bg-zinc-900`}>
             {children}
           </div>
         </div>

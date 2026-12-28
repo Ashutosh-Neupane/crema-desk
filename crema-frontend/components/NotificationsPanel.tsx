@@ -111,7 +111,7 @@ export default function NotificationsPanel() {
               )}
             </div>
 
-            <div className="max-h-96 overflow-y-auto">
+            <div className="max-h-96 overflow-y-auto overscroll-contain">
               {isLoading ? (
                 <div className="flex items-center justify-center p-8">
                   <div className="h-6 w-6 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900" />

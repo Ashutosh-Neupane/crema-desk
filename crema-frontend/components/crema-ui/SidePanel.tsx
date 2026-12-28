@@ -113,7 +113,7 @@ function SidePanelSurface({
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-[var(--density-section-pad)] text-density">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-[var(--density-section-pad)] text-density">{children}</div>
         {footer && (
           <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border-color)] px-[var(--density-section-pad)] py-[var(--density-pad-y)]">
             {footer}
