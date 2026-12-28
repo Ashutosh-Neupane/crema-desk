@@ -108,7 +108,8 @@ function NumberCardBody({ data, isLoading, error }: { data?: NumberCardResult; i
   return (
     <div className="mt-1.5 flex items-baseline gap-2">
       <NumberCardValue data={data} />
-      {data?.change != null && <NumberCardChange change={data.change} interval={data.interval} />}
+      {/* no prior figure (null) or no movement (0.0%) says nothing: the trend is left out (critique F27) */}
+      {data?.change != null && Math.abs(data.change) >= 0.05 && <NumberCardChange change={data.change} interval={data.interval} />}
     </div>
   );
 }

@@ -107,7 +107,8 @@ export default function DeskChartView({
     const values = data.labels.map((_, i) => data.datasets.reduce((sum, d) => sum + (Number(d.values[i]) || 0), 0));
     const slices = data.labels.map((l, i) => ({ name: l, value: values[i] ?? 0 })).filter((s) => s.value > 0); // a slice can't be negative
     const total = slices.reduce((a, s) => a + s.value, 0);
-    if (type === "percentage") {
+    // two slices or fewer read better as one split bar than as a ring (critique F27)
+    if (type === "percentage" || slices.length <= 2) {
       return (
         <div className="flex flex-col justify-center gap-3" style={{ minHeight: height / 2 }}>
           <div className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full">
@@ -115,12 +116,14 @@ export default function DeskChartView({
               <div key={s.name} title={`${s.name}: ${formatValue(s.value, data.fieldtype, currency)}`} style={{ width: `${(s.value / total) * 100}%`, background: SERIES[i % 8] }} />
             ))}
           </div>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:grid-cols-3">
+          {/* each share sits right after its label, so the eye doesn't travel across a column (critique F28) */}
+          <ul className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs">
             {slices.map((s, i) => (
-              <li key={s.name} className="flex items-center gap-2 text-muted-foreground">
+              <li key={s.name} className="flex min-w-0 max-w-full items-center gap-1.5 text-muted-foreground">
                 <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SERIES[i % 8] }} />
                 <span className="truncate">{s.name}</span>
-                <span className="ml-auto tabular-nums text-zinc-900 dark:text-zinc-100">{Math.round((s.value / total) * 100)}%</span>
+                <span className="shrink-0 font-medium tabular-nums text-zinc-900 dark:text-zinc-100">{Math.round((s.value / total) * 100)}%</span>
+                {money && <span className="shrink-0 tabular-nums">· {formatMoney(s.value, currency)}</span>}
               </li>
             ))}
           </ul>
