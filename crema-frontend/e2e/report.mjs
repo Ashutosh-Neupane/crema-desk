@@ -12,7 +12,8 @@ const open = async (name) => {
 
 step("Sales Order Analysis: JS filters with defaults, auto-run");
 await open("Sales Order Analysis");
-await page.locator("tbody tr").first().waitFor({ timeout: 60000 });
+// the default range is the last month, which may hold no orders: wait for the report JS's filters, not for rows
+await page.locator("#qr-filter-company").waitFor({ timeout: 60000 });
 check(await page.getByLabel("Company").first().isVisible(), "Company filter from report JS");
 const company = await page.locator("#qr-filter-company").inputValue();
 check(company === (await defaultCompany(page)), `company default = ${company}`);
@@ -23,7 +24,7 @@ await page.locator("#qr-filter-from_date").fill("01-01-2026").catch(() => {});
 const from = page.getByLabel("From Date").first();
 await from.fill("2026-01-01");
 await from.press("Enter");
-await page.waitForTimeout(2500);
+await page.locator("tbody tr").first().waitFor({ timeout: 60000 });
 const rows = await page.locator("tbody tr").count();
 check(rows > 0, `rows rendered (${rows})`);
 check(await page.locator("tbody a[href^='/desk/sales-order/']").first().isVisible(), "Link column renders form links");
