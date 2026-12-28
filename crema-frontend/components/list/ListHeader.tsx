@@ -50,7 +50,7 @@ function PageTitle({ doctype, pageState }: { doctype: string; pageState: PageSta
 
 function RefreshButton({ onClick, spinning }: { onClick: () => void; spinning: boolean }) {
   return (
-    <button type="button" onClick={onClick} aria-label="Refresh" className={iconBtn}>
+    <button type="button" onClick={onClick} aria-label="Refresh" title="Refresh" className={iconBtn}>
       <RefreshCw className={`h-4 w-4 ${spinning ? "animate-spin" : ""}`} />
     </button>
   );
@@ -74,7 +74,7 @@ function ListSettingsMenu({
   const router = useRouter();
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label="List settings" className={iconBtn}>
+      <DropdownMenuTrigger aria-label="List settings" title="List settings" className={iconBtn}>
         <Settings2 className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
@@ -136,9 +136,12 @@ function AddButton({
       type="button"
       onClick={onAdd}
       disabled={disabled}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+      aria-label={`Add ${doctype}`}
+      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
     >
-      <Plus className="h-4 w-4" /> Add {doctype}
+      {/* phones: "New" (the DocType is the page title right beside it) */}
+      <Plus className="h-4 w-4" aria-hidden="true" /> <span className="sm:hidden">New</span>
+      <span className="hidden sm:inline">Add {doctype}</span>
     </button>
   );
 }
