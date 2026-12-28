@@ -90,6 +90,34 @@ function tabsOfFields(fields: DocField[]): Map<string, DocField> {
   return out;
 }
 
+/**
+ * The members of Desk's Form (frappe/public/js/frappe/form/form.js: its methods and the properties it sets, plus the
+ * UI parts form scripts reach into). One Crema doesn't model is a no-op; any other name is the script's own.
+ */
+const DESK_FORM_MEMBERS = new Set(
+  (
+    "__linked_docs action_perm_type_map body cscript cur_grid custom_buttons dashboard dashboard_data debounced_reload_doc doc docname doctype " +
+    "doctype_layout doctype_layout_name events fetch_dict fields fields_dict footer footer_tab footnote_area form_wrapper grids hidden in_form " +
+    "layout layout_main linked_with meta opendocs page parent perm read_only refresh_if_stale_for save_disabled script_manager scroll_set " +
+    "sections selected_doc selected_workflow_action set_dirty setup_done sidebar state_fieldname states toolbar tour undo_manager viewers " +
+    "web_link wrapper $wrapper msgbox timeline attachments assign_to shared tags comment_box print_preview " +
+    "_cancel _cancel_all _cancel_all_in_background _cancel_with_linked_docs _delete _delete_all _delete_all_in_background _delete_with_linked_docs " +
+    "_discard _linked_docs_list_html add_child add_custom_button add_fetch add_form_keyboard_shortcuts add_web_link amend_doc call can_create " +
+    "change_custom_button_type check_doctype_conflict check_reload cleanup_refresh clear_custom_buttons clear_table configure_breadcrumb_width " +
+    "copy_doc dirty disable_form disable_save discard email_doc enable_save execute_action fetch_permissions field_map focus_on_first_input " +
+    "get_active_tab get_active_tab_hash get_doc get_docfield get_docinfo get_field get_files get_formatted get_involved_users get_perm " +
+    "get_selected get_sum get_title handle_save_fail has_perm has_read_permission initialize_new_doc is_dirty is_form_builder is_new make_new " +
+    "mark_mask_fields_readonly navigate_records onload_post_render open_grid_row print_doc refresh refresh_field refresh_fields refresh_header " +
+    "reload_doc remove_custom_button rename_doc rename_notify render_form reset_currency_labels run_after_load_hook save save_or_update " +
+    "savecancel savesubmit savetrash scroll_to_element scroll_to_field set_active_tab set_currency_labels set_df_property set_footnote " +
+    "set_indicator_formatter set_intro set_link_field set_query set_read_only set_value setup setup_docinfo_change_listener setup_doctype_actions " +
+    "setup_file_drop setup_image_autocompletions_in_markdown setup_meta setup_notify_on_rename setup_std_layout share_doc show_conflict_message " +
+    "show_report_bug_link show_submission_queue_banner show_submit_message show_success_action show_web_link show_workflow_read_only_banner " +
+    "switch_doc toggle_display toggle_enable toggle_reqd trigger trigger_link_fields trigger_onload update_in_all_rows validate_and_save " +
+    "validate_form_action watch_model_updates"
+  ).split(" "),
+);
+
 export class FormController {
   meta: DocTypeMeta;
   metas: Record<string, DocTypeMeta>;
@@ -1040,8 +1068,10 @@ export class FormController {
       get(target, prop, receiver) {
         if (typeof prop === "symbol" || prop in target) return Reflect.get(target, prop, receiver);
         // Desk UI members we don't model (frm.msgbox.$wrapper.is(...), frm.timeline.refresh()) resolve to
-        // a chainable no-op instead of throwing
-        return NOOP;
+        // a chainable no-op instead of throwing. Anything else is the script's own state on the form and starts
+        // undefined, as in Desk: leave_control_panel.js sends `frm.advanced_filters || []`, and hrms
+        // render_employees_datatable builds its table only `if (!frm.employees_datatable)`.
+        return DESK_FORM_MEMBERS.has(prop) ? NOOP : undefined;
       },
     });
   }
