@@ -71,6 +71,14 @@ function isActive(pathname: string, href: string): boolean {
   return path === target || path.startsWith(target + "/");
 }
 
+/**
+ * A module's link to its own workspace is named "Home" in Desk's sidebar; highlighted, that reads as the desk's home
+ * page, so it carries the workspace's name instead (critique F35)
+ */
+function workspaceLink(item: NavLinkItem, section: NavSection): NavLinkItem {
+  return item.label === "Home" && section.href && item.href === section.href ? { ...item, label: section.label } : item;
+}
+
 const APP_TITLES: Record<string, string> = { frappe: "Framework", erpnext: "ERPNext" };
 
 /**
@@ -170,8 +178,10 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
 
   // Route decides first; an explicit pick from the switcher holds until the route says otherwise
   const routeModule = moduleForPath(sections, pathname, navigation.canonical);
+  // with nothing picked, the first business workspace (an app's module), not a framework one like Build (critique F40)
+  const firstBusiness = modules.find((m) => m.app && m.app !== "frappe" && (m.href || sectionLinks(m).length)) ?? modules[0];
   const active =
-    routeModule ?? sections.find((s) => s.id === picked) ?? modules[0] ?? sections[0];
+    routeModule ?? sections.find((s) => s.id === picked) ?? firstBusiness ?? sections[0];
 
   if (!active) return null;
 
@@ -232,7 +242,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
       <nav className="flex-1 overflow-y-auto px-2 pb-4">
         <div className="flex flex-col gap-px">
           {active.items.map((i) =>
-            i.type === "link" ? <SidebarLink key={i.href + i.label} item={i} /> : <SidebarGroup key={i.id} group={i} />,
+            i.type === "link" ? <SidebarLink key={i.href + i.label} item={workspaceLink(i, active)} /> : <SidebarGroup key={i.id} group={i} />,
           )}
         </div>
       </nav>
