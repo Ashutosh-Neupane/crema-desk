@@ -118,7 +118,6 @@ function LinkCard({ title, links }: { title: string; links: LinkRow[] }) {
               {href ? (
                 <Link href={href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
                   <span className={l.onboard ? "font-medium text-zinc-900 dark:text-zinc-100" : ""}>{l.label}</span>
-                  {l.link_type === "Report" && <span className="ml-auto text-[10px] uppercase tracking-wide text-zinc-500">report</span>}
                 </Link>
               ) : (
                 <span className="block px-2 py-1.5 text-[13px] text-zinc-500">{l.label}</span>
@@ -310,7 +309,7 @@ export default function WorkspaceView({ name }: { name: string }) {
         </span>
         <div>
           <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{ws.title || ws.label || ws.name}</h1>
-          {ws.module && <p className="text-xs text-zinc-500">{ws.module}</p>}
+          {ws.module && ws.module !== (ws.title || ws.label || ws.name) && <p className="text-xs text-zinc-500">{ws.module}</p>}
         </div>
         <Link href={`/desk/workspace/${enc(ws.name)}`} className="ml-auto rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
           Edit
