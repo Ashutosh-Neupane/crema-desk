@@ -251,9 +251,21 @@ export function useDocActions({
     }
   };
 
+  /** a new, unsaved document dropped: back to the list (critique F22); asks first when something was entered */
+  const discard = (force = false) => {
+    const c = ctlRef.current;
+    if (!force && c?.isDirty()) {
+      setConfirm("discard");
+      return;
+    }
+    setConfirm(null);
+    router.push(doctypeUrl(doctype));
+  };
+
   /** the confirmation dialog's Yes */
   const confirmed = (kind: ConfirmKind) => {
-    if (kind === "submit") {
+    if (kind === "discard") discard(true);
+    else if (kind === "submit") {
       setConfirm(null);
       void run("submit", "Submit");
     } else if (kind === "cancel") void cancel();
@@ -270,5 +282,5 @@ export function useDocActions({
     router.push(`${doctypeUrl(doctype)}/new`);
   };
 
-  return { busy, confirm, setConfirm, confirmed, missing, setMissing, run, navigate, openCopy, jumpOpen, setJumpOpen };
+  return { busy, confirm, setConfirm, confirmed, discard, missing, setMissing, run, navigate, openCopy, jumpOpen, setJumpOpen };
 }

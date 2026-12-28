@@ -21,6 +21,7 @@ import { parseDoctypeMeta } from "@/lib/crema-form/meta/parseDoctypeMeta";
 import { evalDependsOn } from "@/lib/crema-form/dependsOn";
 import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
 import { sysEnabled } from "@/lib/frappe/format";
+import { sanitizeHtml } from "@/lib/report/columns";
 
 /** Desk keeps these when read-only and empty (plus Table / Check / Heading, which Crema renders on their own) */
 const KEEP_WHEN_EMPTY = new Set(["Table", "Check", "Heading", "HTML", "Button", "Image", "Geolocation", "Attachment Gallery"]);
@@ -125,6 +126,11 @@ export default function FormBody({
           </label>
           {renderTable(df)}
           {errors[df.fieldname] && <span className="text-xs text-red-600">{errors[df.fieldname]}</span>}
+          {/* Desk's grid help-box: the table's description under it */}
+          {df.description && !errors[df.fieldname] && (
+            // react-doctor-disable-next-line dangerous-html-sink
+            <span className="text-xs text-zinc-500 dark:text-zinc-400 [&_a]:underline" dangerouslySetInnerHTML={{ __html: sanitizeHtml(String(df.description)) }} />
+          )}
         </div>
       );
     }

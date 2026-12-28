@@ -175,6 +175,7 @@ function DocFormView({
         buttons={snap.buttons}
         more={moreMenu}
         actions={mainActions}
+        onDiscard={isNewDoc(doc) ? () => actions.discard() : undefined}
       />
       {hasBottomBar && <DocFormBottomBar buttons={snap.buttons} actions={mainActions} />}
       {form.conflict && <ConflictBanner onReload={() => void load()} />}

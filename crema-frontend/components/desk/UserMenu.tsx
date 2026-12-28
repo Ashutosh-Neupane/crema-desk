@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ChevronDown, Globe, LayoutGrid, LogOut, Maximize2, RotateCcw, Settings2, User } from "lucide-react";
+import { ChevronDown, Globe, Keyboard, LayoutGrid, LogOut, Maximize2, RotateCcw, Settings2, User } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/shadcn/dropdown-menu";
 import SessionDefaultsDialog from "@/components/desk/SessionDefaultsDialog";
 import AboutDialog from "@/components/desk/AboutDialog";
@@ -78,6 +78,8 @@ export default function UserMenu({
   const visible = (rows?: NavbarItem[]) => (rows ?? []).filter((i) => !i.hidden && i.item_label && (!i.condition || !!rt?.evalExpr(i.condition, `navbar condition: ${i.item_label}`)));
   const siteRows = visible(shell?.navbar_settings?.settings_dropdown);
   const helpRows = visible(shell?.navbar_settings?.help_dropdown);
+  // the shortcut sheet is always under Help (critique F29); a site row that opens it already is used instead
+  const siteHasShortcuts = helpRows.some((i) => /show_shortcuts/.test(i.action ?? ""));
 
   const go = (route: string) => {
     if (/^https?:\/\//.test(route)) window.open(route, "_blank", "noopener");
@@ -135,17 +137,19 @@ export default function UserMenu({
               </DropdownMenuItem>
             ))}
           </div>
-          {helpRows.length > 0 && (
-            <>
-              <DropdownMenuSeparator />
-              <div className="px-3 pb-1 pt-2 text-xs font-semibold text-zinc-500">Help</div>
-              {helpRows.map((item) => (
-                <DropdownMenuItem key={objectKey(item)} onClick={() => run(item)}>
-                  {item.item_label}
-                </DropdownMenuItem>
-              ))}
-            </>
+          <DropdownMenuSeparator />
+          <div className="px-3 pb-1 pt-2 text-xs font-semibold text-zinc-500">Help</div>
+          {!siteHasShortcuts && (
+            <DropdownMenuItem onClick={close(onShortcuts)}>
+              <Keyboard className="h-4 w-4" /> Keyboard shortcuts
+              <kbd className="ml-auto rounded border border-zinc-200 px-1.5 font-sans text-xs text-zinc-500 dark:border-zinc-700">?</kbd>
+            </DropdownMenuItem>
           )}
+          {helpRows.map((item) => (
+            <DropdownMenuItem key={objectKey(item)} onClick={() => run(item)}>
+              {item.item_label}
+            </DropdownMenuItem>
+          ))}
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={close(onLogout)} className="text-red-600 focus:text-red-600">
             <LogOut className="h-4 w-4" /> Log out

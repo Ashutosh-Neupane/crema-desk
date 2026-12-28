@@ -72,7 +72,9 @@ await ask.waitFor({ timeout: 10000 });
 check(await page.getByRole("button", { name: "Open in Claude app" }).isDisabled(), "needs a question first");
 await ask.fill("Which orders are late?");
 check(await page.getByRole("button", { name: "Copy and open claude.ai" }).isEnabled(), "question typed: hand-off buttons ready");
-check(await page.getByText(/Claude (is connected|isn't connected)/).isVisible(), "connection status shown");
+const claudeStatus = page.locator("[role=status][data-state]").filter({ hasText: /Connected: Claude can read|Not connected: Claude can't read/ });
+await claudeStatus.waitFor({ timeout: 15000 }).catch(() => {});
+check(await claudeStatus.isVisible(), "connection status shown");
 await page.keyboard.press("Escape");
 
 step("⌘K: Ask Claude hands over what was typed");

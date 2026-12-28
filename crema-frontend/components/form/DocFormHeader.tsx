@@ -188,6 +188,7 @@ export function DocFormHeader({
   buttons,
   more,
   actions,
+  onDiscard,
 }: {
   title: string;
   /** set when the title is clickable to rename */
@@ -202,6 +203,8 @@ export function DocFormHeader({
   buttons: CustomButton[];
   more: MoreMenuProps;
   actions: MainActionsProps;
+  /** a new, unsaved document: drop it and go back to the list */
+  onDiscard?: () => void;
 }) {
   return (
     // sticks under the navbar so actions stay reachable on long forms
@@ -235,6 +238,11 @@ export function DocFormHeader({
           </Link>
         )}
         {saved && <MoreMenu {...more} />}
+        {onDiscard && (
+          <button type="button" onClick={onDiscard} className="rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
+            Discard
+          </button>
+        )}
         {!phone && <MainActions {...actions} />}
       </div>
     </div>

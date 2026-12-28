@@ -93,7 +93,7 @@ export function MissingFieldsDialog({ doctype, missing, onClose }: { doctype: st
   );
 }
 
-export type ConfirmKind = "submit" | "cancel" | "delete";
+export type ConfirmKind = "submit" | "cancel" | "delete" | "discard";
 
 const CONFIRM_TEXT: Record<ConfirmKind, { title: (n: string) => string; description: string; confirm: string; dismiss: string; danger: boolean }> = {
   submit: { title: (n) => `Permanently submit ${n}?`, description: "Submitted documents cannot be edited.", confirm: "Submit", dismiss: "Not now", danger: false },
@@ -105,6 +105,7 @@ const CONFIRM_TEXT: Record<ConfirmKind, { title: (n: string) => string; descript
     danger: true,
   },
   delete: { title: (n) => `Delete ${n}?`, description: "This cannot be undone.", confirm: "Delete", dismiss: "Keep it", danger: true },
+  discard: { title: () => "Discard this new document?", description: "What you entered hasn't been saved and will be lost.", confirm: "Discard", dismiss: "Keep editing", danger: true },
 };
 
 export function ConfirmDialog({ kind, name, onClose, onConfirm }: { kind: ConfirmKind | null; name: string; onClose: () => void; onConfirm: (kind: ConfirmKind) => void }) {
