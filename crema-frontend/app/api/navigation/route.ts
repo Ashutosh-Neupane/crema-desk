@@ -26,6 +26,7 @@ import {
   type NavLinkItem,
 } from "@/lib/navigation";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
+import { appsFromBoot } from "@/lib/navigation/apps";
 
 interface ModuleDef {
   name: string;
@@ -97,8 +98,9 @@ export async function GET() {
     // 4. Boot (apps + user)
     let appsSig: DeskNavigation["apps"] = [];
     try {
-      const boot = await assembleBootInfo(cookie);
-      if (boot) appsSig = boot.installed_apps ?? [];
+      // v16: the boot's app_data is what Desk's app switcher lists (logos, landing routes, the Framework app too)
+      if (deskBoot?.app_data?.length) appsSig = appsFromBoot(deskBoot.app_data, bootSections ?? []);
+      else appsSig = (await assembleBootInfo(cookie))?.installed_apps ?? [];
     } catch {
       // ignore
     }

@@ -21,6 +21,8 @@ import {
 } from "@/components/shadcn/dropdown-menu";
 import type { DeskNavigation, NavLinkItem, NavSection } from "@/lib/navigation";
 import { isCremaRoute } from "@/lib/navigation";
+import { moduleForPath, sectionLinks } from "@/lib/navigation/apps";
+import type { InstalledApp } from "@/lib/frappe/types";
 
 const ICONS = new Set<string>(iconNames);
 
@@ -68,22 +70,23 @@ function isActive(pathname: string, href: string): boolean {
   return path === target || path.startsWith(target + "/");
 }
 
-function links(section: NavSection): NavLinkItem[] {
-  return section.items.flatMap((i) => (i.type === "link" ? [i] : links(i)));
-}
-
-/** Module whose links best match the current path (longest href wins). */
-function moduleForPath(sections: NavSection[], pathname: string): NavSection | undefined {
-  let best: { s: NavSection; len: number } | undefined;
-  for (const s of sections) {
-    for (const l of [...links(s), ...(s.href ? [{ href: s.href } as NavLinkItem] : [])]) {
-      if (isActive(pathname, l.href) && (!best || l.href.length > best.len)) best = { s, len: l.href.length };
-    }
-  }
-  return best?.s;
-}
-
 const APP_TITLES: Record<string, string> = { frappe: "Framework", erpnext: "ERPNext" };
+
+/**
+ * The sidebar header's mark (ui/sidebar/sidebar_header.js get_header_logo): a docked app marks the module with its
+ * icon; a dock-less app (Helpdesk, Learning) has nothing else on screen naming it, so the header takes the app's logo.
+ */
+function HeaderMark({ section, app }: { section: NavSection; app?: InstalledApp }) {
+  if (app?.logo && !app.docked) {
+    // eslint-disable-next-line @next/next/no-img-element -- the app's own logo, served by the site
+    return <img src={app.logo} alt="" className="h-7 w-7 rounded-md object-contain" />;
+  }
+  return (
+    <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
+      <SidebarIcon name={section.icon} className="h-4 w-4" />
+    </span>
+  );
+}
 
 function SidebarLink({ item, nested }: { item: NavLinkItem; nested?: boolean }) {
   const pathname = usePathname();
@@ -115,7 +118,7 @@ function SidebarLink({ item, nested }: { item: NavLinkItem; nested?: boolean }) 
 
 function SidebarGroup({ group }: { group: NavSection }) {
   const pathname = usePathname();
-  const containsActive = links(group).some((l) => isActive(pathname, l.href));
+  const containsActive = sectionLinks(group).some((l) => isActive(pathname, l.href));
   const [open, setOpen] = useState(true);
   const expanded = open || containsActive;
   return (
@@ -153,6 +156,9 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
   const [picked, setPicked] = useState<string | null>(null);
 
   const modules = useMemo(() => sections.filter((s) => s.id.startsWith("module:")), [sections]);
+  const appByName = useMemo(() => new Map((navigation.apps ?? []).map((a) => [a.app_name, a])), [navigation.apps]);
+  // the app's own title from the boot (app_data.app_title), so "lms" reads "Learning"
+  const appTitle = (app: string) => appByName.get(app)?.app_title || APP_TITLES[app] || app;
   const tools = useMemo(() => sections.filter((s) => !s.id.startsWith("module:")), [sections]);
   const byApp = useMemo(() => {
     const groups = new Map<string, NavSection[]>();
@@ -173,7 +179,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
 
   const choose = (s: NavSection) => {
     setPicked(s.id);
-    const first = s.href ?? links(s)[0]?.href;
+    const first = s.href ?? sectionLinks(s)[0]?.href;
     if (first) router.push(first);
   };
 
@@ -183,13 +189,11 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
         <DropdownMenu>
           <DropdownMenuTrigger className="w-full">
             <span className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-zinc-200/60 dark:hover:bg-zinc-800">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
-                <SidebarIcon name={active.icon} className="h-4 w-4" />
-              </span>
+              <HeaderMark section={active} app={active.app ? appByName.get(active.app) : undefined} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{active.label}</span>
                 {active.app && (
-                  <span className="block truncate text-[11px] text-zinc-500">{APP_TITLES[active.app] ?? active.app}</span>
+                  <span className="block truncate text-[11px] text-zinc-500">{appTitle(active.app)}</span>
                 )}
               </span>
               <ChevronsUpDown className="h-4 w-4 text-zinc-500" />
@@ -200,7 +204,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
               <div key={app || gi}>
                 {gi > 0 && <DropdownMenuSeparator />}
                 <DropdownMenuLabel className="text-xs font-medium text-zinc-500">
-                  {APP_TITLES[app] ?? (app || "Modules")}
+                  {app ? appTitle(app) : "Modules"}
                 </DropdownMenuLabel>
                 {mods.map((m) => (
                   <DropdownMenuItem key={m.id} onClick={() => choose(m)} className="gap-2">
