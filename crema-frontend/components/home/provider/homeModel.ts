@@ -33,6 +33,16 @@ export function money(v: number | undefined, currency?: string, compact = true):
   return v ? formatMoney(v, currency, compact) : "";
 }
 
+/**
+ * One colour rule for the home (critique F38): red only for what is overdue (past its date: overdue, late, past the
+ * planned end, expired); anything else that wants attention is amber, whatever tone the app sent.
+ */
+const OVERDUE = /\b(overdue|late|past|expired)\b/i;
+export function cueTone(c: Pick<Cue, "tone" | "label">): string | undefined {
+  if (c.tone === "danger" && !OVERDUE.test(c.label)) return "warning";
+  return c.tone;
+}
+
 /** the modules the user works in most first */
 export function orderedGroups(data: HomeData): KpiGroup[] {
   const used = data.usage?.modules ?? {};

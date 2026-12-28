@@ -14,7 +14,7 @@ import { toastError } from "@/lib/frappe/errors";
 import { timeAgo } from "@/lib/list/format";
 import { deskCall } from "@/lib/frappe/form";
 import { applyWorkflowAction, type Approval, type Assigned, type Cue, type HomeData, type HomeEvent } from "./useProviderHome";
-import { cueHref, money, today } from "./homeModel";
+import { cueHref, cueTone, money, today } from "./homeModel";
 
 const CARD = "rounded-xl border border-[var(--outline-default)] bg-[var(--surface-raised)]";
 const GROUPS_SHOWN = 6;
@@ -167,7 +167,7 @@ function AssignedRow({ t }: { t: Assigned }) {
           <span className="block truncate text-sm text-[var(--ink-default)]">{(t.description || t.title || "To Do").replace(/<[^>]+>/g, "")}</span>
           {t.doctype && <span className="block truncate text-xs text-[var(--ink-muted)]">{t.doctype} · {t.title}</span>}
         </span>
-        {pill && <span className={`shrink-0 text-xs ${overdue || pill === "High" ? TONE.danger : "text-[var(--ink-muted)]"}`}>{pill}</span>}
+        {pill && <span className={`shrink-0 text-xs ${overdue ? TONE.danger : pill === "High" ? TONE.warning : "text-[var(--ink-muted)]"}`}>{pill}</span>}
       </Link>
     </li>
   );
@@ -193,7 +193,7 @@ function CueGroups({ cues, currency }: { cues: Cue[]; currency?: string }) {
                       <span className="block truncate text-sm text-[var(--ink-default)]">{c.label}</span>
                       {c.amount ? <span className="block text-xs text-[var(--ink-muted)]">{money(c.amount, currency)}</span> : null}
                     </span>
-                    <span className={`tabular text-base font-semibold ${TONE[c.tone ?? ""] ?? "text-[var(--ink-default)]"}`}>
+                    <span className={`tabular text-base font-semibold ${TONE[cueTone(c) ?? ""] ?? "text-[var(--ink-default)]"}`}>
                       {c.count}
                       {c.more ? "+" : ""}
                     </span>
