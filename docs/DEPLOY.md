@@ -26,7 +26,20 @@ URLs to Frappe. The config is [`deploy/nginx/crema.conf`](../deploy/nginx/crema.
   links that Claude's tools return are Crema links. Leave Crema AI Settings → Crema URL empty.
 - **Fewer hops.** Frappe's API, files, assets and realtime don't pass through Node.
 
-Without nginx (development, or Crema on its own host), nothing changes: Desk pages are framed from Crema's `/app` route.
+Without nginx (development, or Crema on its own host), Desk pages are framed from Crema's `/app` route.
+
+## Crema on its own host: Frappe's /desk opens Crema
+
+When Crema runs on another host than the site (for example `crema.example.com` in front of `erp.example.com`), set
+Crema AI Settings → Crema URL to Crema's address. With the crema app installed, a browser that opens the site's
+`/desk/…` (a bookmark, a link in an email or a notification, or an old `/app/…` link) is redirected to the same URL on
+Crema, which reads Desk's URLs as they are.
+
+- Classic Desk stays one click away: `/desk?classic=1` keeps this browser on Desk (a cookie), and `/desk?classic=0`
+  goes back to Crema.
+- Crema's own requests carry `X-Crema: 1` and are not redirected: reading the Desk boot, and serving Desk pages. On one
+  server, nginx adds the header on `/app`, and Crema URL stays empty because Crema already owns `/desk` there.
+- Only a GET of `/desk` or `/desk/…` is redirected. The API, files, the website and portal pages are not.
 
 ## Steps
 

@@ -12,7 +12,7 @@ that fail, then missing Desk features, then improvements on Desk.
 
 | # | Pull request | What it fixes or adds | Status |
 |---|---|---|---|
-| F1 | **Builders don't lose work** | Server messages from `frm.call` and `frappe.call` are shown, so Customize Form's refusals appear. Two new tabs get distinct field names; duplicating a field twice gives two distinct names. Undo in the print builder clears the selection, so Delete can't remove another field. Standard print formats are read only. | in review |
+| F1 | **Builders don't lose work** | Server messages from `frm.call` and `frappe.call` are shown, so Customize Form's refusals appear. Two new tabs get distinct field names; duplicating a field twice gives two distinct names. Undo in the print builder clears the selection, so Delete can't remove another field. Standard print formats are read only. | done (#86) |
 | F2 | **Screens that fail** | Script-set Select options show as choices, not one string (Dashboard Chart, Calendar View, Web Form). `frm.layout.message` for the Workflow form. A 403 shows "Not permitted" instead of the login page. `/desk/dashboard-settings` (500) and `/desk/module-onboarding`. | next |
 | F3 | **Workflow builder** | Save sends `workflow_name`. Loading a workflow reads it, not a template, with the filter encoded once. `/desk/workflow-builder/<name>` opens. The BFF passes the server's error through. | |
 | F4 | **Print and reports** | The print view uses the document's letter head and language. Report charts get array rows from `get_chart_data`. Fonts load in the builder preview. | |
