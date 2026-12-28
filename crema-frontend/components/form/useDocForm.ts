@@ -117,9 +117,18 @@ export function useDocForm(doctype: string, name: string | undefined, metas: Met
     ctlRef.current = c;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time controller creation once inputs are ready
     setCtl(c);
-    const routeOptions = routeOptionsOf(metas.meta);
-    void c.runLoadEvents(true).then(() => applyRouteOptions(c, routeOptions));
   }, [metas, ctx, helpers, loaded, isNew, prefill, router]);
+
+  // Desk form.js render_form: the layout is drawn (refresh_fields) before setup / onload / refresh run, so a handler
+  // can reach the form's DOM (shift_assignment_tool.js: [data-fieldname="select_rows_section"] .section-head).
+  // This effect runs after the commit that first renders the controller's form.
+  useEffect(() => {
+    if (!ctl || !metas) return;
+    const routeOptions = routeOptionsOf(metas.meta);
+    void ctl.runLoadEvents(true).then(() => applyRouteOptions(ctl, routeOptions));
+    // once per controller: metas is the same object for its lifetime
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ctl]);
 
   // Later reloads (Reload / after cancel) feed the same controller
   useEffect(() => {
