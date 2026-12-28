@@ -17,6 +17,7 @@ import type { DocTypeMeta, DocField } from "@/lib/frappe/types";
 import { MultiSelectDialog } from "./multiSelect";
 import { makeLenientJQuery } from "./jquery";
 import { makeMicrotemplate } from "./microtemplate";
+import { DataTable } from "./dataTable";
 import { deskRouteToUrl, deskSlug } from "@/lib/navigation/deskRoute";
 import { DeskDialog, confirm as deskConfirm, prompt as deskPrompt } from "./dialogs";
 import * as fmt from "@/lib/frappe/format";
@@ -291,6 +292,8 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
     query_reports: {} as Record<string, Record<string, unknown>>,
     views: {} as Record<string, unknown>,
     flags: {} as Record<string, unknown>,
+    // frappe-datatable (Desk: frappe/ui/datatable.js): HR tools pick employees with it
+    DataTable,
     // formatters.js: apps register link titles here (erpnext utils.js: Item → "code: item_name"); reports apply them
     form: { link_formatters: {} as Record<string, (value: unknown, doc: unknown, df: unknown) => unknown> },
     ui: {
