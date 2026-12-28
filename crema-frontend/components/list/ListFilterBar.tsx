@@ -88,6 +88,8 @@ function StandardFilter({
       <div className="w-40">
         <DatePicker
           compact
+          outlined
+          placeholder={label}
           value={value || null}
           onChange={(v) => onChange(v ?? "")}
           ariaLabel={label}
@@ -120,6 +122,10 @@ export function SortControl({
 }) {
   return (
     <div className="flex items-center gap-1">
+      {/* the word says what the bare field name ("ID", "Last Updated On") in the select is for */}
+      <span aria-hidden="true" className="text-xs text-zinc-500">
+        Sort
+      </span>
       <select
         value={sort.field}
         onChange={(e) => setSort({ field: e.target.value, order: sort.order })}
@@ -136,6 +142,7 @@ export function SortControl({
         type="button"
         onClick={() => setSort({ field: sort.field, order: sort.order === "asc" ? "desc" : "asc" })}
         aria-label={sort.order === "asc" ? "Ascending" : "Descending"}
+        title={sort.order === "asc" ? "Ascending: click to sort descending" : "Descending: click to sort ascending"}
         className="rounded-md border border-zinc-200 p-1.5 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
       >
         {sort.order === "asc" ? (

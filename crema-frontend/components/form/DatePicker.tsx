@@ -20,6 +20,8 @@ export default function DatePicker({
   disabled,
   error,
   compact,
+  outlined,
+  placeholder,
   ariaLabel,
 }: {
   id?: string;
@@ -28,6 +30,10 @@ export default function DatePicker({
   disabled?: boolean;
   error?: boolean;
   compact?: boolean;
+  /** compact but with the outline of the controls next to it (a list's filter bar); bare compact is for grid cells */
+  outlined?: boolean;
+  /** shown while empty; defaults to the date format */
+  placeholder?: string;
   ariaLabel?: string;
 }) {
   const { data: ctx } = useDeskContext();
@@ -59,7 +65,7 @@ export default function DatePicker({
         id={id}
         value={shown}
         disabled={disabled}
-        placeholder={fmt}
+        placeholder={placeholder ?? fmt}
         aria-label={ariaLabel}
         onFocus={() => !disabled && setOpen(true)}
         onChange={(e) => setText(e.target.value)}
@@ -70,7 +76,7 @@ export default function DatePicker({
             setOpen(false);
           }
         }}
-        className={pickerInputClass({ compact, error, disabled })}
+        className={pickerInputClass({ compact, outlined, error, disabled })}
       />
       <CalendarDays className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
       {open && !disabled && typeof document !== "undefined" && createPortal(

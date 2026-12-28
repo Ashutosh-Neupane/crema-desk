@@ -50,7 +50,8 @@ await shot("listrowextras", false);
 
 step("opening Alpha marks it seen");
 await row("Alpha").getByRole("link", { name: "Alpha", exact: true }).click();
-await page.getByRole("textbox", { name: /^Title/ }).waitFor({ timeout: 60000 });
+// the form is open once its sidebar is (Title itself is hidden after save: autoname field:title, Desk cleanup_refresh)
+await page.getByRole("complementary", { name: "Document sidebar" }).waitFor({ timeout: 60000 });
 await openList();
 await page.waitForTimeout(800);
 check((await row("Alpha").getByRole("link", { name: "Alpha", exact: true }).getAttribute("data-unread")) === null, "Alpha no longer bold");

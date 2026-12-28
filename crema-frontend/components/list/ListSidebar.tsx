@@ -191,6 +191,7 @@ function Customize({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         aria-label="Customize sidebar filters"
+        title="Choose the sidebar filters"
         className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
       >
         <Settings2 className="h-3.5 w-3.5" />
