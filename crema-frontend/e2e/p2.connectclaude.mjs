@@ -62,12 +62,10 @@ check(codes.some((c) => c.includes('"mcp-remote"')), "Claude Desktop config");
 await shot("p2_connectclaude_local", false);
 await t.axeCheck("connect claude local", "main");
 
-step("✦ chat button at the bottom right: Ask in Claude");
-const chatBtn = page.getByRole("button", { name: "Ask in Claude" });
-check((await page.locator("header").getByRole("button", { name: "Ask in Claude" }).count()) === 0, "not in the header");
-const vp = page.viewportSize();
-const at = await chatBtn.boundingBox();
-check(!!at && !!vp && at.x + at.width > vp.width - 64 && at.y + at.height > vp.height - 64, "floats at the bottom right");
+step("Claude button in the top bar: Ask in Claude");
+const chatBtn = page.locator("header").getByRole("button", { name: "Ask in Claude" });
+check((await chatBtn.count()) === 1, "in the header, next to search");
+check((await page.locator(".crema-fab").count()) === 0, "no floating button over the page");
 await chatBtn.click();
 const ask = page.getByLabel("Ask in Claude", { exact: true }).last();
 await ask.waitFor({ timeout: 10000 });
@@ -75,6 +73,18 @@ check(await page.getByRole("button", { name: "Open in Claude app" }).isDisabled(
 await ask.fill("Which orders are late?");
 check(await page.getByRole("button", { name: "Copy and open claude.ai" }).isEnabled(), "question typed: hand-off buttons ready");
 check(await page.getByText(/Claude (is connected|isn't connected)/).isVisible(), "connection status shown");
+await page.keyboard.press("Escape");
+
+step("⌘K: Ask Claude hands over what was typed");
+await page.keyboard.press(process.platform === "darwin" ? "Meta+k" : "Control+k");
+const palette = page.getByPlaceholder(/Search for anything/i);
+await palette.waitFor({ timeout: 10000 });
+await palette.fill("Which invoices are overdue?");
+const item = page.getByRole("option", { name: /Ask Claude: “Which invoices are overdue\?”/ });
+await item.waitFor({ timeout: 10000 });
+await item.click();
+await ask.waitFor({ timeout: 10000 });
+check((await ask.inputValue()) === "Which invoices are overdue?", "the question is filled in");
 await page.keyboard.press("Escape");
 
 step("My settings lists connected apps");
