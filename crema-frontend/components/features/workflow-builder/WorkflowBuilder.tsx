@@ -156,7 +156,7 @@ export function WorkflowBuilder({ doctype, initialConfig, onSave }: WorkflowBuil
             onChange={(e) => setConfig((prev) => ({ ...prev, name: e.target.value }))}
             className="w-64 text-sm font-medium"
           />
-          <span className="text-xs text-zinc-500">{doctype}</span>
+          <span className="text-xs text-ink-muted">{doctype}</span>
         </div>
         <div className="flex items-center gap-2">
           <label className="flex items-center gap-2 text-sm">
@@ -208,7 +208,7 @@ function StatesCard({ states, onAdd, onEdit, onRemove }: { states: WorkflowState
   return (
         <Card className="p-4">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">States</h3>
+            <h3 className="text-sm font-medium text-ink">States</h3>
             <Button variant="outline" size="sm" onClick={onAdd}>
               <Plus className="h-3 w-3 mr-1" />
               Add State
@@ -218,7 +218,7 @@ function StatesCard({ states, onAdd, onEdit, onRemove }: { states: WorkflowState
             {states.map((state) => (
               <div
                 key={state.name}
-                className="flex items-center justify-between rounded-lg border border-zinc-200 p-3 dark:border-zinc-700"
+                className="flex items-center justify-between rounded-lg border border-outline-strong p-3"
               >
                 <div className="flex items-center gap-3">
                   <div
@@ -226,8 +226,8 @@ function StatesCard({ states, onAdd, onEdit, onRemove }: { states: WorkflowState
                     style={{ backgroundColor: state.color }}
                   />
                   <div>
-                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{state.title}</p>
-                    <p className="text-xs text-zinc-500">{state.name}</p>
+                    <p className="text-sm font-medium text-ink">{state.title}</p>
+                    <p className="text-xs text-ink-muted">{state.name}</p>
                   </div>
                   <div className="flex gap-1 ml-2">
                     {state.isInitial && (
@@ -263,7 +263,7 @@ function StatesCard({ states, onAdd, onEdit, onRemove }: { states: WorkflowState
               </div>
             ))}
             {states.length === 0 && (
-              <p className="text-sm text-zinc-500 text-center py-4">No states defined</p>
+              <p className="text-sm text-ink-muted text-center py-4">No states defined</p>
             )}
           </div>
         </Card>
@@ -274,7 +274,7 @@ function TransitionsCard({ transitions, onAdd, onRemove }: { transitions: Workfl
   return (
         <Card className="p-4">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">Transitions</h3>
+            <h3 className="text-sm font-medium text-ink">Transitions</h3>
             <Button variant="outline" size="sm" onClick={onAdd}>
               <Plus className="h-3 w-3 mr-1" />
               Add Transition
@@ -284,12 +284,12 @@ function TransitionsCard({ transitions, onAdd, onRemove }: { transitions: Workfl
             {transitions.map((trans) => (
               <div
                 key={trans.name}
-                className="flex items-center justify-between rounded-lg border border-zinc-200 p-3 dark:border-zinc-700"
+                className="flex items-center justify-between rounded-lg border border-outline-strong p-3"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{trans.action}</span>
-                  <ArrowRight className="h-3 w-3 text-zinc-500" />
-                  <span className="text-xs text-zinc-500">{trans.fromState} → {trans.toState}</span>
+                  <span className="text-sm font-medium text-ink">{trans.action}</span>
+                  <ArrowRight className="h-3 w-3 text-ink-muted" />
+                  <span className="text-xs text-ink-muted">{trans.fromState} → {trans.toState}</span>
                 </div>
                 <Button
                   variant="ghost"
@@ -302,7 +302,7 @@ function TransitionsCard({ transitions, onAdd, onRemove }: { transitions: Workfl
               </div>
             ))}
             {transitions.length === 0 && (
-              <p className="text-sm text-zinc-500 text-center py-4">No transitions defined</p>
+              <p className="text-sm text-ink-muted text-center py-4">No transitions defined</p>
             )}
           </div>
         </Card>
@@ -312,7 +312,7 @@ function TransitionsCard({ transitions, onAdd, onRemove }: { transitions: Workfl
 function WorkflowDiagram({ states }: { states: WorkflowState[] }) {
   return (
       <Card className="p-6">
-        <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-4">Workflow Diagram</h3>
+        <h3 className="text-sm font-medium text-ink mb-4">Workflow Diagram</h3>
         <div className="flex items-center justify-center gap-2 flex-wrap">
           {states.map((state, i) => (
             <div key={state.name} className="flex items-center gap-2">
@@ -327,13 +327,13 @@ function WorkflowDiagram({ states }: { states: WorkflowState[] }) {
                 {state.isFinal && <span className="text-[10px] text-green-500">END</span>}
               </div>
               {i < states.length - 1 && (
-                <ArrowRight className="h-5 w-5 text-zinc-500" />
+                <ArrowRight className="h-5 w-5 text-ink-muted" />
               )}
             </div>
           ))}
         </div>
         {states.length === 0 && (
-          <p className="text-sm text-zinc-500 text-center">Add states to see the workflow diagram</p>
+          <p className="text-sm text-ink-muted text-center">Add states to see the workflow diagram</p>
         )}
       </Card>
   );
@@ -385,7 +385,7 @@ function StateDialog({
                 type="color"
                 value={state?.color ?? "#3b82f6"}
                 onChange={(e) => setState((prev) => prev ? { ...prev, color: e.target.value } : null)}
-                className="mt-1 h-10 w-full rounded-lg border border-zinc-300 p-1 dark:border-zinc-700"
+                className="mt-1 h-10 w-full rounded-lg border border-outline-strong p-1"
               />
             </div>
             <div className="flex gap-4">
@@ -454,7 +454,7 @@ function TransitionDialog({
                 <select aria-label="From state"
                   value={transition?.fromState ?? ""}
                   onChange={(e) => setTransition((prev) => prev ? { ...prev, fromState: e.target.value } : null)}
-                  className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800"
+                  className="mt-1 w-full rounded-lg border border-outline-strong px-3 py-2 text-sm dark:bg-zinc-800"
                 >
                   {states.map((s) => (
                     <option key={s.name} value={s.name}>{s.title}</option>
@@ -466,7 +466,7 @@ function TransitionDialog({
                 <select aria-label="To state"
                   value={transition?.toState ?? ""}
                   onChange={(e) => setTransition((prev) => prev ? { ...prev, toState: e.target.value } : null)}
-                  className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800"
+                  className="mt-1 w-full rounded-lg border border-outline-strong px-3 py-2 text-sm dark:bg-zinc-800"
                 >
                   {states.map((s) => (
                     <option key={s.name} value={s.name}>{s.title}</option>

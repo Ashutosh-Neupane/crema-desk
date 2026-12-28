@@ -29,7 +29,7 @@ type PatchField = (patch: Partial<PFField>) => void;
 function Row({ label, children, htmlFor }: { label: string; children: ReactNode; htmlFor?: string }) {
   return (
     <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2">
-      <label htmlFor={htmlFor} className="text-xs text-zinc-500">{label}</label>
+      <label htmlFor={htmlFor} className="text-xs text-ink-muted">{label}</label>
       {children}
     </div>
   );
@@ -37,8 +37,8 @@ function Row({ label, children, htmlFor }: { label: string; children: ReactNode;
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-2 border-b border-zinc-100 px-4 py-3 dark:border-zinc-800">
-      <h3 className="text-xs font-semibold text-zinc-500">{title}</h3>
+    <section className="space-y-2 border-b border-outline px-4 py-3">
+      <h3 className="text-xs font-semibold text-ink-muted">{title}</h3>
       {children}
     </section>
   );
@@ -49,11 +49,11 @@ function TableColumnRow({ c, i, count, onWidth, onMove, onRemove }: { c: TableCo
   const name = c.label || c.fieldname;
   return (
     <li className="flex items-center gap-1">
-      <span className="min-w-0 flex-1 truncate text-sm text-zinc-800 dark:text-zinc-200" title={c.fieldname}>{name}</span>
+      <span className="min-w-0 flex-1 truncate text-sm text-ink" title={c.fieldname}>{name}</span>
       <input type="number" min={1} max={100} aria-label={`Width of ${name}`} title="Width (% of the table)" className={`${input} w-12 px-1 text-center`} value={String(c.width ?? "")} onChange={(e) => onWidth(Number(e.target.value) || undefined)} />
-      <button type="button" aria-label={`Move ${name} up`} disabled={i === 0} onClick={() => onMove(-1)} className="rounded p-0.5 text-zinc-500 hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowUp className="h-3.5 w-3.5" /></button>
-      <button type="button" aria-label={`Move ${name} down`} disabled={i === count - 1} onClick={() => onMove(1)} className="rounded p-0.5 text-zinc-500 hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowDown className="h-3.5 w-3.5" /></button>
-      <button type="button" aria-label={`Remove column ${name}`} onClick={onRemove} className="rounded p-0.5 text-zinc-500 hover:text-red-600"><X className="h-3.5 w-3.5" /></button>
+      <button type="button" aria-label={`Move ${name} up`} disabled={i === 0} onClick={() => onMove(-1)} className="rounded p-0.5 text-ink-muted hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowUp className="h-3.5 w-3.5" /></button>
+      <button type="button" aria-label={`Move ${name} down`} disabled={i === count - 1} onClick={() => onMove(1)} className="rounded p-0.5 text-ink-muted hover:text-zinc-800 disabled:opacity-30 dark:hover:text-zinc-100"><ArrowDown className="h-3.5 w-3.5" /></button>
+      <button type="button" aria-label={`Remove column ${name}`} onClick={onRemove} className="rounded p-0.5 text-ink-muted hover:text-red-600"><X className="h-3.5 w-3.5" /></button>
     </li>
   );
 }
@@ -148,7 +148,7 @@ function HtmlSettings({ f, patch, meta }: { f: PFField; patch: PatchField; meta:
   return (
     <Group title="HTML / Jinja">
       <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 text-xs text-zinc-500">Use <code>{"{{ doc.fieldname }}"}</code> for values.</p>
+        <p className="min-w-0 flex-1 text-xs text-ink-muted">Use <code>{"{{ doc.fieldname }}"}</code> for values.</p>
         <CodeStudio mode="html" title="Custom HTML" value={String(f.html ?? "")} meta={meta} onApply={(html) => patch({ html })} />
       </div>
       <CodeField field={HTML_FIELD} value={String(f.html ?? "")} onChange={(v) => patch({ html: String(v ?? "") })} />
@@ -226,7 +226,7 @@ function SectionInspector({ s, sec, setLayout, readOnly, onRemove }: { s: Sectio
   return (
     <>
       <Group title={body ? "Section" : `${s === "header" ? "Header" : "Footer"} zone`}>
-        {!body && <p className="text-xs text-zinc-500">Fields here repeat on every page.</p>}
+        {!body && <p className="text-xs text-ink-muted">Fields here repeat on every page.</p>}
         <Row label="Title" htmlFor="pfb-stitle"><input id="pfb-stitle" className={input} value={String(sec.label ?? "")} onChange={(e) => patch({ label: e.target.value })} placeholder="No title" /></Row>
         {!!sec.label && (
           <Row label="Show title" htmlFor="pfb-sshow"><input id="pfb-sshow" type="checkbox" className={checkbox} checked={sec.show_label !== "hide"} onChange={(e) => patch({ show_label: e.target.checked ? "show" : "hide" })} /></Row>
@@ -255,10 +255,10 @@ function PageInspector({ settings, setSetting }: { settings: Record<string, unkn
       <Group title="Page">
         <Row label="Font size" htmlFor="pfb-pfs"><input id="pfb-pfs" type="number" min={6} max={32} className={input} value={String(settings.font_size ?? 14)} onChange={(e) => setSetting("font_size", Number(e.target.value) || 14)} /></Row>
         <div className="space-y-1">
-          <span className="text-xs text-zinc-500">Margins (mm)</span>
+          <span className="text-xs text-ink-muted">Margins (mm)</span>
           <div className="grid grid-cols-4 gap-1.5">
             {MARGINS.map((k) => (
-              <label key={k} className="text-center text-[10px] capitalize text-zinc-500">
+              <label key={k} className="text-center text-[10px] capitalize text-ink-muted">
                 <input type="number" min={0} max={50} aria-label={k.replace("margin_", "Margin ")} className={`${input} mb-0.5 px-1 text-center`} value={String(settings[k] ?? 15)} onChange={(e) => setSetting(k, Number(e.target.value) || 0)} />
                 {k.replace("margin_", "")}
               </label>
@@ -278,8 +278,8 @@ function PageInspector({ settings, setSetting }: { settings: Record<string, unkn
         </Row>
       </Group>
       <Group title="Colours">
-        <Row label="Labels" htmlFor="pfb-lc"><input id="pfb-lc" type="color" className="h-8 w-16 rounded border border-zinc-200 dark:border-zinc-700" value={String(settings.label_color || "#6b7280")} onChange={(e) => setSetting("label_color", e.target.value)} /></Row>
-        <Row label="Values" htmlFor="pfb-vc"><input id="pfb-vc" type="color" className="h-8 w-16 rounded border border-zinc-200 dark:border-zinc-700" value={String(settings.value_color || "#111827")} onChange={(e) => setSetting("value_color", e.target.value)} /></Row>
+        <Row label="Labels" htmlFor="pfb-lc"><input id="pfb-lc" type="color" className="h-8 w-16 rounded border border-outline-strong" value={String(settings.label_color || "#6b7280")} onChange={(e) => setSetting("label_color", e.target.value)} /></Row>
+        <Row label="Values" htmlFor="pfb-vc"><input id="pfb-vc" type="color" className="h-8 w-16 rounded border border-outline-strong" value={String(settings.value_color || "#111827")} onChange={(e) => setSetting("value_color", e.target.value)} /></Row>
       </Group>
       <Group title="Custom CSS">
         <div className="flex justify-end">
@@ -287,7 +287,7 @@ function PageInspector({ settings, setSetting }: { settings: Record<string, unkn
         </div>
         <CodeField field={CSS_FIELD} value={String(settings.css ?? "")} onChange={(v) => setSetting("css", String(v ?? ""))} />
       </Group>
-      <p className="px-4 py-3 text-xs text-zinc-500">Click a section or field on the page to change it. Delete removes the selection, ⌘D duplicates a field, ⌘Z undoes.</p>
+      <p className="px-4 py-3 text-xs text-ink-muted">Click a section or field on the page to change it. Delete removes the selection, ⌘D duplicates a field, ⌘Z undoes.</p>
     </>
   );
 }

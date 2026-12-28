@@ -15,7 +15,7 @@ const SECTION_BLOCKS = [
   { key: "section", label: "Section", desc: "A new area for fields", pageBreak: false },
   { key: "page_break", label: "Page break", desc: "Start a new page", pageBreak: true },
 ];
-const blockClass = "w-full rounded-md border border-zinc-200 px-2.5 py-2 text-left hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800";
+const blockClass = "w-full rounded-md border border-outline-strong px-2.5 py-2 text-left hover:border-zinc-300 hover:bg-surface-hover";
 
 interface Props {
   meta: DocTypeMeta | null;
@@ -29,8 +29,8 @@ function BlockButton({ label, desc, disabled, onClick }: { label: string; desc: 
   return (
     <li>
       <button type="button" disabled={disabled} onClick={onClick} className={blockClass}>
-        <span className="block text-sm font-medium text-zinc-800 dark:text-zinc-200">{label}</span>
-        <span className="block text-xs text-zinc-500">{desc}</span>
+        <span className="block text-sm font-medium text-ink">{label}</span>
+        <span className="block text-xs text-ink-muted">{desc}</span>
       </button>
     </li>
   );
@@ -42,23 +42,23 @@ function FieldList({ meta, used, readOnly, onAdd }: Omit<Props, "onAddSection">)
   return (
     <>
       <div className="relative px-3 py-2">
-        <Search className="pointer-events-none absolute left-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+        <Search className="pointer-events-none absolute left-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search fields" aria-label="Search fields" className={`${input} pl-7`} />
       </div>
       <ul className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-3" aria-busy={!meta}>
-        {!meta && <li className="px-2 py-1.5 text-xs text-zinc-500">Loading fields…</li>}
+        {!meta && <li className="px-2 py-1.5 text-xs text-ink-muted">Loading fields…</li>}
         <li>
-          <button type="button" onClick={() => onAdd(ID_FIELD)} className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
-            <span className="truncate text-zinc-800 dark:text-zinc-200">ID (name)</span><span className="text-[11px] text-zinc-500">Data</span>
+          <button type="button" onClick={() => onAdd(ID_FIELD)} className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm hover:bg-surface-hover">
+            <span className="truncate text-ink">ID (name)</span><span className="text-[11px] text-ink-muted">Data</span>
           </button>
         </li>
         {fields.map((f) => {
           const inLayout = used.has(f.fieldname);
           return (
             <li key={f.fieldname}>
-              <button type="button" disabled={readOnly} onClick={() => onAdd(f)} title={inLayout ? "Already in the layout — adds another copy" : "Add after the selection"} className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-zinc-100 disabled:opacity-50 dark:hover:bg-zinc-800">
+              <button type="button" disabled={readOnly} onClick={() => onAdd(f)} title={inLayout ? "Already in the layout — adds another copy" : "Add after the selection"} className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-surface-hover disabled:opacity-50">
                 <span className={`truncate ${inLayout ? "text-zinc-500" : "text-zinc-800 dark:text-zinc-200"}`}>{f.label || f.fieldname}</span>
-                <span className="shrink-0 text-[11px] text-zinc-500">{f.fieldtype}</span>
+                <span className="shrink-0 text-[11px] text-ink-muted">{f.fieldtype}</span>
               </button>
             </li>
           );
@@ -72,8 +72,8 @@ export default function FieldsPanel(props: Props) {
   const [tab, setTab] = useState<"fields" | "blocks">("fields");
   const { readOnly, onAdd, onAddSection } = props;
   return (
-    <aside aria-label="Fields and blocks" className="hidden min-h-0 flex-col border-r border-zinc-200 md:flex dark:border-zinc-800">
-      <div role="tablist" className="flex gap-1 border-b border-zinc-200 px-3 pt-2 dark:border-zinc-800">
+    <aside aria-label="Fields and blocks" className="hidden min-h-0 flex-col border-r border-outline md:flex">
+      <div role="tablist" className="flex gap-1 border-b border-outline px-3 pt-2">
         {(["fields", "blocks"] as const).map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`-mb-px border-b-2 px-2 pb-1.5 text-sm capitalize ${tab === t ? "border-zinc-900 font-medium text-zinc-900 dark:border-zinc-100 dark:text-zinc-100" : "border-transparent text-zinc-500"}`}>{t}</button>
         ))}

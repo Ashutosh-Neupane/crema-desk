@@ -26,7 +26,7 @@ interface OptionsProps {
 
 export function PreviewOptions({ doctype, records, sampleName, letterHeads, prefs, setPref, paper, canPdf, pdfBusy, onPdf }: OptionsProps) {
   return (
-    <div role="toolbar" aria-label="Preview options" className="mx-auto mb-3 flex w-full flex-wrap items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400" style={{ maxWidth: `max(${paper.width}mm, 36rem)` }}>
+    <div role="toolbar" aria-label="Preview options" className="mx-auto mb-3 flex w-full flex-wrap items-center gap-2 text-xs text-ink-muted" style={{ maxWidth: `max(${paper.width}mm, 36rem)` }}>
       <label className="flex items-center gap-1">
         Sample
         <select aria-label="Sample record" className={`${input} h-7 w-auto max-w-[13rem] text-xs`} value={sampleName ?? ""} onChange={(e) => setPref({ record: e.target.value })} disabled={!records.length}>
@@ -65,11 +65,11 @@ interface ViewProps {
 }
 
 function PreviewBody({ doctype, submittable, sample, paper, html, busy }: ViewProps) {
-  if (!sample) return <p className="rounded-lg bg-white p-6 text-sm text-zinc-500 shadow">No {doctype} to preview with yet{submittable ? " (only submitted documents print)" : ""}.</p>;
-  if (busy && !html) return <div className="flex h-64 items-center justify-center rounded-lg bg-white shadow"><Loader2 className="h-5 w-5 animate-spin text-zinc-500" aria-label="Rendering preview" /></div>;
+  if (!sample) return <p className="rounded-lg bg-white p-6 text-sm text-ink-muted shadow">No {doctype} to preview with yet{submittable ? " (only submitted documents print)" : ""}.</p>;
+  if (busy && !html) return <div className="flex h-64 items-center justify-center rounded-lg bg-white shadow"><Loader2 className="h-5 w-5 animate-spin text-ink-muted" aria-label="Rendering preview" /></div>;
   return (
     <>
-      <p className="mb-2 text-xs text-zinc-500">Rendered by the server with this draft, using {doctype} {String(sample.name)}.{busy ? " Updating…" : ""}</p>
+      <p className="mb-2 text-xs text-ink-muted">Rendered by the server with this draft, using {doctype} {String(sample.name)}.{busy ? " Updating…" : ""}</p>
       <iframe title="Print preview" srcDoc={html ?? ""} sandbox="allow-scripts" className="w-full rounded-sm" style={{ height: `calc(${paper.height}mm + 4rem)` }} />
     </>
   );

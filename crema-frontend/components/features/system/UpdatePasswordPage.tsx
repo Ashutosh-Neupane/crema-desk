@@ -87,7 +87,7 @@ export function UpdatePasswordPage() {
           <div className="space-y-2">
             <Label htmlFor="old-password">Current Password</Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
               <Input
                 id="old-password"
                 type="password"
@@ -104,7 +104,7 @@ export function UpdatePasswordPage() {
           <div className="space-y-2">
             <Label htmlFor="new-password">New Password</Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
               <Input
                 id="new-password"
                 type="password"
@@ -121,7 +121,7 @@ export function UpdatePasswordPage() {
           <div className="space-y-2">
             <Label htmlFor="confirm-password">Confirm New Password</Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
               <Input
                 id="confirm-password"
                 type="password"
@@ -135,7 +135,7 @@ export function UpdatePasswordPage() {
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <label className="flex items-center gap-2 text-sm text-ink-muted">
             <input
               type="checkbox"
               checked={logoutAll}

@@ -153,7 +153,7 @@ export function ReportQueryBuilder() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Reports</h1>
+        <h1 className="text-2xl font-semibold text-ink">Reports</h1>
       </div>
 
       <Card className="p-4">
@@ -203,8 +203,8 @@ export function ReportQueryBuilder() {
 
       {reportData && (
         <Card className="overflow-hidden">
-          <div className="border-b border-zinc-200 px-4 py-3 dark:border-zinc-700">
-            <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+          <div className="border-b border-outline-strong px-4 py-3">
+            <h3 className="text-sm font-medium text-ink">
               {selectedReport}
             </h3>
           </div>
@@ -212,8 +212,8 @@ export function ReportQueryBuilder() {
           <ResultsTable columns={shownColumns} rows={rows} />
 
           {reportData.chart && (
-            <div className="border-t border-zinc-200 p-4 dark:border-zinc-700">
-              <div className="flex items-center gap-2 text-sm text-zinc-500">
+            <div className="border-t border-outline-strong p-4">
+              <div className="flex items-center gap-2 text-sm text-ink-muted">
                 <BarChart3 className="h-4 w-4" />
                 Chart data available (render with recharts)
               </div>
@@ -306,7 +306,7 @@ function FilterList({
         </Button>
       </div>
       {filters.length === 0 ? (
-        <p className="text-sm text-zinc-500">No filters applied.</p>
+        <p className="text-sm text-ink-muted">No filters applied.</p>
       ) : (
         <div className="space-y-2">
           {filters.map((filter) => (
@@ -330,7 +330,7 @@ function ColumnPicker({ columns, selected, onToggle }: { columns: ReportColumn[]
             className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
               selected.has(col.fieldname)
                 ? "border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700 dark:bg-blue-900/20 dark:text-blue-400"
-                : "border-zinc-200 hover:border-zinc-300 dark:border-zinc-700"
+                : "border-outline-strong hover:border-zinc-300"
             }`}
           >
             {col.label || col.fieldname}
@@ -350,9 +350,9 @@ function ResultsTable({ columns, rows }: { columns: ReportColumn[]; rows: Array<
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+          <tr className="border-b border-outline-strong bg-surface-base">
             {columns.map((col) => (
-              <th key={col.fieldname} className="px-4 py-2 text-left text-xs font-medium text-zinc-500">
+              <th key={col.fieldname} className="px-4 py-2 text-left text-xs font-medium text-ink-muted">
                 {col.label}
               </th>
             ))}
@@ -361,14 +361,14 @@ function ResultsTable({ columns, rows }: { columns: ReportColumn[]; rows: Array<
         <tbody className="divide-y divide-zinc-200 dark:divide-zinc-700">
           {rows.length === 0 ? (
             <tr>
-              <td colSpan={columns.length} className="px-4 py-8 text-center text-sm text-zinc-500">
+              <td colSpan={columns.length} className="px-4 py-8 text-center text-sm text-ink-muted">
                 No results found.
               </td>
             </tr>
           ) : (
             rows.map((row) => (
               // report rows carry no id unless the report sets __name: fall back to the row object itself
-              <tr key={row.__name ? String(row.__name) : objectKey(row)} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+              <tr key={row.__name ? String(row.__name) : objectKey(row)} className="hover:bg-surface-hover">
                 {columns.map((col) => (
                   <td key={col.fieldname} className="px-4 py-2 text-zinc-700 dark:text-zinc-300">
                     {cellText(row, col)}

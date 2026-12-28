@@ -49,8 +49,8 @@ export function DashboardSettings() {
         <Card className="p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <LayoutDashboard className="h-4 w-4 text-zinc-500" />
-              <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              <LayoutDashboard className="h-4 w-4 text-ink-muted" />
+              <span className="text-sm font-medium text-ink">
                 Default Dashboard
               </span>
             </div>
@@ -62,7 +62,7 @@ export function DashboardSettings() {
             />
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            <span className="text-sm font-medium text-ink">
               Set as Default
             </span>
             <Button

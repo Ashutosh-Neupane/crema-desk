@@ -54,7 +54,7 @@ export const INDICATOR_PILL: Record<string, string> = {
   purple: "bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300",
   pink: "bg-pink-50 text-pink-700 dark:bg-pink-950/50 dark:text-pink-300",
   gray: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-  darkgrey: "bg-zinc-200 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-200",
+  darkgrey: "bg-zinc-200 text-ink dark:bg-zinc-700",
   black: "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-900",
 };
 

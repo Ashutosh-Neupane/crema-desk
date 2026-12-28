@@ -69,10 +69,10 @@ export default async function DoctypesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-2xl font-semibold text-ink">
             DocTypes
           </h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-ink-muted">
             {doctypes.length} doctypes across {modules.length} modules
           </p>
         </div>
@@ -87,7 +87,7 @@ export default async function DoctypesPage() {
       {/* Client island: search + filtered table */}
       <Suspense
         fallback={
-          <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center dark:border-zinc-700 dark:bg-zinc-800">
+          <div className="rounded-xl border border-outline-strong bg-white p-8 text-center dark:bg-zinc-800">
             <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900" />
           </div>
         }

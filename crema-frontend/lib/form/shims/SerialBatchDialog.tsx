@@ -180,8 +180,8 @@ export class SBDialog {
 
 // ---- view -------------------------------------------------------------------------------------------------------
 
-const input = "w-full rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-sm text-zinc-900 outline-none focus:border-zinc-500 read-only:bg-zinc-100 read-only:dark:bg-zinc-800 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100";
-const btn = "rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-800 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100";
+const input = "w-full rounded-md border border-outline-strong bg-surface-raised px-2 py-1.5 text-sm text-ink outline-none focus:border-zinc-500 read-only:bg-zinc-100 read-only:dark:bg-zinc-800";
+const btn = "rounded-lg border border-outline-strong bg-surface-raised px-3 py-1.5 text-sm text-ink hover:bg-zinc-50";
 
 /** Link control: text input + suggestions from frappe.desk.search.search_link (with the field's query/filters) */
 function LinkInput({ value, doctype, getQuery, onCommit, label, readOnly, id }: { value: string; doctype: string; getQuery?: () => LinkQuery; onCommit: (v: string) => void; label: string; readOnly?: boolean; id: string }) {
@@ -242,11 +242,11 @@ function LinkInput({ value, doctype, getQuery, onCommit, label, readOnly, id }: 
 function Field({ label, htmlFor, children, hint }: { label: string; htmlFor?: string; children: React.ReactNode; hint?: string }) {
   return (
     <div className="mb-3 min-w-0 flex-1">
-      <label htmlFor={htmlFor} className="mb-1 block text-xs text-zinc-500">
+      <label htmlFor={htmlFor} className="mb-1 block text-xs text-ink-muted">
         {label}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-zinc-500">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-ink-muted">{hint}</p>}
     </div>
   );
 }
@@ -321,7 +321,7 @@ function trapFocus(e: React.KeyboardEvent<HTMLElement>) {
 function OutwardFields({ d }: { d: SBDialog }) {
   const v = d.values;
   return (
-    <div className="flex gap-4 border-b border-zinc-200 pb-2 dark:border-zinc-800">
+    <div className="flex gap-4 border-b border-outline pb-2">
       <Field label="Qty to Fetch" htmlFor={sbId("qty")}>
         <input
           id={sbId("qty")}
@@ -359,13 +359,13 @@ function InwardChecks({ d, manual, csv }: { d: SBDialog; manual: boolean; csv: b
   return (
     <div className="flex gap-4 pb-2">
       {d.cfg.hasSerial && !csv && (
-        <label className="flex items-center gap-2 text-sm text-zinc-800 dark:text-zinc-200">
+        <label className="flex items-center gap-2 text-sm text-ink">
           <input type="checkbox" checked={manual} onChange={(e) => void toggleExclusive(d, "enter_manually", "import_using_csv_file", e.target.checked)} />
           Enter Manually
         </label>
       )}
       {!manual && (
-        <label className="flex items-center gap-2 text-sm text-zinc-800 dark:text-zinc-200">
+        <label className="flex items-center gap-2 text-sm text-ink">
           <input type="checkbox" checked={csv} onChange={(e) => void toggleExclusive(d, "import_using_csv_file", "enter_manually", e.target.checked)} />
           Import Using CSV file
         </label>
@@ -392,7 +392,7 @@ function SideFields({ d, manual, csv }: { d: SBDialog; manual: boolean; csv: boo
 
 function CsvSection({ d }: { d: SBDialog }) {
   return (
-    <div className="mb-3 rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">
+    <div className="mb-3 rounded-lg border border-outline p-3">
       <p className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-200">{d.cfg.csvTitle}</p>
       <div className="flex items-end gap-4">
         <button type="button" className={btn} onClick={() => void d.cfg.on.download_csv?.()}>
@@ -410,7 +410,7 @@ function CsvSection({ d }: { d: SBDialog }) {
 function ManualSection({ d }: { d: SBDialog }) {
   const v = d.values;
   return (
-    <div className="mb-3 rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">
+    <div className="mb-3 rounded-lg border border-outline p-3">
       <p className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-200">{d.cfg.manualTitle}</p>
       <div className="flex gap-4">
         <Field label="Serial No Range" htmlFor={sbId("range")} hint={'"SN-01::10" for "SN-01" to "SN-10"'}>
@@ -427,8 +427,8 @@ function ManualSection({ d }: { d: SBDialog }) {
 function EntryRow({ d, r, i }: { d: SBDialog; r: SBRow; i: number }) {
   const c = d.cfg;
   return (
-    <tr className="border-t border-zinc-200 dark:border-zinc-800">
-      <td className="px-2 py-1 text-zinc-500">{i + 1}</td>
+    <tr className="border-t border-outline">
+      <td className="px-2 py-1 text-ink-muted">{i + 1}</td>
       {c.hasSerial && (
         <td className="px-2 py-1">
           <LinkInput id={sbId(`s${i}`)} label={`Serial No row ${i + 1}`} doctype="Serial No" value={String(r.serial_no ?? "")} getQuery={c.serialQuery} onCommit={(x) => d.setRow(i, { serial_no: x })} />
@@ -455,7 +455,7 @@ function EntryRow({ d, r, i }: { d: SBDialog; r: SBRow; i: number }) {
         </td>
       )}
       <td className="px-1 py-1">
-        <button type="button" aria-label={`Delete row ${i + 1}`} className="rounded p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800" onClick={() => d.removeRow(i)}>
+        <button type="button" aria-label={`Delete row ${i + 1}`} className="rounded p-1 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-800" onClick={() => d.removeRow(i)}>
           <X className="h-3.5 w-3.5" />
         </button>
       </td>
@@ -467,10 +467,10 @@ function EntriesTable({ d }: { d: SBDialog }) {
   const c = d.cfg;
   const rows = d.fields_dict.entries.df.data;
   return (
-    <div className="mb-3 overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+    <div className="mb-3 overflow-x-auto rounded-lg border border-outline">
       <table className="w-full text-sm" aria-label="Serial and Batch entries">
         <thead>
-          <tr className="bg-zinc-100 text-left text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+          <tr className="bg-zinc-100 text-left text-xs text-ink-muted dark:bg-zinc-900">
             <th className="w-10 px-2 py-1.5">No.</th>
             {c.hasSerial && <th className="px-2 py-1.5">Serial No</th>}
             {c.hasBatch && <th className="px-2 py-1.5">Batch No</th>}
@@ -484,14 +484,14 @@ function EntriesTable({ d }: { d: SBDialog }) {
           ))}
           {!rows.length && (
             <tr>
-              <td colSpan={5} className="px-2 py-4 text-center text-zinc-500">
+              <td colSpan={5} className="px-2 py-4 text-center text-ink-muted">
                 No Data
               </td>
             </tr>
           )}
         </tbody>
       </table>
-      <div className="border-t border-zinc-200 p-2 dark:border-zinc-800">
+      <div className="border-t border-outline p-2">
         <button type="button" className={`${btn} inline-flex items-center gap-1`} onClick={() => d.addRow()}>
           <Plus className="h-3.5 w-3.5" /> Add Row
         </button>
@@ -543,10 +543,10 @@ function SBView({ d }: { d: SBDialog }) {
   return (
     <div ref={backdrop} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 px-4 py-[8vh] backdrop-blur-[2px]">
       {/* non-modal <dialog open>: a frappe.confirm / msgprint opened on top of it, portalled to <body>, must stay usable (a modal dialog would make it inert) */}
-      <dialog open ref={panel} aria-modal="true" aria-label={c.title} tabIndex={-1} onKeyDown={trapFocus} className="static m-0 w-full max-w-3xl rounded-xl border border-zinc-200 bg-zinc-50 p-0 text-inherit shadow-2xl outline-none dark:border-zinc-700 dark:bg-zinc-950">
+      <dialog open ref={panel} aria-modal="true" aria-label={c.title} tabIndex={-1} onKeyDown={trapFocus} className="static m-0 w-full max-w-3xl rounded-xl border border-outline-strong bg-surface-base p-0 text-inherit shadow-2xl outline-none">
         <div className="flex items-center gap-2 px-5 py-3">
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{c.title}</h2>
-          <button type="button" onClick={() => d.hide()} aria-label="Close" className="ml-auto rounded-md p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+          <h2 className="text-base font-semibold text-ink">{c.title}</h2>
+          <button type="button" onClick={() => d.hide()} aria-label="Close" className="ml-auto rounded-md p-1 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-800">
             <X className="h-4 w-4" />
           </button>
         </div>

@@ -14,7 +14,7 @@ export default function ReportsLoading() {
         <div className="h-12 w-full animate-pulse rounded-t-lg bg-zinc-100 dark:bg-zinc-700" />
         <div className="space-y-0">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-12 w-full border-b border-zinc-100 dark:border-zinc-800" />
+            <div key={i} className="h-12 w-full border-b border-outline" />
           ))}
         </div>
       </Card>

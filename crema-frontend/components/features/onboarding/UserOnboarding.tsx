@@ -92,9 +92,9 @@ export function UserOnboarding({ steps = DEFAULT_STEPS, onComplete, onDismiss }:
       <Card className="w-full max-w-lg mx-4 p-6 relative">
         <button aria-label="Dismiss tour"
           onClick={handleDismiss}
-          className="absolute top-4 right-4 rounded-lg p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+          className="absolute top-4 right-4 rounded-lg p-1 hover:bg-surface-hover"
         >
-          <X className="h-4 w-4 text-zinc-500" />
+          <X className="h-4 w-4 text-ink-muted" />
         </button>
 
         <div className="mb-6">
@@ -108,15 +108,15 @@ export function UserOnboarding({ steps = DEFAULT_STEPS, onComplete, onDismiss }:
               />
             ))}
           </div>
-          <p className="text-xs text-zinc-500 text-center">Step {currentStep + 1} of {steps.length}</p>
+          <p className="text-xs text-ink-muted text-center">Step {currentStep + 1} of {steps.length}</p>
         </div>
 
         <div className="text-center mb-6">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800">
-            <CheckCircle2 className="h-6 w-6 text-zinc-600 dark:text-zinc-400" />
+            <CheckCircle2 className="h-6 w-6 text-ink-muted" />
           </div>
-          <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{step.title}</h3>
-          <p className="mt-2 text-sm text-zinc-500">{step.description}</p>
+          <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
+          <p className="mt-2 text-sm text-ink-muted">{step.description}</p>
         </div>
 
         <div className="flex items-center justify-between">

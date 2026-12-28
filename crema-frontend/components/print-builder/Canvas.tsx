@@ -81,7 +81,7 @@ function FieldCard({ id, f, sel, onSelect, onRemove, meta, sample, colon }: { id
         <FieldBody f={f} meta={meta} sample={sample} colon={colon} />
       </div>
       <div className={`absolute -top-2.5 right-1 z-10 items-center gap-0.5 rounded-md border border-zinc-200 bg-white px-0.5 shadow-sm ${sel ? "flex" : "hidden group-hover/field:flex group-focus-within/field:flex"}`}>
-        <button type="button" {...attributes} {...listeners} onClick={stop(onSelect)} aria-label={`Drag ${name}`} className="cursor-grab rounded p-0.5 text-zinc-500 hover:text-zinc-700">
+        <button type="button" {...attributes} {...listeners} onClick={stop(onSelect)} aria-label={`Drag ${name}`} className="cursor-grab rounded p-0.5 text-ink-muted hover:text-zinc-700">
           <GripVertical className="h-3 w-3" />
         </button>
         <button
@@ -91,7 +91,7 @@ function FieldCard({ id, f, sel, onSelect, onRemove, meta, sample, colon }: { id
             onRemove();
           }}
           aria-label={`Remove ${name}`}
-          className="rounded p-0.5 text-zinc-500 hover:bg-red-50 hover:text-red-600"
+          className="rounded p-0.5 text-ink-muted hover:bg-red-50 hover:text-red-600"
         >
           <X className="h-3 w-3" />
         </button>
@@ -105,7 +105,7 @@ function ColumnDrop({ id, children, empty }: { id: string; children: ReactNode; 
   return (
     <div ref={setNodeRef} className={`flex min-h-10 flex-col gap-1 rounded-md p-1 ${isOver ? "bg-blue-50" : ""} ${empty ? "border border-dashed border-zinc-300" : ""}`}>
       {children}
-      {empty && <span className="m-auto py-2 text-[11px] text-zinc-500">Add fields from the left, or drag one here</span>}
+      {empty && <span className="m-auto py-2 text-[11px] text-ink-muted">Add fields from the left, or drag one here</span>}
     </div>
   );
 }
@@ -123,7 +123,7 @@ function SectionToolbar({ s, sec, sel, zone, handle, props }: { s: SectionKey; s
   return (
     <div role="toolbar" aria-label={zone ? `${zone} zone tools` : `Section ${Number(s) + 1} tools`} className={`absolute -top-3.5 left-2 z-20 items-center gap-1 rounded-md border border-zinc-200 bg-white px-1 py-0.5 text-[11px] text-zinc-600 shadow-sm ${sel ? "flex" : "hidden group-hover/sec:flex"}`}>
       {handle && (
-        <button type="button" {...handle.attributes} {...handle.listeners} aria-label="Drag section" className="cursor-grab rounded p-0.5 text-zinc-500 hover:text-zinc-700">
+        <button type="button" {...handle.attributes} {...handle.listeners} aria-label="Drag section" className="cursor-grab rounded p-0.5 text-ink-muted hover:text-zinc-700">
           <GripVertical className="h-3 w-3" />
         </button>
       )}
@@ -137,7 +137,7 @@ function SectionToolbar({ s, sec, sel, zone, handle, props }: { s: SectionKey; s
       {typeof s === "number" && (
         <>
           <span className="mx-0.5 h-3 w-px bg-zinc-200" />
-          <button type="button" onClick={stop(() => props.onRemoveSection(s))} aria-label="Remove section" title="Remove section" className="rounded p-0.5 text-zinc-500 hover:bg-red-50 hover:text-red-600">
+          <button type="button" onClick={stop(() => props.onRemoveSection(s))} aria-label="Remove section" title="Remove section" className="rounded p-0.5 text-ink-muted hover:bg-red-50 hover:text-red-600">
             <X className="h-3 w-3" />
           </button>
         </>
@@ -189,12 +189,12 @@ function SectionBox({ s, sec, props, handle, zone }: { s: SectionKey; sec: PFSec
     <div data-pfb-section={String(s)} aria-label={zone ? `${zone} zone` : `Section ${Number(s) + 1}${sec.label ? ` ${sec.label}` : ""}`} className={`group/sec relative rounded-lg border ${border}`}>
       <SectionToolbar s={s} sec={sec} sel={sel} zone={zone} handle={handle} props={props} />
       {sec.page_break && (
-        <div className="flex items-center gap-1.5 px-2 pt-2 text-xs text-zinc-500">
+        <div className="flex items-center gap-1.5 px-2 pt-2 text-xs text-ink-muted">
           <Scissors className="h-3 w-3" /> new page starts here
         </div>
       )}
       {sec.label && sec.show_label !== "hide" && <div className="px-2 pt-2 text-[1.05em] font-semibold">{sec.label}</div>}
-      {zone && fieldsEmpty && !sel ? <div className="px-2 py-2 text-[11px] text-zinc-500">{zone}: fields here repeat on every page (optional)</div> : <SectionColumns s={s} sec={sec} props={props} />}
+      {zone && fieldsEmpty && !sel ? <div className="px-2 py-2 text-[11px] text-ink-muted">{zone}: fields here repeat on every page (optional)</div> : <SectionColumns s={s} sec={sec} props={props} />}
     </div>
   );
 }
@@ -292,9 +292,9 @@ export default function Canvas(props: CanvasProps) {
           ))}
         </SortableContext>
         {layout.sections.length === 0 && (
-          <button type="button" onClick={(e) => { e.stopPropagation(); props.onInsertSection(0); }} className="flex w-full flex-col items-center gap-1 rounded-lg border border-dashed border-zinc-300 py-10 text-sm text-zinc-500 hover:border-blue-300 hover:text-blue-600">
+          <button type="button" onClick={(e) => { e.stopPropagation(); props.onInsertSection(0); }} className="flex w-full flex-col items-center gap-1 rounded-lg border border-dashed border-zinc-300 py-10 text-sm text-ink-muted hover:border-blue-300 hover:text-blue-600">
             <Plus className="h-5 w-5" /> Add a section
-            <span className="text-xs text-zinc-500">Sections hold the columns and fields of your document</span>
+            <span className="text-xs text-ink-muted">Sections hold the columns and fields of your document</span>
           </button>
         )}
         <div className="mt-3">{layout.footer && <SectionBox s="footer" sec={layout.footer} props={props} zone="Footer" />}</div>
