@@ -9,23 +9,19 @@ import { doctypeUrl } from "@/lib/navigation/deskUrl";
 const outline = "inline-flex items-center justify-center rounded-lg font-medium disabled:opacity-50 h-8 gap-1.5 border border-zinc-200 bg-white px-3 text-sm text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800";
 const solid = "inline-flex items-center justify-center rounded-lg font-medium disabled:opacity-50 h-8 gap-1.5 bg-zinc-900 px-3 text-sm text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white";
 
+/** the title (the page breadcrumb already says Reports) and the DocType the report reads, as a link */
 function Breadcrumb({ name, refDoctype }: { name: string; refDoctype?: string }) {
   return (
-    <div className="min-w-0 flex-1">
-      <div className="text-xs text-zinc-500">
-        <Link href="/desk/reports" className="hover:underline">
-          Reports
-        </Link>
-        {refDoctype && (
-          <>
-            {" / "}
-            <Link href={`${doctypeUrl(refDoctype)}`} className="hover:underline">
-              {refDoctype}
-            </Link>
-          </>
-        )}
-      </div>
-      <h1 className="truncate text-lg font-semibold text-zinc-900 dark:text-zinc-100">{name}</h1>
+    <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
+      <h1 className="text-lg font-semibold text-balance text-zinc-900 dark:text-zinc-100">{name}</h1>
+      {refDoctype && (
+        <p className="text-xs text-zinc-500">
+          From{" "}
+          <Link href={doctypeUrl(refDoctype)} className="underline-offset-2 hover:underline">
+            {refDoctype}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
@@ -66,7 +62,7 @@ export interface QueryReportHeaderProps {
 
 export default function QueryReportHeader(p: QueryReportHeaderProps) {
   return (
-    <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-zinc-200 bg-white/95 px-4 py-2.5 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
+    <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-[var(--border-color)] bg-[var(--bg-color)]/95 px-4 py-2.5 backdrop-blur">
       <Breadcrumb name={p.name} refDoctype={p.refDoctype} />
       {p.innerButtons.map((b) => (
         <button key={b.label} type="button" onClick={() => b.action()} className={outline}>
