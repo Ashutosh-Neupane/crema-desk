@@ -142,8 +142,8 @@ function MoreMenu({ doctype, name, can, allowCopy, canRename, canDelete, isSyste
         <DropdownMenuItem onClick={() => onDialog("links")}><Link2 className="h-4 w-4" /> Links</DropdownMenuItem>
         {canRename && <DropdownMenuItem onClick={() => onDialog("rename")}><Pencil className="h-4 w-4" /> Rename</DropdownMenuItem>}
         <DropdownMenuItem onClick={() => onDialog("remind")}><AlarmClock className="h-4 w-4" /> Remind Me</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => { void navigator.clipboard.writeText(name); toast.success("Copied"); }}><Copy className="h-4 w-4" /> Copy name</DropdownMenuItem>
-        <DropdownMenuItem onClick={onCopyJson}><ClipboardCopy className="h-4 w-4" /> Copy to Clipboard</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => { void navigator.clipboard.writeText(name); toast.success("ID copied"); }}><Copy className="h-4 w-4" /> Copy ID</DropdownMenuItem>
+        <DropdownMenuItem onClick={onCopyJson}><ClipboardCopy className="h-4 w-4" /> Copy as JSON</DropdownMenuItem>
         {isSystemManager && (
           <>
             <DropdownMenuSeparator />
