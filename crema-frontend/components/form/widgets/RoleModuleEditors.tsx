@@ -32,23 +32,23 @@ function MultiCheck({
   const [q, setQ] = useState("");
   const shown = options.filter((o) => !q || o.toLowerCase().includes(q.toLowerCase()));
   return (
-    <fieldset className="space-y-2 rounded-lg border border-zinc-200 p-3 dark:border-zinc-800" aria-label={label}>
+    <fieldset className="space-y-2 rounded-lg border border-outline p-3" aria-label={label}>
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Filter ${label.toLowerCase()}`} aria-label={`Filter ${label.toLowerCase()}`} className="h-8 w-56 rounded-md border border-zinc-200 bg-white pl-7 pr-2 text-sm dark:border-zinc-700 dark:bg-zinc-900" />
+          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" aria-hidden />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Filter ${label.toLowerCase()}`} aria-label={`Filter ${label.toLowerCase()}`} className="h-8 w-56 rounded-md border border-outline-strong bg-surface-raised pl-7 pr-2 text-sm" />
         </div>
         {!disabled && (
           <>
-            <button type="button" onClick={() => onAll(true)} className="text-xs text-zinc-600 hover:underline dark:text-zinc-300">
+            <button type="button" onClick={() => onAll(true)} className="text-xs text-ink-muted hover:underline">
               Select All
             </button>
-            <button type="button" onClick={() => onAll(false)} className="text-xs text-zinc-600 hover:underline dark:text-zinc-300">
+            <button type="button" onClick={() => onAll(false)} className="text-xs text-ink-muted hover:underline">
               Unselect All
             </button>
           </>
         )}
-        <span className="ml-auto text-xs text-zinc-500">
+        <span className="ml-auto text-xs text-ink-muted">
           {checked.size} of {options.length} selected
         </span>
       </div>

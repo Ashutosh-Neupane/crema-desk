@@ -112,7 +112,7 @@ function ScanButton({ scanning, supported, onClick }: { scanning: boolean; suppo
         "rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
         scanning
           ? "border-red-300 bg-red-50 text-red-600 hover:bg-red-100 dark:border-red-700 dark:bg-red-900/20 dark:text-red-400"
-          : "border-zinc-300 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+          : "border-outline-strong bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300",
       ].join(" ")}
     >
       {scanning ? "✕ Stop" : "📷 Scan"}
@@ -122,7 +122,7 @@ function ScanButton({ scanning, supported, onClick }: { scanning: boolean; suppo
 
 function CameraPreview({ videoRef, supported }: { videoRef: React.RefObject<HTMLVideoElement | null>; supported: boolean }) {
   return (
-    <div className="relative rounded-lg border border-zinc-300 bg-black dark:border-zinc-700 overflow-hidden">
+    <div className="relative rounded-lg border border-outline-strong bg-black overflow-hidden">
       <video ref={videoRef} className="w-full max-h-52 object-cover" playsInline muted aria-label="Camera feed for barcode scanning" />
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="w-48 h-24 border-2 border-green-400 rounded-lg opacity-70" aria-hidden="true" />
@@ -145,8 +145,8 @@ function ErrorLine({ children }: { children: React.ReactNode }) {
 const inputClass = (error: unknown, isDisabled: boolean) =>
   [
     "flex-1 rounded-lg border px-3 py-2 text-sm font-mono transition-colors",
-    error ? "border-red-500 focus:ring-red-500/20" : "border-zinc-300 focus:border-zinc-900 focus:ring-zinc-900/20 dark:border-zinc-700 dark:focus:border-zinc-500",
-    "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2",
+    error ? "border-red-500 focus:ring-red-500/20" : "border-outline-strong focus:border-zinc-900 focus:ring-zinc-900/20 dark:focus:border-zinc-500",
+    "bg-surface-raised text-ink focus:outline-none focus:ring-2",
     isDisabled && "cursor-not-allowed bg-zinc-100 dark:bg-zinc-800",
   ].join(" ");
 

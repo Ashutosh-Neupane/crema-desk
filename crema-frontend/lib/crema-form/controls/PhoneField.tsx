@@ -37,8 +37,8 @@ function usePhoneCountries() {
 const toText = (value: unknown) => (typeof value === "string" ? value : value == null ? "" : String(value));
 
 function inputClass(error: unknown) {
-  const state = error ? "border-red-500 focus:ring-red-500/20" : "border-zinc-300 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700";
-  return `rounded-lg border bg-white px-2 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 dark:bg-zinc-900 dark:text-zinc-100 ${state}`;
+  const state = error ? "border-red-500 focus:ring-red-500/20" : "border-outline-strong focus:border-zinc-500 focus:ring-zinc-900/10";
+  return `rounded-lg border bg-surface-raised px-2 py-2 text-sm text-ink focus:outline-none focus:ring-2 ${state}`;
 }
 
 function joinPhone(code: string, number: string) {
@@ -50,7 +50,7 @@ function joinPhone(code: string, number: string) {
 function PhoneReadOnly({ str }: { str: string }) {
   const parsed = splitPhone(str);
   const shown = parsed.isd ? `${parsed.isd} ${parsed.number}` : str;
-  return <div className="crema-ro min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">{str ? shown : "—"}</div>;
+  return <div className="crema-ro min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-ink dark:bg-zinc-800/70">{str ? shown : "—"}</div>;
 }
 
 export default function PhoneField({ field, inputId, value, onChange, disabled, error }: FieldControlProps) {

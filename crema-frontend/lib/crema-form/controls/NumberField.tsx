@@ -31,8 +31,8 @@ export default function NumberField({ field, inputId, value, onChange, disabled,
 
   if (isDisabled) {
     return (
-      <div className="crema-ro flex min-h-[38px] items-center justify-end rounded-lg bg-zinc-100 px-3 py-2 text-sm tabular-nums text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">
-        {display || <span className="text-zinc-500">—</span>}
+      <div className="crema-ro flex min-h-[38px] items-center justify-end rounded-lg bg-zinc-100 px-3 py-2 text-sm tabular-nums text-ink dark:bg-zinc-800/70">
+        {display || <span className="text-ink-muted">—</span>}
       </div>
     );
   }
@@ -53,8 +53,8 @@ export default function NumberField({ field, inputId, value, onChange, disabled,
       aria-label={field.label || field.fieldname}
       aria-invalid={!!error}
       className={[
-        "w-full rounded-lg border bg-white px-3 py-2 text-right text-sm tabular-nums text-zinc-900 transition-colors focus:outline-none focus:ring-2 dark:bg-zinc-900 dark:text-zinc-100",
-        error ? "border-red-500 focus:ring-red-500/20" : "border-zinc-300 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700",
+        "w-full rounded-lg border bg-surface-raised px-3 py-2 text-right text-sm tabular-nums text-ink transition-colors focus:outline-none focus:ring-2",
+        error ? "border-red-500 focus:ring-red-500/20" : "border-outline-strong focus:border-zinc-500 focus:ring-zinc-900/10",
       ].join(" ")}
     />
   );

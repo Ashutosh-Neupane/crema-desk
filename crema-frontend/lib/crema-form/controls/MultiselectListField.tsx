@@ -60,17 +60,17 @@ export default function MultiselectListField({ field, inputId, value, onChange, 
         className={`flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-sm ${error ? "border-red-500" : "border-zinc-300 dark:border-zinc-700"} ${readOnly ? "bg-zinc-100 dark:bg-zinc-800/70" : "bg-white dark:bg-zinc-900"}`}
       >
         <span data-status className={`truncate ${status ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500"}`}>{status || String(field.placeholder ?? "")}</span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-zinc-500" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted" />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-40 mt-1 w-full rounded-lg border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+        <div className="absolute left-0 top-full z-40 mt-1 w-full rounded-lg border border-outline-strong bg-surface-raised shadow-lg">
           <div className="p-2">
             <input
               type="text"
               aria-label={`Search ${label}`}
               value={txt}
               onChange={(e) => setTxt(e.target.value)}
-              className="w-full rounded-md border border-zinc-300 px-2 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              className="w-full rounded-md border border-outline-strong px-2 py-1 text-sm dark:bg-zinc-950 dark:text-zinc-100"
             />
           </div>
           <ul role="listbox" aria-multiselectable="true" aria-label={`${label} options`} className="max-h-56 overflow-y-auto">
@@ -78,20 +78,20 @@ export default function MultiselectListField({ field, inputId, value, onChange, 
               const on = picked.has(o.value);
               return (
                 <li key={o.value} role="none">
-                  <button type="button" role="option" aria-selected={on} onClick={() => toggle(o.value)} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800">
+                  <button type="button" role="option" aria-selected={on} onClick={() => toggle(o.value)} className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-sm hover:bg-surface-hover">
                     <span>
-                      <span className="font-medium text-zinc-900 dark:text-zinc-100">{o.label}</span>
-                      {o.description && <span className="block text-xs text-zinc-500">{o.description}</span>}
+                      <span className="font-medium text-ink">{o.label}</span>
+                      {o.description && <span className="block text-xs text-ink-muted">{o.description}</span>}
                     </span>
                     {on && <Check className="h-4 w-4 text-zinc-700 dark:text-zinc-200" />}
                   </button>
                 </li>
               );
             })}
-            {!shown.length && <li className="px-3 py-2 text-sm text-zinc-500">No values to show</li>}
+            {!shown.length && <li className="px-3 py-2 text-sm text-ink-muted">No values to show</li>}
           </ul>
-          <div className="flex justify-end gap-2 border-t border-zinc-100 p-2 dark:border-zinc-800">
-            <button type="button" onClick={() => set([...new Set([...selected, ...shown.map((o) => o.value)])])} className="rounded-md border border-zinc-200 px-2 py-0.5 text-xs dark:border-zinc-700">
+          <div className="flex justify-end gap-2 border-t border-outline p-2">
+            <button type="button" onClick={() => set([...new Set([...selected, ...shown.map((o) => o.value)])])} className="rounded-md border border-outline-strong px-2 py-0.5 text-xs">
               Select All
             </button>
             <button type="button" onClick={() => set([])} className="rounded-md bg-zinc-900 px-2 py-0.5 text-xs text-white dark:bg-zinc-100 dark:text-zinc-900">

@@ -110,7 +110,7 @@ export default function TimePicker({
         }}
         className={pickerInputClass({ compact, error, disabled }, "tabular-nums")}
       />
-      <Clock className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+      <Clock className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
       {open && !disabled && typeof document !== "undefined" && createPortal(
         <TimePopover
           popRef={popRef}
@@ -166,7 +166,7 @@ function TimePopover({
       className={POPOVER_DIALOG_CLASS}
       onMouseDown={(e) => e.preventDefault()}
     >
-      <div className="flex divide-x divide-zinc-100 dark:divide-zinc-800">
+      <div className="flex divide-x divide-outline">
         {columns.map((c) => (
           <div key={c.label} role="listbox" aria-label={c.label} className="h-56 w-14 overflow-y-auto overscroll-contain p-1 [scrollbar-width:thin]">
             {c.items.map((n) => {
@@ -180,7 +180,7 @@ function TimePopover({
                   onClick={() => onPick(c.i, n)}
                   className={[
                     "block w-full rounded-md py-1 text-center text-sm tabular-nums",
-                    sel ? "bg-zinc-900 font-medium text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800",
+                    sel ? "bg-zinc-900 font-medium text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-700 hover:bg-surface-hover dark:text-zinc-200",
                   ].join(" ")}
                 >
                   {pad(n)}
@@ -190,12 +190,12 @@ function TimePopover({
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-4 border-t border-zinc-100 px-3 py-2 dark:border-zinc-800">
+      <div className="flex items-center justify-between gap-4 border-t border-outline px-3 py-2">
         <button type="button" onClick={onNow} className="text-xs font-medium text-zinc-700 hover:underline dark:text-zinc-200">
           Now
         </button>
         {canClear && (
-          <button type="button" onClick={onClear} className="text-xs text-zinc-500 hover:underline">
+          <button type="button" onClick={onClear} className="text-xs text-ink-muted hover:underline">
             Clear
           </button>
         )}

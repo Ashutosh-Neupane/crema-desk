@@ -41,7 +41,7 @@ function RowCheckbox({ i, checked, onToggle, className }: { i: number; checked: 
 export function GridCards({ ctl, table, label, rows, pageRows, pageStart, cols, readOnly, errors, selected, onToggle, onEdit }: GridRowsProps) {
   const parent = ctl.getDoc();
   return (
-    <ul aria-label={`${label} rows`} className="divide-y divide-zinc-100 dark:divide-zinc-800">
+    <ul aria-label={`${label} rows`} className="divide-y divide-outline">
       {pageRows.map((row, k) => {
         const i = pageStart + k;
         const shown = cols
@@ -52,26 +52,26 @@ export function GridCards({ ctl, table, label, rows, pageRows, pageStart, cols, 
         return (
           <li key={row.name} className={`relative flex items-start gap-3 px-3 py-2.5 ${selected.has(row.name) ? "bg-zinc-50 dark:bg-zinc-800/40" : ""}`}>
             {!readOnly && <RowCheckbox i={i} checked={selected.has(row.name)} onToggle={() => onToggle(row.name)} className="relative z-10 mt-1 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-100" />}
-            <span className="mt-0.5 w-5 shrink-0 text-xs tabular-nums text-zinc-500">{i + 1}</span>
+            <span className="mt-0.5 w-5 shrink-0 text-xs tabular-nums text-ink-muted">{i + 1}</span>
             <button type="button" onClick={() => onEdit(row.name)} aria-label={`Edit row ${i + 1}`} className="min-w-0 flex-1 text-left after:absolute after:inset-0">
               <span className={`block truncate text-sm font-medium ${rowError ? "text-red-600" : "text-zinc-900 dark:text-zinc-100"}`}>
-                {first ? first.text : <span className="font-normal text-zinc-500">Empty row</span>}
+                {first ? first.text : <span className="font-normal text-ink-muted">Empty row</span>}
               </span>
               {rest.length > 0 && (
-                <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-zinc-500">
+                <span className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ink-muted">
                   {rest.slice(0, 3).map(({ c, text }) => (
                     <span key={c.fieldname} className="min-w-0 truncate">
-                      <span className="text-zinc-500">{c.label}</span> {text}
+                      <span className="text-ink-muted">{c.label}</span> {text}
                     </span>
                   ))}
                 </span>
               )}
             </button>
-            <Pencil className="mt-1 h-3.5 w-3.5 shrink-0 text-zinc-500" aria-hidden />
+            <Pencil className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-muted" aria-hidden />
           </li>
         );
       })}
-      {rows.length === 0 && <li className="px-4 py-6 text-center text-sm text-zinc-500">No rows</li>}
+      {rows.length === 0 && <li className="px-4 py-6 text-center text-sm text-ink-muted">No rows</li>}
     </ul>
   );
 }
@@ -94,7 +94,7 @@ function RowMenu({ ctl, table, row, i, last, cannotAdd, cannotDelete, focusCell 
   const addAt = (at: number, values: Record<string, unknown> = {}) => void ctl.add_child(table, values, at).then(() => focusCell(at, "first"));
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger aria-label={`Row ${i + 1} actions`} className="rounded p-1 text-zinc-500 opacity-0 hover:bg-zinc-100 hover:text-zinc-700 focus:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100 dark:hover:bg-zinc-800 dark:hover:text-zinc-200">
+      <DropdownMenuTrigger aria-label={`Row ${i + 1} actions`} className="rounded p-1 text-ink-muted opacity-0 hover:bg-surface-hover hover:text-zinc-700 focus:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100 dark:hover:text-zinc-200">
         <MoreHorizontal className="h-3.5 w-3.5" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
@@ -147,7 +147,7 @@ export function GridTable({
   return (
     <div className="overflow-x-auto">
       <div ref={bodyRef} className="min-w-[640px]" onKeyDown={onKeyDown} onPaste={onPaste}>
-        <div data-grid-header className="grid items-center border-b border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/60" style={{ gridTemplateColumns: template }}>
+        <div data-grid-header className="grid items-center border-b border-outline bg-zinc-50 text-xs font-medium text-ink-muted dark:bg-zinc-900/60" style={{ gridTemplateColumns: template }}>
           <div className="flex justify-center py-2">
             {!readOnly && <input type="checkbox" aria-label="Select all rows" checked={allSelected} onChange={() => onToggleAll(!allSelected)} className="h-3.5 w-3.5 accent-zinc-900 dark:accent-zinc-100" />}
           </div>
@@ -161,7 +161,7 @@ export function GridTable({
           ))}
           <div className="flex justify-center">
             {/* Desk grid_row.js configure_columns: the gear in the header row */}
-            <button type="button" onClick={onConfigure} aria-label={`Configure columns of ${label}`} title="Column settings" className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200">
+            <button type="button" onClick={onConfigure} aria-label={`Configure columns of ${label}`} title="Column settings" className="rounded p-1 text-ink-muted hover:bg-surface-hover hover:text-zinc-700 dark:hover:text-zinc-200">
               <Settings2 className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -178,10 +178,10 @@ export function GridTable({
                       <div className="flex justify-center">
                         {!readOnly && <RowCheckbox i={i} checked={selected.has(row.name)} onToggle={() => p.onToggle(row.name)} className="h-3.5 w-3.5 accent-zinc-900 dark:accent-zinc-100" />}
                       </div>
-                      <div className="relative flex items-center justify-center text-xs tabular-nums text-zinc-500">
+                      <div className="relative flex items-center justify-center text-xs tabular-nums text-ink-muted">
                         <span className={readOnly ? "" : "group-hover:opacity-0"}>{i + 1}</span>
                         {!readOnly && (
-                          <button type="button" {...handle} aria-label={`Drag row ${i + 1}`} className="absolute inset-0 m-auto flex h-6 w-6 cursor-grab items-center justify-center rounded text-zinc-500 opacity-0 hover:bg-zinc-100 focus:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800">
+                          <button type="button" {...handle} aria-label={`Drag row ${i + 1}`} className="absolute inset-0 m-auto flex h-6 w-6 cursor-grab items-center justify-center rounded text-ink-muted opacity-0 hover:bg-surface-hover focus:opacity-100 group-hover:opacity-100">
                             <GripVertical className="h-3.5 w-3.5" aria-hidden />
                           </button>
                         )}
@@ -200,7 +200,7 @@ export function GridTable({
                       ))}
                       <div className="flex items-center justify-center gap-0.5">
                         {!readOnly && <RowMenu ctl={ctl} table={table} row={row} i={i} last={i >= rows.length - 1} cannotAdd={p.cannotAdd} cannotDelete={p.cannotDelete} focusCell={focusCell} />}
-                        <button type="button" onClick={() => p.onEdit(row.name)} aria-label={`Edit row ${i + 1}`} className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200">
+                        <button type="button" onClick={() => p.onEdit(row.name)} aria-label={`Edit row ${i + 1}`} className="rounded p-1 text-ink-muted hover:bg-surface-hover hover:text-zinc-700 dark:hover:text-zinc-200">
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -212,7 +212,7 @@ export function GridTable({
           </SortableContext>
         </DndContext>
 
-        {rows.length === 0 && <div className="px-4 py-6 text-center text-sm text-zinc-500">No rows</div>}
+        {rows.length === 0 && <div className="px-4 py-6 text-center text-sm text-ink-muted">No rows</div>}
       </div>
     </div>
   );

@@ -29,8 +29,8 @@ function fieldClass(shownError: unknown, locked: boolean) {
     "w-full rounded-lg border px-3 py-2 text-sm transition-colors",
     shownError
       ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-      : "border-zinc-300 focus:border-zinc-900 focus:ring-zinc-900/20 dark:border-zinc-700 dark:focus:border-zinc-500",
-    "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100",
+      : "border-outline-strong focus:border-zinc-900 focus:ring-zinc-900/20 dark:focus:border-zinc-500",
+    "bg-surface-raised text-ink",
     "placeholder:text-zinc-500 dark:placeholder:text-zinc-500",
     "focus:outline-none focus:ring-2",
     locked && "bg-zinc-100 dark:bg-zinc-800 cursor-not-allowed",
@@ -61,7 +61,7 @@ function TextAreaField({ field, id, current, locked, compact, onChange, classNam
         role="document"
         aria-label={field.label || field.fieldname}
         style={{ maxHeight }}
-        className={`crema-ro whitespace-pre-wrap break-words rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200 ${maxHeight ? "overflow-auto" : ""}`}
+        className={`crema-ro whitespace-pre-wrap break-words rounded-lg bg-zinc-100 px-3 py-2 text-sm text-ink dark:bg-zinc-800 ${maxHeight ? "overflow-auto" : ""}`}
       >
         {current}
       </div>

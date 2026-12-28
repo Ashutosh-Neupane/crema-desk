@@ -40,7 +40,7 @@ function usePasswordStrength(str: string, enabled: boolean): Strength | null {
 function StrengthMeter({ strength: [label, colour, width] }: { strength: Strength }) {
   return (
     <div className="mt-1.5" data-password-strength={label}>
-      <div className="text-xs text-zinc-600 dark:text-zinc-400">{label}</div>
+      <div className="text-xs text-ink-muted">{label}</div>
       <div role="progressbar" aria-label="Password strength" aria-valuenow={width} aria-valuemin={0} aria-valuemax={100} className="mt-0.5 h-1 w-full rounded bg-zinc-200 dark:bg-zinc-700">
         <div className={`h-1 rounded ${colour}`} style={{ width: `${width}%` }} />
       </div>
@@ -80,7 +80,7 @@ export default function PasswordField({ field, inputId, value, onChange, disable
             aria-label={show ? "Hide password" : "Show password"}
             type="button"
             onClick={() => setShow((s) => !s)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-600"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-muted hover:text-zinc-600"
           >
             {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>

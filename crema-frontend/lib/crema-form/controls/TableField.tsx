@@ -50,26 +50,26 @@ export default function TableField({ field, value, onChange, disabled }: FieldCo
 
   if (!childDoctype) {
     return (
-      <div className="text-sm text-zinc-500">
+      <div className="text-sm text-ink-muted">
         No child DocType configured. Set the Options field to a valid DocType.
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-zinc-200 dark:border-zinc-700 overflow-hidden">
+    <div className="rounded-lg border border-outline-strong overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-zinc-50 dark:bg-zinc-800">
             <tr>
-              <th className="w-10 px-3 py-2 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400">#</th>
+              <th className="w-10 px-3 py-2 text-left text-xs font-medium text-ink-muted">#</th>
               {childFields.map((f) => (
-                <th key={f.fieldname} className="px-3 py-2 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <th key={f.fieldname} className="px-3 py-2 text-left text-xs font-medium text-ink-muted">
                   {f.label || f.fieldname}
                 </th>
               ))}
               {!disabled && (
-                <th className="w-20 px-3 py-2 text-right text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <th className="w-20 px-3 py-2 text-right text-xs font-medium text-ink-muted">
                   Actions
                 </th>
               )}
@@ -78,14 +78,14 @@ export default function TableField({ field, value, onChange, disabled }: FieldCo
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-700">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={childFields.length + (disabled ? 1 : 2)} className="px-3 py-8 text-center text-sm text-zinc-500">
+                <td colSpan={childFields.length + (disabled ? 1 : 2)} className="px-3 py-8 text-center text-sm text-ink-muted">
                   No rows. Click Add Row to add one.
                 </td>
               </tr>
             ) : (
               rows.map((row, i) => (
-                <tr key={String(row.name)} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
-                  <td className="px-3 py-2 text-sm text-zinc-500">{i + 1}</td>
+                <tr key={String(row.name)} className="hover:bg-surface-hover">
+                  <td className="px-3 py-2 text-sm text-ink-muted">{i + 1}</td>
                   {childFields.map((f) => (
                     <td key={f.fieldname} className="px-3 py-2">
                       <FormControl
@@ -101,7 +101,7 @@ export default function TableField({ field, value, onChange, disabled }: FieldCo
                       <button
                         type="button"
                         onClick={() => removeRow(i)}
-                        className="text-zinc-500 hover:text-red-600"
+                        className="text-ink-muted hover:text-red-600"
                         title="Remove row"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -116,11 +116,11 @@ export default function TableField({ field, value, onChange, disabled }: FieldCo
       </div>
 
       {!disabled && (
-        <div className="border-t border-zinc-200 px-3 py-2 dark:border-zinc-700">
+        <div className="border-t border-outline-strong px-3 py-2">
           <button
             type="button"
             onClick={addRow}
-            className="flex items-center gap-1 text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="flex items-center gap-1 text-sm font-medium text-ink-muted hover:text-ink"
           >
             <Plus className="h-4 w-4" />
             Add Row

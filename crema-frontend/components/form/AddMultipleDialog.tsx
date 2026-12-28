@@ -123,15 +123,15 @@ export default function AddMultipleDialog({
             setLength(PAGE);
           }}
           onKeyDown={(e) => e.key === "Enter" && results[0] && choose(results[0].value)}
-          className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="w-full rounded-md border border-outline-strong bg-surface-raised px-3 py-2 text-sm text-ink focus:border-zinc-500 focus:outline-none"
         />
-        <ul aria-label={`${doctype} results`} className="max-h-80 divide-y divide-zinc-100 overflow-y-auto rounded-md border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        <ul aria-label={`${doctype} results`} className="max-h-80 divide-y divide-outline overflow-y-auto rounded-md border border-outline">
           {results.map((r) => (
             <li key={r.value} className="px-3 py-2">
               {picked?.value === r.value ? (
                 <div className="flex items-center gap-2">
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{r.value}</span>
-                  <label className="flex items-center gap-1.5 text-xs text-zinc-500">
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{r.value}</span>
+                  <label className="flex items-center gap-1.5 text-xs text-ink-muted">
                     {qtyLabel}
                     <input
                       ref={qtyRef}
@@ -146,7 +146,7 @@ export default function AddMultipleDialog({
                           setPicked(null);
                         }
                       }}
-                      className="w-20 rounded-md border border-zinc-300 bg-white px-2 py-1 text-right text-sm tabular-nums text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                      className="w-20 rounded-md border border-outline-strong bg-surface-raised px-2 py-1 text-right text-sm tabular-nums text-ink"
                     />
                   </label>
                   <button type="button" disabled={busy} onClick={confirmQty} className="inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900">
@@ -156,21 +156,21 @@ export default function AddMultipleDialog({
               ) : (
                 <button type="button" disabled={busy} onClick={() => choose(r.value)} className="flex w-full items-baseline gap-3 text-left">
                   {/* a title-link DocType leads with its title; the name follows once */}
-                  <span className="shrink-0 text-sm font-medium text-zinc-900 hover:underline dark:text-zinc-100">{r.label || r.value}</span>
+                  <span className="shrink-0 text-sm font-medium text-ink hover:underline">{r.label || r.value}</span>
                   {(() => {
                     const rest = [r.label && r.label !== r.value ? r.value : "", ...(r.description ?? "").split(", ")].filter((x, k, all) => x && x !== (r.label || r.value) && all.indexOf(x) === k);
-                    return rest.length > 0 && <span className="min-w-0 truncate text-xs text-zinc-500">{rest.join(", ")}</span>;
+                    return rest.length > 0 && <span className="min-w-0 truncate text-xs text-ink-muted">{rest.join(", ")}</span>;
                   })()}
                 </button>
               )}
             </li>
           ))}
-          {!loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-zinc-500">No results</li>}
-          {loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-zinc-500">Searching…</li>}
+          {!loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-ink-muted">No results</li>}
+          {loading && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-ink-muted">Searching…</li>}
         </ul>
-        <div className="flex items-center gap-2 text-xs text-zinc-500">
+        <div className="flex items-center gap-2 text-xs text-ink-muted">
           {results.length >= length && (
-            <button type="button" onClick={() => setLength((l) => l + PAGE)} className="rounded-md border border-zinc-200 px-2.5 py-1 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800">
+            <button type="button" onClick={() => setLength((l) => l + PAGE)} className="rounded-md border border-outline-strong px-2.5 py-1 hover:bg-surface-hover">
               More
             </button>
           )}

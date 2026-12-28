@@ -56,7 +56,7 @@ export default function DateRangeField({ field, value, onChange, disabled }: Fie
       <div className="w-40">
         <DatePicker ariaLabel={`${label} from`} value={from || null} onChange={(v) => set([v ?? "", to])} disabled={readOnly} />
       </div>
-      <span className="text-xs text-zinc-500">to</span>
+      <span className="text-xs text-ink-muted">to</span>
       <div className="w-40">
         <DatePicker ariaLabel={`${label} to`} value={to || null} onChange={(v) => set([from, v ?? ""])} disabled={readOnly} />
       </div>

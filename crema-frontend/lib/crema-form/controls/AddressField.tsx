@@ -94,17 +94,17 @@ export default function AddressField({ field, inputId, value, onChange, disabled
           aria-invalid={!!error}
           className={[
             "w-full rounded-lg border pl-3 pr-9 py-2 text-sm transition-colors",
-            error ? "border-red-500 focus:ring-red-500/20" : "border-zinc-300 focus:border-zinc-900 focus:ring-zinc-900/20 dark:border-zinc-700 dark:focus:border-zinc-500",
-            "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2",
+            error ? "border-red-500 focus:ring-red-500/20" : "border-outline-strong focus:border-zinc-900 focus:ring-zinc-900/20 dark:focus:border-zinc-500",
+            "bg-surface-raised text-ink focus:outline-none focus:ring-2",
             isDisabled && "cursor-not-allowed bg-zinc-100 dark:bg-zinc-800",
           ].join(" ")}
         />
         {/* Map pin icon */}
-        <span className="pointer-events-none absolute right-3 text-zinc-500" aria-hidden="true">📍</span>
+        <span className="pointer-events-none absolute right-3 text-ink-muted" aria-hidden="true">📍</span>
       </div>
 
       {!MAPS_API_KEY && (
-        <p className="mt-1 text-xs text-zinc-500">
+        <p className="mt-1 text-xs text-ink-muted">
           Set <code>NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> for address autocomplete
         </p>
       )}
@@ -114,7 +114,7 @@ export default function AddressField({ field, inputId, value, onChange, disabled
           id={`${field.fieldname}-address-listbox`}
           role="listbox"
           aria-label="Address suggestions"
-          className="absolute z-50 mt-1 max-h-52 w-full overflow-y-auto rounded-lg border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-800"
+          className="absolute z-50 mt-1 max-h-52 w-full overflow-y-auto rounded-lg border border-outline-strong bg-white shadow-lg dark:bg-zinc-800"
         >
           {suggestions.map((p) => (
             <li
@@ -126,9 +126,9 @@ export default function AddressField({ field, inputId, value, onChange, disabled
                 e.preventDefault();
                 select(p.description);
               }}
-              className="flex w-full cursor-pointer items-start gap-2 px-3 py-2 text-left text-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100"
+              className="flex w-full cursor-pointer items-start gap-2 px-3 py-2 text-left text-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 text-ink"
             >
-              <span className="mt-0.5 text-zinc-500" aria-hidden="true">📍</span>
+              <span className="mt-0.5 text-ink-muted" aria-hidden="true">📍</span>
               {p.description}
             </li>
           ))}

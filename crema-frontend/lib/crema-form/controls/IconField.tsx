@@ -20,7 +20,7 @@ export function DeskIcon({ name, className = "h-4 w-4" }: { name: string; classN
 
 function IconOptions({ icons, filtered, current, onPick }: { icons: string[]; filtered: string[]; current: string; onPick: (n: string) => void }) {
   return (
-    <div role="listbox" aria-label="Icon options" className="absolute left-0 top-full z-40 mt-1 grid max-h-64 w-full grid-cols-8 gap-1 overflow-y-auto rounded-lg border border-zinc-200 bg-white p-2 shadow-lg sm:grid-cols-10 dark:border-zinc-700 dark:bg-zinc-900">
+    <div role="listbox" aria-label="Icon options" className="absolute left-0 top-full z-40 mt-1 grid max-h-64 w-full grid-cols-8 gap-1 overflow-y-auto rounded-lg border border-outline-strong bg-surface-raised p-2 shadow-lg sm:grid-cols-10">
       {filtered.map((n) => (
         <button
           key={n}
@@ -30,12 +30,12 @@ function IconOptions({ icons, filtered, current, onPick }: { icons: string[]; fi
           aria-label={n}
           title={n}
           onClick={() => onPick(n)}
-          className={`flex h-8 items-center justify-center rounded text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800 ${n === current ? "bg-zinc-100 ring-1 ring-zinc-400 dark:bg-zinc-800" : ""}`}
+          className={`flex h-8 items-center justify-center rounded text-zinc-700 hover:bg-surface-hover dark:text-zinc-200 ${n === current ? "bg-zinc-100 ring-1 ring-zinc-400 dark:bg-zinc-800" : ""}`}
         >
           <DeskIcon name={n} />
         </button>
       ))}
-      {!filtered.length && <p className="col-span-full py-2 text-center text-xs text-zinc-500">{icons.length ? "No icons match" : "Loading icons…"}</p>}
+      {!filtered.length && <p className="col-span-full py-2 text-center text-xs text-ink-muted">{icons.length ? "No icons match" : "Loading icons…"}</p>}
     </div>
   );
 }
@@ -74,7 +74,7 @@ export default function IconField({ field, inputId, value, onChange, disabled, e
   return (
     <div ref={box} className="relative">
       <div className={boxClass(error, readOnly)}>
-        <span data-icon={shownIcon} className={current ? "text-zinc-800 dark:text-zinc-200" : "text-zinc-300"}>
+        <span data-icon={shownIcon} className={current ? "text-ink" : "text-zinc-300"}>
           <DeskIcon name={shownIcon} />
         </span>
         <input
@@ -94,10 +94,10 @@ export default function IconField({ field, inputId, value, onChange, disabled, e
             e.preventDefault();
             if (filtered[0]) pick(filtered[0]);
           }}
-          className="min-w-0 flex-1 bg-transparent text-sm text-zinc-900 focus:outline-none dark:text-zinc-100"
+          className="min-w-0 flex-1 bg-transparent text-sm text-ink focus:outline-none"
         />
         {current && !readOnly && (
-          <button type="button" aria-label={`Clear ${label}`} onClick={() => pick("")} className="text-xs text-zinc-500 hover:text-zinc-700">
+          <button type="button" aria-label={`Clear ${label}`} onClick={() => pick("")} className="text-xs text-ink-muted hover:text-zinc-700">
             ✕
           </button>
         )}

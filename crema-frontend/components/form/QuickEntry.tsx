@@ -89,10 +89,10 @@ export default function QuickEntry({
       ref={backdrop}
     >
       {/* non-modal <dialog open>: Link / Date popovers portalled to <body> must stay usable (a modal one makes them inert) */}
-      <dialog ref={dialog} open aria-modal="true" aria-label={`New ${meta.name}`} className="static m-0 w-full max-w-xl rounded-xl border border-zinc-200 bg-zinc-50 p-0 text-inherit shadow-2xl dark:border-zinc-700 dark:bg-zinc-950">
+      <dialog ref={dialog} open aria-modal="true" aria-label={`New ${meta.name}`} className="static m-0 w-full max-w-xl rounded-xl border border-outline-strong bg-surface-base p-0 text-inherit shadow-2xl">
         <div className="flex items-center gap-2 px-5 py-3">
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">New {meta.name}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="ml-auto rounded-md p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+          <h2 className="text-base font-semibold text-ink">New {meta.name}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="ml-auto rounded-md p-1 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-800">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -115,7 +115,7 @@ export default function QuickEntry({
           )}
         </div>
         <div className="flex items-center gap-2 px-5 py-3">
-          <button type="button" onClick={fullForm} className="inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
+          <button type="button" onClick={fullForm} className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink">
             <Maximize2 className="h-3.5 w-3.5" /> Edit full form
           </button>
           <button

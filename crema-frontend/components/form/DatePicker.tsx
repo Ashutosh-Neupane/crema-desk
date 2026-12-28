@@ -78,7 +78,7 @@ export default function DatePicker({
         }}
         className={pickerInputClass({ compact, outlined, error, disabled })}
       />
-      <CalendarDays className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+      <CalendarDays className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
       {open && !disabled && typeof document !== "undefined" && createPortal(
         <DatePopover
           popRef={popRef}
@@ -122,12 +122,12 @@ function DatePopover({
         endMonth={new Date(2100, 11)}
         onSelect={(d) => onPick(d ? toIso(d) : null)}
       />
-      <div className="flex items-center justify-between border-t border-zinc-100 px-3 py-2 dark:border-zinc-800">
+      <div className="flex items-center justify-between border-t border-outline px-3 py-2">
         <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => onPick(toIso(new Date()))} className="text-xs font-medium text-zinc-700 hover:underline dark:text-zinc-200">
           Today
         </button>
         {canClear && (
-          <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => onPick(null)} className="text-xs text-zinc-500 hover:underline">
+          <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => onPick(null)} className="text-xs text-ink-muted hover:underline">
             Clear
           </button>
         )}

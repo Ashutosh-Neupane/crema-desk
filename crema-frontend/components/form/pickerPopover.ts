@@ -24,11 +24,11 @@ export function usePopoverDismiss(open: boolean, close: () => void, anchor: RefO
 
 /** the picker input's classes (full form field, or a compact grid cell) */
 export function pickerInputClass({ compact, outlined, error, disabled }: { compact?: boolean; outlined?: boolean; error?: boolean; disabled?: boolean }, extra = ""): string {
-  const tone = error ? "border-red-500 focus:ring-red-500/20" : compact ? "focus:ring-0" : "border-zinc-300 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700";
+  const tone = error ? "border-red-500 focus:ring-red-500/20" : compact ? "focus:ring-0" : "border-outline-strong focus:border-zinc-500 focus:ring-zinc-900/10";
   return [
-    `w-full rounded-lg border bg-white pr-8 text-sm ${extra} text-zinc-900 transition-colors focus:outline-none focus:ring-2 dark:bg-zinc-900 dark:text-zinc-100`,
+    `w-full rounded-lg border bg-surface-raised pr-8 text-sm ${extra} text-ink transition-colors focus:outline-none focus:ring-2`,
     compact && outlined
-      ? "h-8 rounded-md border-zinc-200 px-2 placeholder:text-zinc-500 focus:border-zinc-400 dark:border-zinc-700"
+      ? "h-8 rounded-md border-outline-strong px-2 placeholder:text-zinc-500 focus:border-zinc-400"
       : compact
         ? "h-8 rounded-md border-transparent px-2 hover:border-zinc-200 focus:border-zinc-400 dark:hover:border-zinc-700"
         : "px-3 py-2",
@@ -42,4 +42,4 @@ export function pickerInputClass({ compact, outlined, error, disabled }: { compa
  * the user-agent dialog box (margin, padding, border, colours) so it looks like the old <div>.
  */
 export const POPOVER_DIALOG_CLASS =
-  "z-[70] m-0 max-h-none max-w-none rounded-xl border border-zinc-200 bg-white p-0 text-inherit shadow-xl dark:border-zinc-700 dark:bg-zinc-900";
+  "z-[70] m-0 max-h-none max-w-none rounded-xl border border-outline-strong bg-surface-raised p-0 text-inherit shadow-xl";

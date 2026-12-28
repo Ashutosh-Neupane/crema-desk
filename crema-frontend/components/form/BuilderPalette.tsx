@@ -42,7 +42,7 @@ function Item({ type, label, hint, onAdd }: { type: string; label: string; hint:
         {...listeners}
         className={`crema-lift flex w-full touch-none items-center gap-2 rounded-md border border-transparent px-2 py-1 text-left text-sm text-zinc-700 hover:border-zinc-200 hover:bg-white dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 ${isDragging ? "opacity-50" : ""}`}
       >
-        <Icon className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+        <Icon className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
         <span className="truncate">{label}</span>
       </button>
     </li>
@@ -52,13 +52,13 @@ function Item({ type, label, hint, onAdd }: { type: string; label: string; hint:
 export function BuilderPalette({ onAdd }: { onAdd: (type: string) => void }) {
   return (
     <nav aria-label="Add a field" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain">
-      <p className="mb-2 px-2 text-xs font-medium text-zinc-500">Add</p>
+      <p className="mb-2 px-2 text-xs font-medium text-ink-muted">Add</p>
       <ul className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
         {PALETTE.map((p) => (
           <Item key={p.type} {...p} onAdd={() => onAdd(p.type)} />
         ))}
       </ul>
-      <p className="mt-2 hidden px-2 text-xs text-zinc-500 lg:block">Click to add, or drag into the form. Every type is in the field&apos;s Type list.</p>
+      <p className="mt-2 hidden px-2 text-xs text-ink-muted lg:block">Click to add, or drag into the form. Every type is in the field&apos;s Type list.</p>
     </nav>
   );
 }

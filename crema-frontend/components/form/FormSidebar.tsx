@@ -17,11 +17,11 @@ import type { UserAction } from "@/lib/form/FormController";
 
 /** one group of the sidebar: flat, divided from the one above by a rule (Desk form/sidebar), not a box each */
 const card = "border-t border-[var(--border-color)] pt-3 first:border-t-0 first:pt-0";
-const head = "flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400";
-const addBtn = "ml-auto rounded p-0.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200";
+const head = "flex items-center gap-1.5 text-xs font-medium text-ink-muted";
+const addBtn = "ml-auto rounded p-0.5 text-ink-muted hover:bg-surface-hover hover:text-zinc-700 dark:hover:text-zinc-200";
 const NO_FOLLOW = new Set(["Communication", "ToDo", "Email Unsubscribe", "File", "Comment", "Email Account", "Email Domain"]);
-const chipX = "rounded-full p-0.5 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-700 dark:hover:bg-zinc-700";
-const toggleBtn = "items-center gap-1.5 rounded-md px-2 py-1 text-xs text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100";
+const chipX = "rounded-full p-0.5 text-ink-muted hover:bg-zinc-200 hover:text-zinc-700 dark:hover:bg-zinc-700";
+const toggleBtn = "items-center gap-1.5 rounded-md px-2 py-1 text-xs text-ink-muted hover:bg-surface-hover hover:text-ink disabled:opacity-50";
 
 type Adding = null | "assign" | "tag" | "share";
 /** run a sidebar call, toast, then reload the doc + docinfo */
@@ -107,7 +107,7 @@ export default function FormSidebar({
         // Frappe's _follow_document refuses these (document_follow.py); Desk hides the control
         canFollow={!!trackChanges && user !== "Administrator" && !NO_FOLLOW.has(dt)}
       />
-      <div className={`${card} space-y-1 text-xs text-zinc-500`}>
+      <div className={`${card} space-y-1 text-xs text-ink-muted`}>
         <p>
           Created by <b className="font-medium text-zinc-700 dark:text-zinc-300">{String(doc.owner ?? "")}</b> · {timeAgo(doc.creation)}
         </p>
@@ -147,7 +147,7 @@ function SectionHead({ icon, title, addLabel, onAdd, empty, children }: { icon: 
   return (
     <h3 className={`${head} ${empty ? "" : "mb-2"}`}>
       {icon} {title}
-      {empty && <span className="font-normal text-zinc-500">· {empty}</span>}
+      {empty && <span className="font-normal text-ink-muted">· {empty}</span>}
       {children}
       {onAdd && (
         <button type="button" className={addBtn} aria-label={addLabel} onClick={onAdd}>
@@ -262,7 +262,7 @@ function Tags({ dt, dn, canWrite, act, open, onOpen, onClose, tags }: AddablePro
           }}
           placeholder="Tag name, Enter to add"
           aria-label="New tag"
-          className="mb-2 h-8 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+          className="mb-2 h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm"
         />
       )}
       {tags.length ? (
@@ -310,7 +310,7 @@ function SharedWith({ dt, dn, canWrite, act, open, onOpen, onClose, shared }: Ad
             return (
               <li key={who} className="flex items-center gap-2">
                 <span className="min-w-0 flex-1 truncate text-zinc-700 dark:text-zinc-200">{who}</span>
-                <span className="text-xs text-zinc-500">{s.write ? "can edit" : "can view"}</span>
+                <span className="text-xs text-ink-muted">{s.write ? "can edit" : "can view"}</span>
                 {canWrite && <RemoveButton label={`Stop sharing with ${who}`} onClick={() => unshare(s, who)} />}
               </li>
             );

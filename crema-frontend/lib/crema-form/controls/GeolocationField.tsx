@@ -184,7 +184,7 @@ export default function GeolocationField({ field, value, onChange, disabled }: F
   }, [value]);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-300 dark:border-zinc-700" data-fieldname={field.fieldname}>
+    <div className="overflow-hidden rounded-lg border border-outline-strong" data-fieldname={field.fieldname}>
       <div ref={host} role="application" aria-label={`${label} map`} className="z-0 h-[400px] w-full" />
     </div>
   );

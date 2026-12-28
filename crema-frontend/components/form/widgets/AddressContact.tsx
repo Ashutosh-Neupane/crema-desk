@@ -97,14 +97,14 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
 
   const newBtn = (label: string, sm: boolean) =>
     readOnly ? null : (
-      <button type="button" onClick={create} className={`inline-flex items-center gap-1 rounded-md border border-zinc-200 px-2 text-sm hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800 ${sm ? "h-7" : "h-8"}`}>
+      <button type="button" onClick={create} className={`inline-flex items-center gap-1 rounded-md border border-outline-strong px-2 text-sm hover:bg-surface-hover ${sm ? "h-7" : "h-8"}`}>
         <Plus className="h-3.5 w-3.5" aria-hidden /> {label}
       </button>
     );
 
   if (!sorted.length) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-zinc-300 p-6 text-sm text-zinc-500 dark:border-zinc-700">
+      <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-outline-strong p-6 text-sm text-ink-muted">
         {g.doctype === "Address" ? <MapPin className="h-6 w-6" aria-hidden /> : <User className="h-6 w-6" aria-hidden />}
         <span>No {g.plural} added yet</span>
         {newBtn(`New ${g.doctype}`, false)}
@@ -114,7 +114,7 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
 
   const line = (icon: React.ReactNode, title: string, body: React.ReactNode) => (
     <div className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300" title={title}>
-      <span className="text-zinc-500">{icon}</span>
+      <span className="text-ink-muted">{icon}</span>
       {body}
     </div>
   );
@@ -133,22 +133,22 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
                 : "";
           const mobile = r.mobile_no !== r.phone ? s(r.mobile_no) : "";
           return (
-            <div key={r.name} data-name={r.name} className="relative space-y-1 rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">
+            <div key={r.name} data-name={r.name} className="relative space-y-1 rounded-lg border border-outline p-3">
               <div className="absolute right-2 top-2">
-                <button type="button" aria-label="Options" aria-haspopup="menu" aria-expanded={menu === r.name} onClick={() => setMenu(menu === r.name ? null : r.name)} className="rounded p-1 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                <button type="button" aria-label="Options" aria-haspopup="menu" aria-expanded={menu === r.name} onClick={() => setMenu(menu === r.name ? null : r.name)} className="rounded p-1 text-ink-muted hover:bg-surface-hover">
                   <Ellipsis className="h-4 w-4" aria-hidden />
                 </button>
                 {menu === r.name && (
-                  <div role="menu" className="absolute right-0 z-10 mt-1 w-44 rounded-md border border-zinc-200 bg-white py-1 text-sm shadow-md dark:border-zinc-700 dark:bg-zinc-900">
-                    <Link role="menuitem" href={`${doctypeUrl(g.doctype)}/${enc(r.name)}`} className="block px-3 py-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800">
+                  <div role="menu" className="absolute right-0 z-10 mt-1 w-44 rounded-md border border-outline-strong bg-surface-raised py-1 text-sm shadow-md">
+                    <Link role="menuitem" href={`${doctypeUrl(g.doctype)}/${enc(r.name)}`} className="block px-3 py-1.5 hover:bg-surface-hover">
                       Edit
                     </Link>
                     {!readOnly && (
                       <>
-                        <button type="button" role="menuitem" onClick={() => void (isPrimary ? unsetPrimary(r) : setPrimary(r))} className="block w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800">
+                        <button type="button" role="menuitem" onClick={() => void (isPrimary ? unsetPrimary(r) : setPrimary(r))} className="block w-full px-3 py-1.5 text-left hover:bg-surface-hover">
                           {isPrimary ? "Unset as Primary" : "Set as Primary"}
                         </button>
-                        <button type="button" role="menuitem" onClick={() => unlink(r)} className="block w-full px-3 py-1.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800">
+                        <button type="button" role="menuitem" onClick={() => unlink(r)} className="block w-full px-3 py-1.5 text-left hover:bg-surface-hover">
                           Unlink {g.doctype}
                         </button>
                       </>
@@ -160,9 +160,9 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
                 <Link href={`${doctypeUrl(g.doctype)}/${enc(r.name)}`} className="font-semibold text-zinc-900 hover:underline dark:text-zinc-100" aria-label={`Edit ${r.name}`}>
                   {g.doctype === "Address" ? s(r.address_title) : `${s(r.first_name)} ${s(r.last_name)}`.trim()}
                 </Link>
-                {isPrimary && <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">Primary</span>}
+                {isPrimary && <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-ink-muted dark:bg-zinc-800">Primary</span>}
               </div>
-              {tags && <div className="text-xs text-zinc-500">{tags}</div>}
+              {tags && <div className="text-xs text-ink-muted">{tags}</div>}
               {g.doctype === "Address" ? (
                 // server-rendered by get_address_display (escaped by Frappe), exactly as Desk's template does
                 <div className="address-display text-sm text-zinc-700 dark:text-zinc-300" dangerouslySetInnerHTML={{ __html: sanitizeHtml(s(r.display)) }} />
@@ -172,7 +172,7 @@ export function AddressContact({ ctl, readOnly, fieldname }: WidgetProps & { fie
                   {!!r.phone && line(<Phone className="h-3.5 w-3.5" aria-hidden />, "Primary Phone", <a href={`tel:${s(r.phone)}`}>{s(r.phone)}</a>)}
                   {!!mobile && line(<Smartphone className="h-3.5 w-3.5" aria-hidden />, "Primary Mobile", <a href={`tel:${mobile}`}>{mobile}</a>)}
                   {!!r.email_id && line(<Mail className="h-3.5 w-3.5" aria-hidden />, "Primary Email", <a href={`mailto:${s(r.email_id)}`}>{s(r.email_id)}</a>)}
-                  {!r.designation && !r.phone && !mobile && !r.email_id && <div className="text-sm text-zinc-500">No contact details</div>}
+                  {!r.designation && !r.phone && !mobile && !r.email_id && <div className="text-sm text-ink-muted">No contact details</div>}
                 </>
               )}
             </div>

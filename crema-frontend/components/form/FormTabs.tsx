@@ -35,7 +35,7 @@ export default function FormTabs({
   const inMenu = new Set(overflow.map((t) => t.fieldname));
   const inBar = tabs.filter((t) => !inMenu.has(t.fieldname));
   return (
-    <div className={`flex items-center gap-1 overflow-x-auto border-b border-zinc-200 dark:border-zinc-800 ${compact ? "" : "px-3"}`} role="tablist">
+    <div className={`flex items-center gap-1 overflow-x-auto border-b border-outline ${compact ? "" : "px-3"}`} role="tablist">
       {inBar.map((t) => {
         const n = errors(t.fieldname);
         return (
@@ -48,8 +48,8 @@ export default function FormTabs({
             className={[
               "relative whitespace-nowrap px-3 py-3 text-sm transition-colors",
               t.fieldname === current
-                ? "font-medium text-zinc-900 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-zinc-900 dark:text-zinc-100 dark:after:bg-zinc-100"
-                : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
+                ? "font-medium text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-zinc-900 dark:after:bg-zinc-100"
+                : "text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200",
             ].join(" ")}
           >
             {t.label}
@@ -66,7 +66,7 @@ export default function FormTabs({
       })}
       {overflow.length > 0 && (
         <DropdownMenu>
-          <DropdownMenuTrigger className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-3 text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">
+          <DropdownMenuTrigger className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-3 text-sm text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200">
             More {overflow.some((t) => errors(t.fieldname) > 0) && <span className="inline-block h-1.5 w-1.5 rounded-full bg-red-500" />}
             <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
           </DropdownMenuTrigger>

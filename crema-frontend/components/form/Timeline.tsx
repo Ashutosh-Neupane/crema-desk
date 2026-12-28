@@ -224,10 +224,10 @@ export default function Timeline({
   const dot = "absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-zinc-300 dark:border-zinc-900 dark:bg-zinc-600";
 
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900" aria-label="Activity">
+    <section className="rounded-lg border border-outline bg-surface-raised p-4" aria-label="Activity">
       <div className="mb-3 flex items-center gap-2">
-        <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Activity</h2>
-        <button type="button" onClick={() => setComposing(true)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1 text-xs text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+        <h2 className="text-sm font-semibold text-ink">Activity</h2>
+        <button type="button" onClick={() => setComposing(true)} className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-outline-strong px-2.5 py-1 text-xs text-zinc-700 hover:bg-surface-hover dark:text-zinc-200">
           <Mail className="h-3.5 w-3.5" aria-hidden /> New Email
         </button>
       </div>
@@ -247,13 +247,13 @@ export default function Timeline({
           }}
           rows={2}
           placeholder="Add a comment — @ to mention, ⌘↵ to post"
-          className="flex-1 resize-y rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+          className="flex-1 resize-y rounded-lg border border-outline-strong bg-white px-3 py-2 text-sm text-ink dark:bg-zinc-950"
         />
         <button type="button" onClick={() => void post()} disabled={!text.trim()} aria-label="Post comment" className="self-end rounded-lg bg-zinc-900 p-2.5 text-white disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900">
           <Send className="h-4 w-4" aria-hidden />
         </button>
         {suggest && suggest.items.length > 0 && (
-          <ul role="listbox" aria-label="Mention a user" className="absolute left-0 top-full z-30 mt-1 w-64 rounded-lg border border-zinc-200 bg-white py-1 text-sm shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+          <ul role="listbox" aria-label="Mention a user" className="absolute left-0 top-full z-30 mt-1 w-64 rounded-lg border border-outline-strong bg-surface-raised py-1 text-sm shadow-lg">
             {suggest.items.map((u, i) => (
               <li
                 key={u.value}
@@ -263,23 +263,23 @@ export default function Timeline({
                   e.preventDefault();
                   pickMention(u);
                 }}
-                className={`cursor-pointer px-3 py-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800 ${i === 0 ? "bg-zinc-50 dark:bg-zinc-800/60" : ""}`}
+                className={`cursor-pointer px-3 py-1.5 hover:bg-surface-hover ${i === 0 ? "bg-zinc-50 dark:bg-zinc-800/60" : ""}`}
               >
-                <span className="block truncate text-zinc-900 dark:text-zinc-100">{u.description || u.value}</span>
-                <span className="block truncate text-xs text-zinc-500">{u.value}</span>
+                <span className="block truncate text-ink">{u.description || u.value}</span>
+                <span className="block truncate text-xs text-ink-muted">{u.value}</span>
               </li>
             ))}
           </ul>
         )}
       </div>
 
-      <ol className="relative mt-5 space-y-3 border-l border-zinc-200 pl-4 dark:border-zinc-800">
+      <ol className="relative mt-5 space-y-3 border-l border-outline pl-4">
         {entries.map((t) => (
           <li key={`${t.kind}:${t.name}`} className="text-sm">
             <span className={dot} aria-hidden />
             {t.kind === "comment" ? (
               <div className="group rounded-lg bg-zinc-50 px-3 py-2 dark:bg-zinc-800/60" aria-label={`Comment by ${t.by}`}>
-                <div className="flex items-center gap-2 text-xs text-zinc-500">
+                <div className="flex items-center gap-2 text-xs text-ink-muted">
                   <MessageSquare className="h-3 w-3" aria-hidden />
                   <b className="font-medium text-zinc-700 dark:text-zinc-300">{t.by}</b> · {timeAgo(t.at)}
                   {(t.by === user || t.email === user) && editing?.name !== t.name && (
@@ -305,38 +305,38 @@ export default function Timeline({
                         if (e.key === "Escape") setEditing(null);
                       }}
                       rows={2}
-                      className="w-full rounded-md border border-zinc-300 bg-white px-2 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+                      className="w-full rounded-md border border-outline-strong bg-white px-2 py-1 text-sm dark:bg-zinc-950"
                     />
                     <div className="flex gap-2 text-xs">
                       <button type="button" onClick={() => void saveEdit()} className="rounded-md bg-zinc-900 px-2.5 py-1 text-white dark:bg-zinc-100 dark:text-zinc-900">
                         Save
                       </button>
-                      <button type="button" onClick={() => setEditing(null)} className="rounded-md px-2.5 py-1 text-zinc-600 hover:bg-zinc-200 dark:text-zinc-300 dark:hover:bg-zinc-700">
+                      <button type="button" onClick={() => setEditing(null)} className="rounded-md px-2.5 py-1 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-700">
                         Cancel
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="mt-1 text-zinc-800 dark:text-zinc-200 [&_.mention]:rounded [&_.mention]:bg-blue-50 [&_.mention]:px-0.5 [&_.mention]:text-blue-700 dark:[&_.mention]:bg-blue-950/50 dark:[&_.mention]:text-blue-300" dangerouslySetInnerHTML={{ __html: sanitizeHtml(t.html) }} />
+                  <div className="mt-1 text-ink [&_.mention]:rounded [&_.mention]:bg-blue-50 [&_.mention]:px-0.5 [&_.mention]:text-blue-700 dark:[&_.mention]:bg-blue-950/50 dark:[&_.mention]:text-blue-300" dangerouslySetInnerHTML={{ __html: sanitizeHtml(t.html) }} />
                 )}
               </div>
             ) : t.kind === "email" ? (
-              <details className="rounded-lg border border-zinc-200 px-3 py-2 dark:border-zinc-700">
+              <details className="rounded-lg border border-outline-strong px-3 py-2">
                 <summary className="cursor-pointer list-none">
-                  <div className="flex items-center gap-2 text-xs text-zinc-500">
+                  <div className="flex items-center gap-2 text-xs text-ink-muted">
                     <Mail className="h-3 w-3" aria-hidden />
                     <b className="font-medium text-zinc-700 dark:text-zinc-300">{t.by}</b> {t.received ? "sent an email" : `emailed ${t.to}`} · {timeAgo(t.at)}
                   </div>
-                  <div className="mt-0.5 font-medium text-zinc-900 dark:text-zinc-100">{t.subject}</div>
+                  <div className="mt-0.5 font-medium text-ink">{t.subject}</div>
                 </summary>
-                <div className="mt-2 border-t border-zinc-100 pt-2 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300" dangerouslySetInnerHTML={{ __html: sanitizeHtml(t.html) }} />
+                <div className="mt-2 border-t border-outline pt-2 text-zinc-700 dark:text-zinc-300" dangerouslySetInnerHTML={{ __html: sanitizeHtml(t.html) }} />
               </details>
             ) : t.kind === "version" ? (
-              <div className="text-zinc-600 dark:text-zinc-400">
-                <b className="font-medium text-zinc-800 dark:text-zinc-200">{t.by}</b> {t.lines[0]}
-                {t.lines.length > 1 && <span className="text-zinc-500"> and {t.lines.length - 1} more</span>} · {timeAgo(t.at)}
+              <div className="text-ink-muted">
+                <b className="font-medium text-ink">{t.by}</b> {t.lines[0]}
+                {t.lines.length > 1 && <span className="text-ink-muted"> and {t.lines.length - 1} more</span>} · {timeAgo(t.at)}
                 {t.lines.length > 1 && (
-                  <ul className="mt-1 list-disc pl-5 text-xs text-zinc-500">
+                  <ul className="mt-1 list-disc pl-5 text-xs text-ink-muted">
                     {t.lines.slice(1).map((l) => (
                       <li key={l}>{l}</li>
                     ))}
@@ -344,15 +344,15 @@ export default function Timeline({
                 )}
               </div>
             ) : (
-              <div className="text-zinc-600 dark:text-zinc-400 [&_a]:underline">
+              <div className="text-ink-muted [&_a]:underline">
                 <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(t.html) }} /> · {timeAgo(t.at)}
               </div>
             )}
           </li>
         ))}
-        <li className="text-sm text-zinc-600 dark:text-zinc-400">
+        <li className="text-sm text-ink-muted">
           <span className={dot} aria-hidden />
-          <b className="font-medium text-zinc-800 dark:text-zinc-200">{String(doc.owner ?? "")}</b> created this · {timeAgo(doc.creation)}
+          <b className="font-medium text-ink">{String(doc.owner ?? "")}</b> created this · {timeAgo(doc.creation)}
         </li>
       </ol>
 

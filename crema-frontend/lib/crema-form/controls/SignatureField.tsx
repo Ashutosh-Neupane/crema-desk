@@ -82,7 +82,7 @@ export default function SignatureField({ field, value, onChange, disabled }: Fie
         ref={canvasRef}
         width={400}
         height={150}
-        className={`w-full rounded-lg border border-zinc-300 bg-white touch-none dark:border-zinc-700 dark:bg-zinc-900 ${disabled || field.read_only ? "opacity-60" : "cursor-crosshair"}`}
+        className={`w-full rounded-lg border border-outline-strong bg-surface-raised touch-none ${disabled || field.read_only ? "opacity-60" : "cursor-crosshair"}`}
         onMouseDown={startDraw}
         onMouseMove={draw}
         onMouseUp={endDraw}

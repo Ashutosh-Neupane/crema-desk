@@ -16,7 +16,7 @@ const HEADLINE: Record<string, string> = {
   orange: "border-orange-200 bg-orange-50 text-orange-900 dark:border-orange-900 dark:bg-orange-950/40 dark:text-orange-200",
   red: "border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200",
   green: "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200",
-  white: "border-zinc-200 bg-white text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200",
+  white: "border-outline-strong bg-surface-raised text-ink",
 };
 // Desk indicator colours (.indicator.green, …)
 const DOT: Record<string, string> = {
@@ -60,18 +60,18 @@ export default function FormDashboard({ state }: { state: DashboardState }) {
   if (!state.indicators.length && !state.progress.length && !sections.length) return null;
   // a hidden dashboard keeps its sections mounted (dashboard.hide only hides them in Desk), so they stay the script's
   return (
-    <section aria-label="Dashboard" hidden={state.hidden} className="space-y-4 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+    <section aria-label="Dashboard" hidden={state.hidden} className="space-y-4 rounded-lg border border-outline bg-surface-raised p-4">
       {state.progress.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2">
           {state.progress.map((p) => (
             <div key={p.title} title={p.title}>
-              <div className="mb-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">{p.title}</div>
+              <div className="mb-1 text-xs font-medium text-ink-muted">{p.title}</div>
               <div className="flex h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800" role="progressbar" aria-label={p.title} aria-valuenow={parseFloat(p.bars[0]?.width ?? "0")} aria-valuemin={0} aria-valuemax={100}>
                 {p.bars.map((b, i) => (
                   <div key={i} title={b.title} style={{ width: b.width }} className={/danger/.test(b.progress_class ?? "") ? "bg-red-500" : /warning/.test(b.progress_class ?? "") ? "bg-amber-400" : "bg-emerald-500"} />
                 ))}
               </div>
-              {p.message && <p className="mt-1 text-xs text-zinc-500">{p.message}</p>}
+              {p.message && <p className="mt-1 text-xs text-ink-muted">{p.message}</p>}
             </div>
           ))}
         </div>
@@ -89,7 +89,7 @@ export default function FormDashboard({ state }: { state: DashboardState }) {
       )}
       {sections.map((s) => (
         <details key={s.id} open className="group">
-          {s.label && <summary className="cursor-pointer text-sm font-semibold text-zinc-800 dark:text-zinc-200">{s.label}</summary>}
+          {s.label && <summary className="cursor-pointer text-sm font-semibold text-ink">{s.label}</summary>}
           <div className={s.label ? "mt-2" : ""}>
             <HtmlHost el={s.node} />
           </div>

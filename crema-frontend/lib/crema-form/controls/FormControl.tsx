@@ -164,7 +164,7 @@ function FieldControl({ field, value, onChange, error, disabled = false, doc, ge
       {field.description && !error && (
         // Desk renders descriptions as HTML (links, <b>, <br>) — sanitized here
         // react-doctor-disable-next-line dangerous-html-sink
-        <span className="text-xs text-zinc-500 dark:text-zinc-400 [&_a]:underline" dangerouslySetInnerHTML={{ __html: sanitizeHtml(String(field.description)) }} />
+        <span className="text-xs text-ink-muted [&_a]:underline" dangerouslySetInnerHTML={{ __html: sanitizeHtml(String(field.description)) }} />
       )}
     </div>
   );

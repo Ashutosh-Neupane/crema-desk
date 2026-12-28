@@ -55,7 +55,7 @@ function EditCell({
   onChange,
 }: Omit<CellProps, "readOnly"> & { value: unknown; display: string; onChange: (v: unknown) => void }) {
   const label = df.label ?? df.fieldname;
-  const base = `h-8 w-full rounded-md border bg-transparent px-2 text-sm text-zinc-900 focus:bg-white focus:outline-none dark:text-zinc-100 dark:focus:bg-zinc-900 ${error ? "border-red-400" : "border-transparent hover:border-zinc-200 focus:border-zinc-400 dark:hover:border-zinc-700"}`;
+  const base = `h-8 w-full rounded-md border bg-transparent px-2 text-sm text-ink focus:bg-white focus:outline-none dark:focus:bg-zinc-900 ${error ? "border-red-400" : "border-transparent hover:border-zinc-200 focus:border-zinc-400 dark:hover:border-zinc-700"}`;
   const text = typeof value === "string" ? value : null;
   switch (df.fieldtype) {
     case "Link":

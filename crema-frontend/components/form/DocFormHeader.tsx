@@ -17,8 +17,8 @@ import type { PrimaryAction } from "@/components/form/docFormRules";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
 
 const enc = encodeURIComponent;
-const btnCls = "rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800";
-const iconBtn = "rounded-lg border border-zinc-200 bg-white p-2 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800";
+const btnCls = "rounded-lg border border-outline-strong bg-surface-raised px-3 py-2 text-sm text-ink hover:bg-surface-hover";
+const iconBtn = "rounded-lg border border-outline-strong bg-surface-raised p-2 hover:bg-surface-hover";
 const darkBtn = "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200";
 
 /** custom buttons: ungrouped as buttons, grouped as dropdowns (Desk "Create ▾") */
@@ -100,7 +100,7 @@ export function MainActions({ canAmend, onAmend, transitions, wfBusy, onTransiti
           onClick={() => onPrimary(primary)}
           className={[
             "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-60",
-            primary.kind === "cancel" ? "border border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100" : darkBtn,
+            primary.kind === "cancel" ? "border border-outline-strong bg-surface-raised text-ink hover:bg-zinc-50" : darkBtn,
           ].join(" ")}
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -132,7 +132,7 @@ function MoreMenu({ doctype, name, can, allowCopy, canRename, canDelete, isSyste
   return (
     <DropdownMenu>
       <DropdownMenuTrigger aria-label="More actions" className={iconBtn}>
-        <MoreHorizontal className="h-4 w-4 text-zinc-600 dark:text-zinc-300" />
+        <MoreHorizontal className="h-4 w-4 text-ink-muted" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
         {can("create") && <DropdownMenuItem onClick={() => router.push(`${doctypeUrl(doctype)}/new`)}><Plus className="h-4 w-4" /> New {doctype}</DropdownMenuItem>}
@@ -209,9 +209,9 @@ export function DocFormHeader({
   return (
     // sticks under the navbar so actions stay reachable on long forms
     <div className="sticky top-12 z-20 -mx-gutter flex flex-wrap items-center gap-x-3 gap-y-2 bg-[var(--bg-color)]/95 px-gutter py-2 backdrop-blur">
-      <h1 className="min-w-0 truncate text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+      <h1 className="min-w-0 truncate text-xl font-semibold text-ink">
         {onRename ? (
-          <button type="button" onClick={onRename} title="Rename" className="max-w-full truncate rounded px-1 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800">
+          <button type="button" onClick={onRename} title="Rename" className="max-w-full truncate rounded px-1 text-left hover:bg-surface-hover">
             {title}
           </button>
         ) : (
@@ -224,22 +224,22 @@ export function DocFormHeader({
         {!phone && <CustomButtons buttons={buttons} />}
         {showNav && (
           <span className="inline-flex">
-            <button type="button" onClick={() => onNavigate(true)} aria-label="Previous document" title="Previous document (⇧⌘<)" className="rounded-l-lg border border-zinc-200 bg-white p-2 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800">
-              <ChevronLeft className="h-4 w-4 text-zinc-600 dark:text-zinc-300" />
+            <button type="button" onClick={() => onNavigate(true)} aria-label="Previous document" title="Previous document (⇧⌘<)" className="rounded-l-lg border border-outline-strong bg-surface-raised p-2 hover:bg-surface-hover">
+              <ChevronLeft className="h-4 w-4 text-ink-muted" />
             </button>
-            <button type="button" onClick={() => onNavigate(false)} aria-label="Next document" title="Next document (⇧⌘>)" className="-ml-px rounded-r-lg border border-zinc-200 bg-white p-2 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800">
-              <ChevronRight className="h-4 w-4 text-zinc-600 dark:text-zinc-300" />
+            <button type="button" onClick={() => onNavigate(false)} aria-label="Next document" title="Next document (⇧⌘>)" className="-ml-px rounded-r-lg border border-outline-strong bg-surface-raised p-2 hover:bg-surface-hover">
+              <ChevronRight className="h-4 w-4 text-ink-muted" />
             </button>
           </span>
         )}
         {saved && (
           <Link href={`/desk/print/${enc(more.doctype)}/${enc(more.name)}`} aria-label="Print" title="Print (⌘P)" className={iconBtn}>
-            <Printer className="h-4 w-4 text-zinc-600 dark:text-zinc-300" />
+            <Printer className="h-4 w-4 text-ink-muted" />
           </Link>
         )}
         {saved && <MoreMenu {...more} />}
         {onDiscard && (
-          <button type="button" onClick={onDiscard} className="rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
+          <button type="button" onClick={onDiscard} className="rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-surface-hover hover:text-ink">
             Discard
           </button>
         )}
@@ -252,7 +252,7 @@ export function DocFormHeader({
 /** phones: custom buttons and the main actions in a bar at the bottom */
 export function DocFormBottomBar({ buttons, actions }: { buttons: CustomButton[]; actions: MainActionsProps }) {
   return (
-    <div role="toolbar" aria-label="Document actions" className="fixed inset-x-0 bottom-0 z-30 mb-0 flex items-center gap-2 border-t border-zinc-200 bg-[var(--bg-color)]/95 px-gutter pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur dark:border-zinc-800">
+    <div role="toolbar" aria-label="Document actions" className="fixed inset-x-0 bottom-0 z-30 mb-0 flex items-center gap-2 border-t border-outline bg-[var(--bg-color)]/95 px-gutter pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur">
       <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none]">
         <CustomButtons buttons={buttons} />
       </div>

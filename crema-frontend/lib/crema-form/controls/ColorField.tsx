@@ -17,15 +17,15 @@ const CHECKER = "repeating-conic-gradient(#e4e4e7 0 25%, #fff 0 50%) 0 0 / 8px 8
 /** color.js picker: Desk's swatches and a custom colour (a non-modal popover, so an open <dialog>) */
 function ColourPalette({ label, current, onPick }: { label: string; current: string; onPick: (c: string, close: boolean) => void }) {
   return (
-    <dialog open aria-label={`${label} colours`} className="absolute left-0 top-full z-40 m-0 mt-1 w-56 rounded-lg border border-zinc-200 bg-white p-2 text-inherit shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+    <dialog open aria-label={`${label} colours`} className="absolute left-0 top-full z-40 m-0 mt-1 w-56 rounded-lg border border-outline-strong bg-surface-raised p-2 text-inherit shadow-lg">
       <div className="grid grid-cols-7 gap-1.5">
         {SWATCHES.map((c) => (
           <button key={c} type="button" aria-label={c} title={c} onClick={() => onPick(c, true)} className={`h-6 w-6 rounded-full ${c.toLowerCase() === current.toLowerCase() ? "ring-2 ring-zinc-900 ring-offset-1 dark:ring-white" : ""}`} style={{ background: c }} />
         ))}
       </div>
-      <label className="mt-2 flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+      <label className="mt-2 flex items-center gap-2 text-xs text-ink-muted">
         Custom
-        <input type="color" aria-label={`${label} custom colour`} value={VALID.test(current) ? current : "#000000"} onChange={(e) => onPick(e.target.value, false)} className="h-6 w-10 cursor-pointer rounded border border-zinc-300 bg-white p-0 dark:border-zinc-700" />
+        <input type="color" aria-label={`${label} custom colour`} value={VALID.test(current) ? current : "#000000"} onChange={(e) => onPick(e.target.value, false)} className="h-6 w-10 cursor-pointer rounded border border-outline-strong bg-white p-0" />
       </label>
     </dialog>
   );
@@ -60,7 +60,7 @@ export default function ColorField({ field, inputId, value, onChange, disabled, 
           aria-expanded={open}
           disabled={readOnly}
           onClick={() => setOpen((o) => !o)}
-          className="h-6 w-6 shrink-0 rounded border border-zinc-300 dark:border-zinc-600"
+          className="h-6 w-6 shrink-0 rounded border border-outline-strong"
           style={{ background: VALID.test(current) ? current : CHECKER }}
         />
         <input
@@ -78,7 +78,7 @@ export default function ColorField({ field, inputId, value, onChange, disabled, 
             e.preventDefault();
             commitText();
           }}
-          className="min-w-0 flex-1 bg-transparent font-mono text-sm text-zinc-900 focus:outline-none dark:text-zinc-100"
+          className="min-w-0 flex-1 bg-transparent font-mono text-sm text-ink focus:outline-none"
         />
       </div>
       {bad && <p className="mt-1 text-xs text-red-600">Use a colour like #1f8cad</p>}

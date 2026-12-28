@@ -21,13 +21,13 @@ export default function TextEditorField({ field, inputId, value, onChange, disab
   const readOnly = disabled || !!field.read_only;
 
   if (readOnly) {
-    if (isEmptyHtml(html)) return <div id={inputId ?? field.fieldname} className="text-sm text-zinc-500">—</div>;
+    if (isEmptyHtml(html)) return <div id={inputId ?? field.fieldname} className="text-sm text-ink-muted">—</div>;
     return (
       <div
         id={inputId ?? field.fieldname}
         role="document"
         aria-label={field.label || field.fieldname}
-        className="crema-rich rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+        className="crema-rich rounded-lg bg-surface-base px-3 py-2 text-sm text-ink"
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }}
       />
     );

@@ -10,7 +10,7 @@ import FormBody from "@/components/form/FormBody";
 import { copyOf } from "@/components/form/gridData";
 import { useBackdropClose } from "@/components/form/useBackdropClose";
 
-const smallBtn = "rounded-md border border-zinc-200 px-2 py-1 text-xs text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const smallBtn = "rounded-md border border-outline-strong px-2 py-1 text-xs text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 interface Props {
   ctl: FormController;
@@ -42,16 +42,16 @@ export default function GridRowEditor({ ctl, df, meta, row, rowCount, readOnly, 
 
   return (
     <div ref={backdrop} className="fixed inset-0 z-50 flex justify-end bg-black/30">
-      <dialog open aria-modal="true" aria-label={`Editing row ${row.idx}`} className="static m-0 flex h-full max-h-none w-full max-w-2xl flex-col border-0 bg-zinc-50 p-0 text-inherit shadow-2xl dark:bg-zinc-950">
-        <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 bg-white px-4 py-3 sm:px-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+      <dialog open aria-modal="true" aria-label={`Editing row ${row.idx}`} className="static m-0 flex h-full max-h-none w-full max-w-2xl flex-col border-0 bg-surface-base p-0 text-inherit shadow-2xl">
+        <div className="flex flex-wrap items-center gap-2 border-b border-outline bg-surface-raised px-4 py-3 sm:px-5">
+          <h3 className="text-sm font-semibold text-ink">
             {df.label} · Row #{row.idx}
           </h3>
           <div className="ml-auto flex flex-wrap items-center gap-1">
             {!readOnly && (
               <>
-                <button type="button" onClick={() => ctl.move_row(table, row.name, -1)} aria-label="Move up" className="rounded p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"><ArrowUp className="h-4 w-4" /></button>
-                <button type="button" onClick={() => ctl.move_row(table, row.name, 1)} aria-label="Move down" className="rounded p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"><ArrowDown className="h-4 w-4" /></button>
+                <button type="button" onClick={() => ctl.move_row(table, row.name, -1)} aria-label="Move up" className="rounded p-1.5 text-ink-muted hover:bg-surface-hover"><ArrowUp className="h-4 w-4" /></button>
+                <button type="button" onClick={() => ctl.move_row(table, row.name, 1)} aria-label="Move down" className="rounded p-1.5 text-ink-muted hover:bg-surface-hover"><ArrowDown className="h-4 w-4" /></button>
                 <button type="button" onClick={() => setMoveTo(String(row.idx))} className={smallBtn}>
                   Move To
                 </button>
@@ -73,7 +73,7 @@ export default function GridRowEditor({ ctl, df, meta, row, rowCount, readOnly, 
                 )}
               </>
             )}
-            <button type="button" onClick={() => onEdit(null)} aria-label="Close" className="rounded p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"><X className="h-4 w-4" /></button>
+            <button type="button" onClick={() => onEdit(null)} aria-label="Close" className="rounded p-1.5 text-ink-muted hover:bg-surface-hover"><X className="h-4 w-4" /></button>
           </div>
         </div>
         {moveTo !== null && (
@@ -121,7 +121,7 @@ function MoveToRow({ value, max, onChange, onCancel, onMove }: { value: string; 
     onMove(Math.min(n, max));
   };
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 bg-white px-5 py-2 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+    <div className="flex flex-wrap items-center gap-2 border-b border-outline bg-surface-raised px-5 py-2 text-xs text-zinc-700 dark:text-zinc-200">
       <label className="flex items-center gap-2">
         Move to Row Number
         <input
@@ -131,13 +131,13 @@ function MoveToRow({ value, max, onChange, onCancel, onMove }: { value: string; 
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && apply()}
-          className="w-20 rounded-md border border-zinc-200 bg-white px-2 py-1 tabular-nums dark:border-zinc-700 dark:bg-zinc-800"
+          className="w-20 rounded-md border border-outline-strong bg-white px-2 py-1 tabular-nums dark:bg-zinc-800"
         />
       </label>
       <button type="button" onClick={apply} className="rounded-md bg-zinc-900 px-2.5 py-1 font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200">
         Update
       </button>
-      <button type="button" onClick={onCancel} className="rounded-md px-2 py-1 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+      <button type="button" onClick={onCancel} className="rounded-md px-2 py-1 text-ink-muted hover:bg-surface-hover">
         Cancel
       </button>
     </div>
