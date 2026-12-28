@@ -23,11 +23,15 @@ export function usePopoverDismiss(open: boolean, close: () => void, anchor: RefO
 }
 
 /** the picker input's classes (full form field, or a compact grid cell) */
-export function pickerInputClass({ compact, error, disabled }: { compact?: boolean; error?: boolean; disabled?: boolean }, extra = ""): string {
+export function pickerInputClass({ compact, outlined, error, disabled }: { compact?: boolean; outlined?: boolean; error?: boolean; disabled?: boolean }, extra = ""): string {
   const tone = error ? "border-red-500 focus:ring-red-500/20" : compact ? "focus:ring-0" : "border-zinc-300 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700";
   return [
     `w-full rounded-lg border bg-white pr-8 text-sm ${extra} text-zinc-900 transition-colors focus:outline-none focus:ring-2 dark:bg-zinc-900 dark:text-zinc-100`,
-    compact ? "h-8 rounded-md border-transparent px-2 hover:border-zinc-200 focus:border-zinc-400 dark:hover:border-zinc-700" : "px-3 py-2",
+    compact && outlined
+      ? "h-8 rounded-md border-zinc-200 px-2 placeholder:text-zinc-500 focus:border-zinc-400 dark:border-zinc-700"
+      : compact
+        ? "h-8 rounded-md border-transparent px-2 hover:border-zinc-200 focus:border-zinc-400 dark:hover:border-zinc-700"
+        : "px-3 py-2",
     tone,
     disabled ? "cursor-not-allowed bg-zinc-100 dark:bg-zinc-800" : "",
   ].join(" ");
