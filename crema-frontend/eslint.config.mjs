@@ -9,7 +9,8 @@ const eslintConfig = defineConfig([
     rules: {
       // Enforce strict TypeScript rules
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
-      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/ban-ts-comment": "error",
       "@typescript-eslint/consistent-type-imports": ["error", { prefer: "type-imports" }],
 
       // Security: disallow dangerous patterns
