@@ -4,6 +4,7 @@ import { memo, useId } from "react";
 import type { FieldControlProps } from "./index";
 import FormField from "./FormField";
 import { sanitizeHtml } from "@/lib/report/columns";
+import { plainLabel } from "@/lib/frappe/plainWords";
 import SelectField from "./SelectField";
 import DateField from "./DateField";
 import DateTimeField from "./DateTimeField";
@@ -153,7 +154,7 @@ function FieldControl({ field, value, onChange, error, disabled = false, doc, ge
     <div data-fieldtype={field.fieldtype} data-fieldname={field.fieldname} className={`flex min-w-0 flex-col gap-1.5 ${field.fullWidth ? "col-span-full" : ""} ${field.bold ? "crema-bold" : ""}`}>
       {showLabel && (
         <label htmlFor={inputId} className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          {field.label || field.fieldname}
+          {plainLabel(field.label || field.fieldname)}
           {/* reqd is 0/1 from Frappe — `{0 && …}` would render a literal "0" */}
           {!!field.reqd && <span aria-hidden="true" className="ml-1 text-red-500">*</span>}
         </label>

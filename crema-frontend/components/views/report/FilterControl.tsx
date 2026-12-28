@@ -6,6 +6,7 @@ import DatePicker from "@/components/form/DatePicker";
 import TimePicker from "@/components/form/TimePicker";
 import MultiSelectFilter from "./MultiSelectFilter";
 import { selectOptions, type FilterValues, type ReportFilter } from "./queryReportTypes";
+import { plainLabel } from "@/lib/frappe/plainWords";
 
 interface ControlProps {
   id: string;
@@ -120,7 +121,7 @@ const CONTROLS: Record<string, { Control: (p: ControlProps) => React.ReactNode; 
 };
 
 export default function FilterControl({ f, value, values, onChange }: { f: ReportFilter; value: unknown; values: FilterValues; onChange: (v: unknown) => void }) {
-  const label = String(f.label ?? f.fieldname);
+  const label = plainLabel(String(f.label ?? f.fieldname));
   const id = `qr-filter-${f.fieldname}`;
   if (f.fieldtype === "Check") {
     return (

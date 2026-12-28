@@ -1,6 +1,7 @@
 "use client";
 
 import type { FieldControlProps } from "./index";
+import { seriesExample } from "@/lib/frappe/plainWords";
 
 export default function SelectField({ field, inputId, value, onChange, disabled, error }: FieldControlProps) {
   const options = String(field.options ?? "")
@@ -8,6 +9,8 @@ export default function SelectField({ field, inputId, value, onChange, disabled,
     .map((s) => s.trim())
     .filter(Boolean);
   const selected = typeof value === "string" ? value : "";
+  // a naming series reads as the name it gives ("SAL-ORD-2026-00001"), not its pattern (critique F10)
+  const series = field.fieldname === "naming_series";
 
   return (
     <select aria-label={field.label || field.fieldname}
@@ -27,8 +30,8 @@ export default function SelectField({ field, inputId, value, onChange, disabled,
     >
       <option value="">{field.reqd ? "Select…" : "--"}</option>
       {options.map((opt) => (
-        <option key={opt} value={opt}>
-          {opt}
+        <option key={opt} value={opt} title={series ? opt : undefined}>
+          {series ? seriesExample(opt) : opt}
         </option>
       ))}
     </select>
