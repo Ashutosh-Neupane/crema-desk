@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/Ashutosh-Neupane/crema-desk/security/advisories/new
+    about: Please don't open a public issue for vulnerabilities.
+  - name: Questions and ideas
+    url: https://github.com/Ashutosh-Neupane/crema-desk/discussions
+    about: Ask, share how you use Crema, propose bigger changes.

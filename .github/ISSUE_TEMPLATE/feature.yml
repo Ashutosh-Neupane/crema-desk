@@ -1,0 +1,11 @@
+name: Idea or feature
+description: Something Crema should do (beyond Desk, or a Desk feature still missing).
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: The problem, description: Who needs this and what they do today }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What you'd like Crema to do }

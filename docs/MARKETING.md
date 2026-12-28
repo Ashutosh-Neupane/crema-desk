@@ -71,7 +71,7 @@ with frappe-react-sdk.
 1. **Drop-in, not a rewrite.** It reads DocType metadata and runs the site's own form, list and report JavaScript.
    ERPNext's Sales Order, Invoice and Stock Entry scripts run unchanged.
 2. **Same server, same rules.** Every action goes through Frappe's own APIs: no new backend, no data migration.
-3. **Verified against Desk.** 50+ browser suites do the same action in Crema and check the result on the server.
+3. **Verified against Desk.** 100+ browser suites do the same action in Crema and check the result on the server.
 4. **Built for the next decade.** React 19, Tailwind 4, responsive layout, themable, accessible.
 
 **What it is not (say it plainly):** not a fork of Frappe, not affiliated with Frappe Technologies, not a hosted
@@ -89,6 +89,12 @@ flows work; see GAPS.md for what doesn't yet."
 ---
 
 ## 2. Make it launch-ready first (before any marketing)
+
+**Status (2026-12-28):** done: CI on every PR (6/9), contributor kit with CONTRIBUTING, SECURITY, code of conduct,
+issue and PR templates, review guide and Discussions (6), install on an existing site behind nginx (3, `DEPLOY.md`),
+privacy check of README and screenshots (10). Still to do before launch: public demo site (1), docker-compose try-out
+(2), video and GIFs (4), docs site (5), licence page (7), v0.1.0 release with a changelog (8). Post drafts:
+[`LAUNCH_POSTS.md`](LAUNCH_POSTS.md).
 
 People try a project once. Each item below removes a reason to leave in the first five minutes.
 
@@ -134,7 +140,7 @@ What hiring managers look for, and where Crema shows it:
 | Signal | Where it shows | To add |
 |---|---|---|
 | Hard problem, clear thinking | L1–L4 compatibility architecture | `docs/architecture.md` with diagrams, and the deep-dive post |
-| Quality discipline | 50+ e2e suites verified against a live backend | CI badges, a "How we test parity" page |
+| Quality discipline | 100+ e2e suites verified against a live backend | CI badges, a "How we test parity" page |
 | Product sense | GAPS.md phases, the phase 2 UX plan, popup-vs-page rule | Before/after screenshots vs Desk |
 | Shipping | Releases, changelog, demo | v0.1 → v0.2 cadence every 4–6 weeks |
 | Communication | README, posts, talk | Case study page on the portfolio site |
@@ -142,7 +148,7 @@ What hiring managers look for, and where Crema shows it:
 Portfolio site: a Crema case study page (problem → approach → architecture → results → what I learned), linking
 the demo, repo, video and the deep-dive post. Profile README: Crema first, with the one-liner and demo link.
 CV line: "Built Crema, an open-source React/Next.js frontend for Frappe/ERPNext that runs existing app scripts
-unchanged; 50+ parity e2e suites."
+unchanged; 100+ parity e2e suites."
 
 ---
 
