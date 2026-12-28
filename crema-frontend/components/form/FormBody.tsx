@@ -142,7 +142,8 @@ export default function FormBody({
     if (df.fieldtype === "Table" || df.fieldtype === "Table MultiSelect") return null;
     if (df.fieldtype === "HTML" && renderHtml) {
       const node = renderHtml(df);
-      if (node !== undefined) return <div key={df.fieldname}>{node}</div>;
+      // data-fieldtype: the HTML field spans its reflowed column like Desk's (globals.css .crema-col rules)
+      if (node !== undefined) return <div key={df.fieldname} data-fieldtype="HTML" className="min-w-0">{node}</div>;
     }
     return (
       <FormControl
@@ -171,6 +172,9 @@ export default function FormBody({
   /** `next`: the section after it in the same tab. An unlabelled one continues this section (Desk draws them as one) */
   const renderSection = (section: (typeof layout.sections)[number], next?: (typeof layout.sections)[number], heading = "") => {
     if (section.depends_on && !evalWith(String(section.depends_on), ctx, parent)) return null;
+    // a script hid the Section Break (hide_field / frm.toggle_display / set_df_property(section, "hidden", 1))
+    const so = overrides[`${overridePrefix}${section.fieldname}`] as { hidden?: unknown } | undefined;
+    if (so && "hidden" in so && so.hidden) return null;
     const cols = (section.columnFields ?? [section.fields]).map((col) => (col as DocField[]).filter((f) => !effective(f)._hidden));
     if (!cols.some((c) => c.length)) return null;
     const plan = planSection({
@@ -194,6 +198,7 @@ export default function FormBody({
     return (
       <FormSection
         key={section.fieldname}
+        fieldname={section.fieldname}
         label={section.showLabel !== false ? (section.label ?? "") : ""}
         plan={plan}
         frame={frame}

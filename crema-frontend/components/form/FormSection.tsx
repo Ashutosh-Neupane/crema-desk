@@ -13,11 +13,12 @@ function Chevron({ closed }: { closed: boolean }) {
 }
 
 /** the label as a plain heading, or as the button that collapses / unfolds the section */
+// `section-head`: Desk's class for the heading (section.js), which some scripts address directly
 function SectionHeading({ heading, plan, onToggle }: { heading: string; plan: SectionPlan; onToggle: () => void }) {
-  if (plan.mode === "plain") return <h2 className={`mb-field ${HEADING}`}>{heading}</h2>;
+  if (plan.mode === "plain") return <h2 className={`section-head mb-field ${HEADING}`}>{heading}</h2>;
   return (
     <button type="button" onClick={onToggle} aria-expanded={!plan.collapsed} className={`flex w-full items-center gap-2 text-left ${plan.collapsed ? "" : "mb-field"}`}>
-      <h2 className={HEADING}>{heading}</h2>
+      <h2 className={`section-head ${HEADING}`}>{heading}</h2>
       {plan.mode === "fold" && plan.collapsed && <span className="text-xs text-ink-muted">{plan.emptyCount} empty</span>}
       <Chevron closed={plan.collapsed} />
     </button>
@@ -34,6 +35,7 @@ function MoreFields({ plan, onMore }: { plan: SectionPlan; onMore: () => void })
 }
 
 export default function FormSection({
+  fieldname,
   label,
   plan,
   frame,
@@ -42,6 +44,9 @@ export default function FormSection({
   onMore,
   renderField,
 }: {
+  /** the Section Break's fieldname: Desk marks the section with it (data-fieldname), and scripts find it so
+   * (shift_assignment_tool.js: [data-fieldname="select_rows_section"] .section-head) */
+  fieldname?: string;
   /** shown label ("" when the section has none or hides it) */
   label: string;
   plan: SectionPlan;
@@ -58,7 +63,7 @@ export default function FormSection({
   const heading = plan.mode === "fold" ? label || "More details" : label;
   const ariaLabel = plan.mode === "fold" ? heading : cards ? label || undefined : undefined;
   return (
-    <section aria-label={ariaLabel} className={frame}>
+    <section aria-label={ariaLabel} data-fieldname={fieldname} className={frame}>
       {heading && <SectionHeading heading={heading} plan={plan} onToggle={onToggle} />}
       {!plan.collapsed && (
         <div data-cols={n} className={`crema-section-grid grid grid-cols-1 gap-x-column gap-y-field ${grid}`}>
