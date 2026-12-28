@@ -14,12 +14,13 @@ import { fileNameFromUrl, uploadFile } from "@/lib/frappe/upload";
 import { timeAgo } from "@/lib/list/format";
 import LinkInput from "@/components/list/LinkInput";
 
-const card = "rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
-const head = "mb-2 flex items-center gap-1.5 text-xs font-medium text-zinc-500";
+/** one group of the sidebar: flat, divided from the one above by a rule (Desk form/sidebar), not a box each */
+const card = "border-t border-[var(--border-color)] pt-3 first:border-t-0 first:pt-0";
+const head = "flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400";
 const addBtn = "ml-auto rounded p-0.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200";
 const NO_FOLLOW = new Set(["Communication", "ToDo", "Email Unsubscribe", "File", "Comment", "Email Account", "Email Domain"]);
 const chipX = "rounded-full p-0.5 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-700 dark:hover:bg-zinc-700";
-const toggleBtn = "items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const toggleBtn = "items-center gap-1.5 rounded-md px-2 py-1 text-xs text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100";
 
 type Adding = null | "assign" | "tag" | "share";
 /** run a sidebar call, toast, then reload the doc + docinfo */
@@ -101,7 +102,7 @@ export default function FormSidebar({
         // Frappe's _follow_document refuses these (document_follow.py); Desk hides the control
         canFollow={!!trackChanges && user !== "Administrator" && !NO_FOLLOW.has(dt)}
       />
-      <div className="space-y-1 px-1 text-xs text-zinc-500">
+      <div className={`${card} space-y-1 text-xs text-zinc-500`}>
         <p>
           Created by <b className="font-medium text-zinc-700 dark:text-zinc-300">{String(doc.owner ?? "")}</b> · {timeAgo(doc.creation)}
         </p>
@@ -113,10 +114,12 @@ export default function FormSidebar({
   );
 }
 
-function SectionHead({ icon, title, addLabel, onAdd, children }: { icon: React.ReactNode; title: string; addLabel?: string; onAdd?: () => void; children?: React.ReactNode }) {
+/** the group's label row; an empty group says so on this row ("Assigned to · Nobody") instead of a line of its own */
+function SectionHead({ icon, title, addLabel, onAdd, empty, children }: { icon: React.ReactNode; title: string; addLabel?: string; onAdd?: () => void; empty?: string; children?: React.ReactNode }) {
   return (
-    <h3 className={head}>
+    <h3 className={`${head} ${empty ? "" : "mb-2"}`}>
       {icon} {title}
+      {empty && <span className="font-normal text-zinc-500">· {empty}</span>}
       {children}
       {onAdd && (
         <button type="button" className={addBtn} aria-label={addLabel} onClick={onAdd}>
@@ -140,7 +143,7 @@ type AssignmentRow = { name?: string; owner?: string; allocated_to?: string };
 function Assignments({ dt, dn, canWrite, act, open, onOpen, onClose, assignments }: AddableProps & { assignments: AssignmentRow[] }) {
   return (
     <section className={card} aria-label="Assigned to">
-      <SectionHead icon={<UserPlus className="h-3.5 w-3.5" aria-hidden />} title="Assigned to" addLabel="Add assignment" onAdd={canWrite ? onOpen : undefined} />
+      <SectionHead icon={<UserPlus className="h-3.5 w-3.5" aria-hidden />} title="Assigned to" empty={assignments.length ? undefined : "Nobody"} addLabel="Add assignment" onAdd={canWrite ? onOpen : undefined} />
       {open && (
         <LinkInput
           doctype="User"
@@ -169,9 +172,7 @@ function Assignments({ dt, dn, canWrite, act, open, onOpen, onClose, assignments
             );
           })}
         </ul>
-      ) : (
-        <p className="text-zinc-500">Nobody</p>
-      )}
+      ) : null}
     </section>
   );
 }
@@ -182,7 +183,7 @@ function Attachments({ dt, dn, canWrite, act, busy, attachments }: SectionProps 
   const fileInput = useRef<HTMLInputElement>(null);
   return (
     <section className={card} aria-label="Attachments">
-      <SectionHead icon={<Paperclip className="h-3.5 w-3.5" aria-hidden />} title="Attachments" addLabel="Attach a file" onAdd={canWrite ? () => fileInput.current?.click() : undefined}>
+      <SectionHead icon={<Paperclip className="h-3.5 w-3.5" aria-hidden />} title="Attachments" empty={attachments.length ? undefined : "None"} addLabel="Attach a file" onAdd={canWrite ? () => fileInput.current?.click() : undefined}>
         {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />}
       </SectionHead>
       <input
@@ -207,9 +208,7 @@ function Attachments({ dt, dn, canWrite, act, busy, attachments }: SectionProps 
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="text-zinc-500">None</p>
-      )}
+      ) : null}
     </section>
   );
 }
@@ -218,7 +217,7 @@ function Tags({ dt, dn, canWrite, act, open, onOpen, onClose, tags }: AddablePro
   const [tagText, setTagText] = useState("");
   return (
     <section className={card} aria-label="Tags">
-      <SectionHead icon={<Tag className="h-3.5 w-3.5" aria-hidden />} title="Tags" addLabel="Add tag" onAdd={canWrite ? onOpen : undefined} />
+      <SectionHead icon={<Tag className="h-3.5 w-3.5" aria-hidden />} title="Tags" empty={tags.length ? undefined : "No tags"} addLabel="Add tag" onAdd={canWrite ? onOpen : undefined} />
       {open && (
         <input
           autoFocus
@@ -247,9 +246,7 @@ function Tags({ dt, dn, canWrite, act, open, onOpen, onClose, tags }: AddablePro
             </span>
           ))}
         </div>
-      ) : (
-        <p className="text-zinc-500">No tags</p>
-      )}
+      ) : null}
     </section>
   );
 }
@@ -263,7 +260,7 @@ function SharedWith({ dt, dn, canWrite, act, open, onOpen, onClose, shared }: Ad
     );
   return (
     <section className={card} aria-label="Shared with">
-      <SectionHead icon={<Share2 className="h-3.5 w-3.5" aria-hidden />} title="Shared with" addLabel="Share" onAdd={canWrite ? onOpen : undefined} />
+      <SectionHead icon={<Share2 className="h-3.5 w-3.5" aria-hidden />} title="Shared with" empty={shared.length ? undefined : "Not shared"} addLabel="Share" onAdd={canWrite ? onOpen : undefined} />
       {open && (
         <LinkInput
           doctype="User"
@@ -291,9 +288,7 @@ function SharedWith({ dt, dn, canWrite, act, open, onOpen, onClose, shared }: Ad
             );
           })}
         </ul>
-      ) : (
-        <p className="text-zinc-500">Not shared</p>
-      )}
+      ) : null}
     </section>
   );
 }
@@ -301,7 +296,7 @@ function SharedWith({ dt, dn, canWrite, act, open, onOpen, onClose, shared }: Ad
 function FollowLike({ dt, dn, act, busy, user, likedBy, following, canFollow }: SectionProps & { busy: string | null; user?: string; likedBy: string[]; following: boolean; canFollow: boolean }) {
   const liked = !!user && likedBy.includes(user);
   return (
-    <div className="flex gap-2">
+    <div className={`${card} flex gap-1`}>
       {canFollow && (
         <button
           type="button"
@@ -314,7 +309,7 @@ function FollowLike({ dt, dn, act, busy, user, likedBy, following, canFollow }: 
               following ? "Unfollowed" : "Following — you'll get email updates",
             )
           }
-          className={`inline-flex flex-1 justify-center ${toggleBtn}`}
+          className={`inline-flex ${toggleBtn}`}
         >
           {following ? <EyeOff className="h-3.5 w-3.5" aria-hidden /> : <Eye className="h-3.5 w-3.5" aria-hidden />}
           {following ? "Unfollow" : "Follow"}
