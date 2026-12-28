@@ -66,7 +66,7 @@ Details and the full feature audit: [`docs/GAPS.md`](docs/GAPS.md).
 
 ## What's next
 
-**Finish phase 2** (the ❌ items in [`docs/GAPS.md`](docs/GAPS.md) and [`docs/PHASE2_DESIGN.md`](docs/PHASE2_DESIGN.md)), most important first:
+**Finish phase 2** (the ❌ items in [`docs/GAPS.md`](docs/GAPS.md) and [`docs/PHASE2_DESIGN.md`](docs/PHASE2_DESIGN.md)), most important first. The order, one pull request per step, is in [`docs/ROADMAP.md`](docs/ROADMAP.md):
 - Builders: the Workflow builder (save and load), workspace edit mode, server messages in Customize Form, undo in the DocType and print builders, and the remaining field properties (permlevel, precision, link filters)
 - Forms: undo/redo, form tours, a summary card for submitted transactions, mobile tabs and action bar
 - Grid and lists: virtualised rows for large tables, pasting rows from a spreadsheet
