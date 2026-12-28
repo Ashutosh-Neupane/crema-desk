@@ -21,7 +21,7 @@ export function ReportFilterBar({ visible, values, onChange }: { visible: Report
   const groups = more ? groupOptions(shown.filter((f) => f.fieldtype === "Check"), labelOf) : [];
   const control = (f: ReportFilter) => <FilterControl key={f.fieldname} f={f} value={values[f.fieldname]} values={values} onChange={(v) => onChange(f, v)} />;
   return (
-    <div className="border-b border-zinc-200 bg-zinc-50/60 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/40">
+    <div className="-mx-gutter border-b border-zinc-200 bg-zinc-50/60 px-gutter py-3 dark:border-zinc-800 dark:bg-zinc-900/40">
       <div className="flex flex-wrap items-end gap-3">
         {fields.map(control)}
         {split.more.length > 0 && (

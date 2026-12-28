@@ -214,7 +214,7 @@ export default function QueryReport({ name }: { name: string }) {
 
       <ReportFilterBar visible={visibleFilters} values={values} onChange={changeFilter} />
 
-      <div className="flex-1 space-y-4 p-4">
+      <div className="flex-1 space-y-4 py-4">
         <QueryReportNotices loading={!settings} missing={settings ? missing : null} runErr={r.runErr} prepared={r.prepared} message={shown?.message} />
         {shown && <ReportSummary summary={shown.summary} currency={currency} dateFormat={dateFormat} />}
         {shown?.chart && showChart && (

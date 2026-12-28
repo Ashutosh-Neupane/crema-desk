@@ -68,7 +68,7 @@ export interface QueryReportHeaderProps {
 
 export default function QueryReportHeader(p: QueryReportHeaderProps) {
   return (
-    <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-[var(--border-color)] bg-[var(--bg-color)]/95 px-4 py-2.5 backdrop-blur">
+    <div className="sticky top-0 z-20 -mx-gutter flex flex-wrap items-center gap-2 border-b border-[var(--border-color)] bg-[var(--bg-color)]/95 px-gutter py-2.5 backdrop-blur">
       <Breadcrumb name={p.name} module={p.module} helpUrl={p.helpUrl} />
       {p.innerButtons.map((b) => (
         <button key={b.label} type="button" onClick={() => b.action()} className={outline}>
