@@ -22,7 +22,7 @@ import FilterEditor from "@/components/list/FilterEditor";
 import GroupBy from "@/components/list/GroupBy";
 import ListSidebar from "@/components/list/ListSidebar";
 import DatePicker from "@/components/form/DatePicker";
-import { OPERATORS, describeValue, fieldLabel } from "@/components/list/filterModel";
+import { OPERATORS, chipValue, fieldLabel } from "@/components/list/filterModel";
 import { sortableFields, type Sort } from "@/components/list/listModel";
 
 const controlCls =
@@ -301,7 +301,7 @@ export function ActiveFilters({
           <span className="text-ink-muted">
             {OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}
           </span>
-          <span>{describeValue(f[3]).replace(/^%|%$/g, "")}</span>
+          <span>{chipValue(meta, f[1], f[3]).replace(/^%|%$/g, "")}</span>
           <button
             type="button"
             onClick={() => setFilters(filters.filter((_, j) => j !== i))}

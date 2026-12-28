@@ -1,6 +1,7 @@
 /** Shared Desk filter model for list-like views: operators, field labels, URL ⇄ filter tuples. */
 import type { Filter } from "@/lib/list/api";
 import type { DocField, DocTypeMeta } from "@/lib/frappe/types";
+import { strToUser } from "@/lib/frappe/format";
 
 export const NO_VALUE = new Set([
   "Section Break",
@@ -112,4 +113,24 @@ export function describeValue(v: unknown): string {
   if (Array.isArray(v)) return v.join(", ");
   if (v === null || v === undefined || v === "") return "empty";
   return String(v);
+}
+
+const DOCSTATUS: Record<string, string> = { "0": "Draft", "1": "Submitted", "2": "Cancelled" };
+const DATE_TYPES = new Set(["Date", "Datetime"]);
+const STANDARD_DATES = new Set(["creation", "modified"]);
+
+/**
+ * A filter's value as the user reads it: docstatus by its name (Desk shows "Submitted", not 1), dates in the
+ * user's date format, a Check as Yes / No; anything else as typed.
+ */
+export function chipValue(meta: DocTypeMeta, fieldname: string, v: unknown): string {
+  const one = (x: unknown): string => {
+    if (fieldname === "docstatus") return DOCSTATUS[String(x)] ?? String(x);
+    const df = meta.fields?.find((f) => f.fieldname === fieldname);
+    if ((df && DATE_TYPES.has(df.fieldtype)) || STANDARD_DATES.has(fieldname)) return strToUser(x, false, df?.fieldtype === "Date") || String(x);
+    if (df?.fieldtype === "Check") return Number(x) ? "Yes" : "No";
+    return String(x);
+  };
+  if (v === null || v === undefined || v === "") return "empty";
+  return Array.isArray(v) ? v.map(one).join(", ") : one(v);
 }
