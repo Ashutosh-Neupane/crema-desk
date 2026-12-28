@@ -47,7 +47,7 @@ function DynamicLinkControl({ id, f, label, value, values, onChange }: ControlPr
 }
 
 function DateControl({ id, label, value, onChange }: ControlProps) {
-  return <DatePicker id={id} compact value={(value as string) ?? ""} onChange={(v) => onChange(v ?? "")} ariaLabel={label} />;
+  return <DatePicker id={id} compact outlined value={(value as string) ?? ""} onChange={(v) => onChange(v ?? "")} ariaLabel={label} />;
 }
 
 function TimeControl({ id, label, value, onChange }: ControlProps) {
@@ -58,8 +58,8 @@ function DateRangeControl({ id, label, value, onChange }: ControlProps) {
   const [from = "", to = ""] = Array.isArray(value) ? (value as string[]) : ["", ""];
   return (
     <div className="flex gap-1">
-      <DatePicker id={id} compact value={from} onChange={(v) => onChange([v ?? "", to])} ariaLabel={`${label} from`} />
-      <DatePicker compact value={to} onChange={(v) => onChange([from, v ?? ""])} ariaLabel={`${label} to`} />
+      <DatePicker id={id} compact outlined value={from} onChange={(v) => onChange([v ?? "", to])} ariaLabel={`${label} from`} />
+      <DatePicker compact outlined value={to} onChange={(v) => onChange([from, v ?? ""])} ariaLabel={`${label} to`} />
     </div>
   );
 }
