@@ -500,7 +500,7 @@ export default function CremaShell({ children }: { children: React.ReactNode }) 
         {/* Sidebar — Frappe: gray-50 sidebar surface, 220px wide */}
         <aside
           className={[
-            "fixed inset-y-0 left-0 z-30 mt-12 w-[var(--sidebar-width)] border-r border-[var(--border-color)] bg-[var(--navbar-bg)] transition-all duration-300 ease-in-out",
+            "fixed inset-y-0 left-0 z-30 mt-12 w-[var(--sidebar-width)] border-r border-[var(--border-color)] bg-[var(--navbar-bg)] transition-[width,transform] duration-300 ease-in-out motion-reduce:transition-none",
             sidebarOpen ? "translate-x-0" : "-translate-x-full",
           ].join(" ")}
           aria-label="Sidebar navigation"
@@ -512,7 +512,7 @@ export default function CremaShell({ children }: { children: React.ReactNode }) 
         {/* Main content */}
         <main
           className={[
-            "flex-1 px-gutter py-stack transition-all duration-300 ease-in-out min-w-0",
+            "flex-1 px-gutter py-stack transition-[margin] duration-300 ease-in-out motion-reduce:transition-none min-w-0",
             sidebarOpen ? "md:ml-[var(--sidebar-width)]" : "ml-0",
           ].join(" ")}
           id="main-content"
