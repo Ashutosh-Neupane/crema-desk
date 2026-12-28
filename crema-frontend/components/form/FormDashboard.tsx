@@ -57,9 +57,10 @@ export function FormHeadlines({ state, extra, onDismiss }: { state: DashboardSta
 
 export default function FormDashboard({ state }: { state: DashboardState }) {
   const sections = state.sections.filter((s) => !s.hidden);
-  if (state.hidden || (!state.indicators.length && !state.progress.length && !sections.length)) return null;
+  if (!state.indicators.length && !state.progress.length && !sections.length) return null;
+  // a hidden dashboard keeps its sections mounted (dashboard.hide only hides them in Desk), so they stay the script's
   return (
-    <section aria-label="Dashboard" className="space-y-4 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+    <section aria-label="Dashboard" hidden={state.hidden} className="space-y-4 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
       {state.progress.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2">
           {state.progress.map((p) => (
