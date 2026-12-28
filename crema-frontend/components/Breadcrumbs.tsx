@@ -4,11 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Home } from "lucide-react";
 
+const HREFS: Record<string, string> = { "/desk/query-report": "/desk/reports" };
+
 const LABEL_OVERRIDES: Record<string, string> = {
   desk: "Desk",
   doctype: "DocTypes",
   forms: "New",
   reports: "Reports",
+  "query-report": "Reports",
   calendar: "Calendar",
   tasks: "Tasks",
   settings: "Settings",
@@ -41,7 +44,8 @@ export default function Breadcrumbs() {
     const isData = index >= 2 && ((DATA_ROUTES.has(segments[1]) && !ROUTE_WORDS.has(label)) || !isSlug);
     const display = LABEL_OVERRIDES[label] || (isData ? label : label.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
 
-    return { href, label: display, isLast, skip: segment === "view" && index >= 2 };
+    // /desk/query-report has no index of its own: the crumb opens the reports page
+    return { href: HREFS[href] ?? href, label: display, isLast, skip: segment === "view" && index >= 2 };
   }).filter((i) => !i.skip); // "/view/" only joins a doctype and its view ("Event / Calendar"); /desk/event/view is no page
 
   if (items.length === 0) return null;

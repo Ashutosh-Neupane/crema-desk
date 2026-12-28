@@ -52,7 +52,7 @@ function Item({ type, label, hint, onAdd }: { type: string; label: string; hint:
 export function BuilderPalette({ onAdd }: { onAdd: (type: string) => void }) {
   return (
     <nav aria-label="Add a field" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain">
-      <p className="mb-2 px-2 text-xs font-medium tracking-wide text-zinc-500 uppercase">Add</p>
+      <p className="mb-2 px-2 text-xs font-medium text-zinc-500">Add</p>
       <ul className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
         {PALETTE.map((p) => (
           <Item key={p.type} {...p} onAdd={() => onAdd(p.type)} />

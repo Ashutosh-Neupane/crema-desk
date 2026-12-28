@@ -33,7 +33,7 @@
   --control-bg: var(--gray-100); /* surface-gray-2 */
   --control-bg-on-gray: var(--gray-200);
   --text-color: var(--gray-900); /* ink-gray-8 */
-  --text-muted: var(--gray-600); /* ink-gray-6 */
+  --text-muted: #6e6e6e; /* Frappe ink-gray-6 is #7c7c7c (4.2:1 on white); one step darker reads at 5.1:1 */
   --text-light: var(--gray-500);
   --border-color: var(--gray-200); /* outline-gray-1 */
   --dark-border-color: var(--gray-300);
@@ -256,6 +256,19 @@ textarea:focus-visible,
 [tabindex]:not([tabindex="-1"]):focus-visible {
   outline: none;
   box-shadow: var(--focus-default);
+}
+
+/* native checkboxes and radios (report filters, list selection) in the theme's ink instead of the browser's blue */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--text-color);
+}
+
+/* headings break into even lines instead of leaving one word alone on the last */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* Smooth transitions for theme changes: only while the theme switches (lib/stores/ui.store.ts applyTheme) */

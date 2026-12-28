@@ -38,7 +38,7 @@ function Row({ label, children, htmlFor }: { label: string; children: ReactNode;
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2 border-b border-zinc-100 px-4 py-3 dark:border-zinc-800">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{title}</h3>
+      <h3 className="text-xs font-semibold text-zinc-500">{title}</h3>
       {children}
     </section>
   );

@@ -93,6 +93,7 @@ function SidebarLink({ item, nested }: { item: NavLinkItem; nested?: boolean }) 
   return (
     <Anchor
       href={item.href}
+      aria-current={active ? "page" : undefined}
       className={[
         "group flex items-center gap-2 rounded-md px-2 py-[5px] text-[13px] transition-colors",
         nested ? "pl-7" : "",
@@ -197,7 +198,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
             {byApp.map(([app, mods], gi) => (
               <div key={app || gi}>
                 {gi > 0 && <DropdownMenuSeparator />}
-                <DropdownMenuLabel className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+                <DropdownMenuLabel className="text-xs font-medium text-zinc-500">
                   {APP_TITLES[app] ?? (app || "Modules")}
                 </DropdownMenuLabel>
                 {mods.map((m) => (
@@ -212,7 +213,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
             {tools.length > 0 && (
               <>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">Crema</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-xs font-medium text-zinc-500">Crema</DropdownMenuLabel>
                 {tools.map((t) => (
                   <DropdownMenuItem key={t.id} onClick={() => choose(t)}>
                     <span className="truncate">{t.label}</span>

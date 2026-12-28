@@ -32,7 +32,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
           <DialogDescription>Open Source applications for the web.</DialogDescription>
         </DialogHeader>
         <div className="space-y-2 py-2" aria-label="Installed Apps">
-          <div className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Installed Apps</div>
+          <div className="text-xs font-semibold text-zinc-500">Installed apps</div>
           {isLoading ? (
             <Loader2 className="mx-auto h-5 w-5 animate-spin text-zinc-500" aria-label="Loading" />
           ) : error ? (

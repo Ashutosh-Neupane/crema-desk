@@ -76,13 +76,13 @@ export function DoctypeSearchClient({ doctypes }: { doctypes: DoctypeRow[] }) {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-                <th className="px-4 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wide">
+                <th className="px-4 py-3 text-left text-xs font-medium text-zinc-500">
                   Name
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wide">
+                <th className="px-4 py-3 text-left text-xs font-medium text-zinc-500">
                   Module
                 </th>
-                <th className="w-20 px-4 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wide">
+                <th className="w-20 px-4 py-3 text-left text-xs font-medium text-zinc-500">
                   Actions
                 </th>
               </tr>

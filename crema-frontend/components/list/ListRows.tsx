@@ -454,7 +454,7 @@ export function ListTable({
               </th>
             ))}
             {hasRowButtons && <th className="px-3 py-2.5" />}
-            <th className="w-24 px-3 py-2.5 text-right">
+            <th className="w-24 whitespace-nowrap px-3 py-2.5 text-right tabular-nums">
               <span className="inline-flex items-center gap-2">
                 {showCount && `${rows.length} of ${total}`}
                 <button

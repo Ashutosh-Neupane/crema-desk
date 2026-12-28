@@ -153,7 +153,7 @@ function FieldCard({ f, selected, onSelect }: { f: F; selected: boolean; onSelec
           )}
         </span>
         {!!f.hidden && <EyeOff className="h-3.5 w-3.5 shrink-0 text-zinc-500" />}
-        <span className="ml-auto shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+        <span className="ml-auto shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
           {f.fieldtype}
         </span>
       </button>
@@ -286,7 +286,7 @@ export function DragPreview({ f }: { f: F }) {
     <div className="flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm shadow-lg dark:border-zinc-600 dark:bg-zinc-900">
       <GripVertical className="h-4 w-4 text-zinc-500" />
       <span className="truncate text-zinc-800 dark:text-zinc-100">{f.label || f.fieldname}</span>
-      <span className="ml-auto rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-500 dark:bg-zinc-800">
+      <span className="ml-auto rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800">
         {f.fieldtype}
       </span>
     </div>

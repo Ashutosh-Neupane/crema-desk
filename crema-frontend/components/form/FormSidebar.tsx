@@ -15,7 +15,7 @@ import { timeAgo } from "@/lib/list/format";
 import LinkInput from "@/components/list/LinkInput";
 
 const card = "rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
-const head = "mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-zinc-500";
+const head = "mb-2 flex items-center gap-1.5 text-xs font-medium text-zinc-500";
 const addBtn = "ml-auto rounded p-0.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200";
 const NO_FOLLOW = new Set(["Communication", "ToDo", "Email Unsubscribe", "File", "Comment", "Email Account", "Email Domain"]);
 const chipX = "rounded-full p-0.5 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-700 dark:hover:bg-zinc-700";

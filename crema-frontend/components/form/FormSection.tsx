@@ -14,10 +14,10 @@ function Chevron({ closed }: { closed: boolean }) {
 
 /** the label as a plain heading, or as the button that collapses / unfolds the section */
 function SectionHeading({ heading, plan, onToggle }: { heading: string; plan: SectionPlan; onToggle: () => void }) {
-  if (plan.mode === "plain") return <h3 className={`mb-field ${HEADING}`}>{heading}</h3>;
+  if (plan.mode === "plain") return <h2 className={`mb-field ${HEADING}`}>{heading}</h2>;
   return (
     <button type="button" onClick={onToggle} aria-expanded={!plan.collapsed} className={`flex w-full items-center gap-2 text-left ${plan.collapsed ? "" : "mb-field"}`}>
-      <h3 className={HEADING}>{heading}</h3>
+      <h2 className={HEADING}>{heading}</h2>
       {plan.mode === "fold" && plan.collapsed && <span className="text-xs text-zinc-500">{plan.emptyCount} empty</span>}
       <Chevron closed={plan.collapsed} />
     </button>

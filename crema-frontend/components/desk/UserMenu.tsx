@@ -138,7 +138,7 @@ export default function UserMenu({
           {helpRows.length > 0 && (
             <>
               <DropdownMenuSeparator />
-              <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-500">Help</div>
+              <div className="px-3 pb-1 pt-2 text-xs font-semibold text-zinc-500">Help</div>
               {helpRows.map((item) => (
                 <DropdownMenuItem key={objectKey(item)} onClick={() => run(item)}>
                   {item.item_label}

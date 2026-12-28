@@ -29,7 +29,7 @@ function DensityDemo({ density }: { density: Density }) {
   const name = density === "compact" ? "Compact" : "Comfortable";
   return (
     <div data-density={density} data-testid={`demo-${density}`} className="flex min-w-0 flex-col gap-stack rounded-card border border-dashed border-[var(--dark-border-color)] p-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">{name}</p>
+      <p className="text-xs font-semibold text-[var(--text-muted)]">{name}</p>
       <PageHeader
         title={`SAL-ORD-0001 (${name})`}
         subtitle="Customer: Demo Customer · 3 items"

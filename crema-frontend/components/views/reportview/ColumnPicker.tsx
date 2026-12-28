@@ -31,7 +31,7 @@ export default function ColumnPicker({ open, onClose, meta, childMetas, value, o
             if (!fs.length) return null;
             return (
               <section key={g.doctype}>
-                <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-zinc-500">{g.doctype}</h3>
+                <h3 className="mb-1.5 text-xs font-semibold text-zinc-500">{g.doctype}</h3>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
                   {fs.map((f) => (
                     <label key={f.fieldname} className="flex cursor-pointer items-center gap-2 truncate rounded px-1 py-0.5 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">

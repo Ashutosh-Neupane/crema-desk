@@ -189,7 +189,7 @@ function SectionBox({ s, sec, props, handle, zone }: { s: SectionKey; sec: PFSec
     <div data-pfb-section={String(s)} aria-label={zone ? `${zone} zone` : `Section ${Number(s) + 1}${sec.label ? ` ${sec.label}` : ""}`} className={`group/sec relative rounded-lg border ${border}`}>
       <SectionToolbar s={s} sec={sec} sel={sel} zone={zone} handle={handle} props={props} />
       {sec.page_break && (
-        <div className="flex items-center gap-1.5 px-2 pt-2 text-[10px] uppercase tracking-wide text-zinc-500">
+        <div className="flex items-center gap-1.5 px-2 pt-2 text-xs text-zinc-500">
           <Scissors className="h-3 w-3" /> new page starts here
         </div>
       )}
