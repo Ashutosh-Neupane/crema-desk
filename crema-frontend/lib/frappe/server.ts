@@ -31,9 +31,13 @@ export const FRAPPE_BACKEND_URL = BACKEND_URL;
  */
 export const FRAPPE_SITE_NAME = process.env.FRAPPE_SITE_NAME || "";
 
-/** Headers every server-side request to Frappe must carry. */
+/**
+ * Headers every server-side request to Frappe must carry. `X-Crema` marks a request as Crema's own: the crema Frappe
+ * app sends a browser that opens Frappe's /desk to Crema (crema/desk_redirect.py), but not Crema reading the Desk
+ * boot or serving a Desk page.
+ */
 export function backendHeaders(): Record<string, string> {
-  return FRAPPE_SITE_NAME ? { "X-Frappe-Site-Name": FRAPPE_SITE_NAME } : {};
+  return { "X-Crema": "1", ...(FRAPPE_SITE_NAME ? { "X-Frappe-Site-Name": FRAPPE_SITE_NAME } : {}) };
 }
 
 // ---------------------------------------------------------------------------
