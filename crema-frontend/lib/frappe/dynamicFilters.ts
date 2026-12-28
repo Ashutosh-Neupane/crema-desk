@@ -38,7 +38,8 @@ const TODAY = String.raw`frappe\.datetime\.(?:nowdate|now_date|get_today)\(\)`;
 
 export function resolveDynamicValue(expr: unknown, ctx: DynamicContext): unknown {
   if (typeof expr === "number") return expr;
-  const e = String(expr ?? "").trim();
+  // Desk evals the snippet as a statement, so a trailing `;` is harmless there (HRMS: "…getFullYear();")
+  const e = String(expr ?? "").trim().replace(/;+$/, "").trim();
   if (!e) return undefined;
   if (/^-?\d+(\.\d+)?$/.test(e)) return Number(e);
 
@@ -50,6 +51,13 @@ export function resolveDynamicValue(expr: unknown, ctx: DynamicContext): unknown
     return Array.isArray(v) ? v[0] : v ?? undefined;
   }
   if (new RegExp(`^${TODAY}$`).test(e)) return ctx.today;
+  // frappe.datetime.str_to_obj(today).getMonth() + 1 / .getFullYear() / .getDate() (HRMS Attendance Count chart)
+  const part = e.match(new RegExp(`^frappe\\.datetime\\.str_to_obj\\(\\s*${TODAY}\\s*\\)\\.(getFullYear|getMonth|getDate)\\(\\)(?:\\s*([+-])\\s*(\\d+))?$`));
+  if (part) {
+    const [y, m, d] = ctx.today.split("-").map(Number);
+    const base = part[1] === "getFullYear" ? y : part[1] === "getMonth" ? m - 1 : d;
+    return part[2] ? base + (part[2] === "-" ? -1 : 1) * Number(part[3]) : base;
+  }
   const addMonths = e.match(new RegExp(`^frappe\\.datetime\\.add_months\\(\\s*${TODAY}\\s*,\\s*(-?\\d+)\\s*\\)$`));
   if (addMonths) return shift(ctx.today, Number(addMonths[1]), 0);
   const addDays = e.match(new RegExp(`^frappe\\.datetime\\.add_days\\(\\s*${TODAY}\\s*,\\s*(-?\\d+)\\s*\\)$`));
