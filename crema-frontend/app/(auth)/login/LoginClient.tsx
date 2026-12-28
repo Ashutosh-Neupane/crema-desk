@@ -55,7 +55,7 @@ function AboutPanel() {
           ))}
         </ul>
       </div>
-      <p className="relative mt-12 text-xs text-stone-500">Runs on your Frappe site · your data stays there</p>
+      <p className="relative mt-12 text-xs text-stone-400">Runs on your Frappe site · your data stays there</p>
     </section>
   );
 }
