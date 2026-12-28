@@ -17,8 +17,14 @@ export const OUT = process.env.OUT ?? "./smoke-shots";
  */
 const NEW_LAYOUT = process.env.NEW_LAYOUT === undefined ? undefined : process.env.NEW_LAYOUT === "1";
 
+/**
+ * Switch the signed-in user's Crema layout for a suite. Returns the saved preference it replaced (a JSON string, or
+ * "{}" when there was none) so finish() can put it back: the setting is the user's, not the suite's.
+ */
 async function applyLayoutSwitch(page, user, newLayout = NEW_LAYOUT) {
-  if (newLayout === undefined) return;
+  if (newLayout === undefined) return null;
+  const before = await page.request.post(`${BASE}/api/frappe/api/method/frappe.model.utils.user_settings.get`, { data: { doctype: "Crema UI" } });
+  const previous = before.ok() ? ((await before.json()).message ?? "{}") : "{}";
   const prefs = { newLayout, density: "comfortable" };
   await page.request.post(`${BASE}/api/frappe/api/method/frappe.model.utils.user_settings.save`, {
     data: { doctype: "Crema UI", user_settings: JSON.stringify(prefs) },
@@ -26,6 +32,7 @@ async function applyLayoutSwitch(page, user, newLayout = NEW_LAYOUT) {
   await page.evaluate(([u, p]) => localStorage.setItem(`crema:ui-prefs:${u}`, JSON.stringify(p)), [user, prefs]);
   await page.context().addCookies([{ name: "crema_ui", value: `${encodeURIComponent(user)}~${newLayout ? 1 : 0}~r`, url: BASE }]);
   await page.reload({ waitUntil: "domcontentloaded" });
+  return previous;
 }
 
 /** axe-core's source, injected into the page by t.axe() */
@@ -72,7 +79,7 @@ export async function start(opts = {}) {
     errors.push(`HTTP ${r.status()} ${r.request().method()} ${decodeURIComponent(r.url().replace(BASE, "")).slice(0, 140)} :: ${body}`);
   });
   await signIn(page);
-  await applyLayoutSwitch(page, process.env.CREMA_USER ?? "Administrator", opts.newLayout ?? NEW_LAYOUT);
+  const previousPrefs = await applyLayoutSwitch(page, process.env.CREMA_USER ?? "Administrator", opts.newLayout ?? NEW_LAYOUT);
   let failures = 0;
   return {
     browser,
@@ -105,6 +112,11 @@ export async function start(opts = {}) {
       return bad;
     },
     async finish() {
+      if (previousPrefs !== null) {
+        await page.request
+          .post(`${BASE}/api/frappe/api/method/frappe.model.utils.user_settings.save`, { data: { doctype: "Crema UI", user_settings: previousPrefs } })
+          .catch(() => console.log("  (could not restore the layout preference)"));
+      }
       console.log(`\n${failures ? "FAILED" : "ALL PASSED"} (${failures} failures)`);
       errors.forEach((e) => console.log(e));
       await browser.close();
