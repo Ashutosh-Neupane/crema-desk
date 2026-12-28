@@ -96,6 +96,18 @@ check((await page.getByRole("option", { name: "Field Delivery Date" }).count()) 
 await page.keyboard.press("Delete");
 check((await page.getByRole("option", { name: "Field Delivery Date" }).count()) === 1, "copy removed");
 
+step("undo clears the selection, so Delete can't remove another field");
+await page.getByRole("option", { name: "Field Delivery Date" }).click();
+await page.keyboard.press("Control+d");
+await page.waitForTimeout(200);
+await page.keyboard.press("Control+z");
+await page.waitForTimeout(300);
+const blocks = page.getByRole("option", { name: /^(Field|Text|HTML|Block) / });
+const kept = await blocks.count();
+await page.keyboard.press("Delete");
+await page.waitForTimeout(300);
+check((await blocks.count()) === kept && (await paper.getByText("Thank you for your order").isVisible()), `Delete after Undo removes nothing (${kept} → ${await blocks.count()})`);
+
 step("table block: choose its columns");
 await page.getByRole("tab", { name: "fields" }).click();
 await page.getByRole("textbox", { name: "Search fields" }).fill("items");

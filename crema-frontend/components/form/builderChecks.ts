@@ -38,8 +38,13 @@ export function checkRows(rows: BuilderRow[]): Problem[] {
   const out: Problem[] = [];
   const seen = new Map<string, string>();
   for (const r of rows) {
-    if (LAYOUT.has(r.fieldtype)) continue;
     const fn = String(r.fieldname ?? "");
+    // a tab, section or column break may go unnamed (the server names it), but a name it has must be unique
+    if (LAYOUT.has(r.fieldtype)) {
+      if (fn && seen.has(fn)) out.push({ row: r.name, message: `“${fn}” is used twice (also by “${seen.get(fn)}”)` });
+      if (fn) seen.set(fn, nameOf(r));
+      continue;
+    }
     if (!fn) out.push({ row: r.name, message: `“${nameOf(r)}” needs a field name` });
     else if (!FIELDNAME.test(fn)) out.push({ row: r.name, message: `“${fn}”: use lower-case letters, numbers and _ (starting with a letter)` });
     else if (RESERVED.has(fn)) out.push({ row: r.name, message: `“${fn}” is used by Frappe itself; pick another field name` });

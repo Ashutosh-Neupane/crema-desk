@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { FormDashboard, type DashboardState } from "@/lib/form/dashboard";
 import { getFormatSettings } from "@/lib/frappe/format";
 import { createRuntime, flt, lenient, type Runtime, type RuntimeContext, NOOP } from "@/lib/desk-runtime";
+import { showServerMessages } from "@/lib/desk-runtime/serverMessages";
 import { deskCall, isNewDoc, type Doc } from "@/lib/frappe/form";
 import { getNewDoc } from "@/lib/crema-form/newDoc";
 import { evalDependsOn } from "@/lib/crema-form/dependsOn";
@@ -901,6 +902,7 @@ export class FormController {
           });
           const updated = (env.docs as Doc[] | undefined)?.[0];
           if (updated && updated.doctype === self.meta.name) self.load(updated);
+          showServerMessages(env._server_messages);
           o.callback?.(env);
           return env;
         }
@@ -912,6 +914,7 @@ export class FormController {
           m = `${app}.${mod}.doctype.${scrub(self.meta.name)}.${scrub(self.meta.name)}.${m}`;
         }
         const { env } = await deskCall(m, o.args ?? {});
+        showServerMessages(env._server_messages);
         const msg = env.message;
         if (msg && typeof msg === "object" && !Array.isArray(msg)) {
           if (o.child) {

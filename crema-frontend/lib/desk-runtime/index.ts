@@ -11,6 +11,7 @@
 import { markdownToHtml } from "@/lib/frappe/markdown";
 import { toast } from "sonner";
 import { deskCall } from "@/lib/frappe/form";
+import { showServerMessages } from "./serverMessages";
 import { fetchDoctypeMetaClient } from "@/lib/frappe/doctype";
 import type { DocTypeMeta, DocField } from "@/lib/frappe/types";
 import { MultiSelectDialog } from "./multiSelect";
@@ -241,6 +242,9 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
     inflight.add(req);
     try {
       const { env } = await req;
+      // request.js: messages a successful call printed are shown too (Customize Form's "Not allowed to disable
+      // Mandatory for standard fields" comes back with a 200 and the property quietly put back)
+      showServerMessages(env._server_messages);
       o.callback?.(env);
       return env;
     } catch (err) {
