@@ -76,14 +76,14 @@ export function SystemConsole() {
           <textarea aria-label="Script"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Enter SQL query..."
+            placeholder="SELECT name FROM tabUser LIMIT 10…"
             className="w-full h-32 rounded-lg border border-zinc-300 bg-white px-4 py-3 font-mono text-sm dark:border-zinc-700 dark:bg-zinc-800"
             spellCheck={false}
           />
           <div className="flex items-center gap-2">
             <Button onClick={handleExecute} disabled={isLoading || !query.trim()}>
               <Play className="h-4 w-4 mr-1" />
-              {isLoading ? "Running..." : "Run Query"}
+              {isLoading ? "Running…" : "Run Query"}
             </Button>
             <Button variant="outline" onClick={() => setQuery("")}>
               Clear

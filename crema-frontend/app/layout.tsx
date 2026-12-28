@@ -35,6 +35,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // the browser chrome matches the page background (--bg-color) in each theme
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#171717" },
+  ],
 };
 
 /** NEXT_PUBLIC_APP_URL may be misconfigured — fall back rather than crash every page */

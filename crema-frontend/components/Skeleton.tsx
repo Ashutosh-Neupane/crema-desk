@@ -2,7 +2,7 @@
 
 /**
  * Loading skeleton — pulsing placeholder for content loading states.
- * Replaces boring "Loading..." text with modern skeleton loaders.
+ * Replaces plain "Loading…" text with modern skeleton loaders.
  */
 export function Skeleton({ className }: { className?: string }) {
   return (

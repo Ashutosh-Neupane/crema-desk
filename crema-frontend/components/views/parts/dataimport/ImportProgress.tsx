@@ -53,7 +53,7 @@ export function ImportProgress({ status, logs, doctype, di }: { status: Status; 
         )}
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Import progress">
-        <div className={`h-full transition-all ${status.failed ? "bg-amber-500" : "bg-emerald-500"}`} style={{ width: `${done ? 100 : pct}%` }} />
+        <div className={`h-full transition-[width] motion-reduce:transition-none ${status.failed ? "bg-amber-500" : "bg-emerald-500"}`} style={{ width: `${done ? 100 : pct}%` }} />
       </div>
       {failedLogs.length > 0 && (
         <ul className="space-y-1 text-sm">

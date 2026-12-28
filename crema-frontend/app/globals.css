@@ -206,6 +206,22 @@
 
 html {
   font-size: 14px; /* Frappe base text size */
+  -webkit-tap-highlight-color: transparent; /* controls show their own pressed and focus states */
+}
+
+/* no double-tap-zoom wait on controls (phones), and text selection in the theme instead of the browser's blue */
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role="button"] {
+  touch-action: manipulation;
+}
+::selection {
+  background: var(--status-info-bg);
+  color: var(--text-color);
 }
 
 body {
@@ -507,6 +523,15 @@ h3 {
   --density-section-pad: var(--space-field);
   --density-text: var(--type-small);
 }
+/* phones: text inputs at 16px, or iOS Safari zooms the page on focus (the 14px root makes text-sm 12.25px) */
+@media (max-width: 639.98px) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 /* touch screens keep 40px targets even when compact (GAPS § 3.1 rule 6) */
 @media (pointer: coarse) {
   [data-density="compact"] {

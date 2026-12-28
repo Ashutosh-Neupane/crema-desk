@@ -44,7 +44,7 @@ function NewColumnGap({ id, dragging }: { id: string; dragging: boolean }) {
     <div
       ref={setNodeRef}
       data-drop={id}
-      className={`flex min-h-16 shrink-0 items-center justify-center rounded-lg border-2 border-dashed text-xs whitespace-nowrap transition-all ${isOver ? "w-28 border-blue-400 bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300" : "w-6 border-zinc-300 text-transparent dark:border-zinc-700"}`}
+      className={`flex min-h-16 shrink-0 items-center justify-center rounded-lg border-2 border-dashed text-xs whitespace-nowrap transition-[width,background-color,border-color,color] motion-reduce:transition-none ${isOver ? "w-28 border-blue-400 bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300" : "w-6 border-zinc-300 text-transparent dark:border-zinc-700"}`}
     >
       {isOver ? "New column" : ""}
     </div>

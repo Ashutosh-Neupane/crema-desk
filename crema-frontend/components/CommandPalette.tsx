@@ -310,7 +310,7 @@ function PaletteResults({ search, onGo, onClose }: { search: string; onGo: (href
   const nothing = q && !calc && groupsEmpty(groups) && !docs.length && !pages.length;
 
   return (
-    <Command.List className="max-h-[60vh] overflow-y-auto p-2">
+    <Command.List className="max-h-[60vh] overflow-y-auto overscroll-contain p-2">
       {calc && <CalcGroup calc={calc} onDone={onClose} />}
       <EntryGroup heading="Pages" entries={pages} onGo={onGo} />
       <EntryGroup heading="Lists" entries={groups.lists} onGo={onGo} />
