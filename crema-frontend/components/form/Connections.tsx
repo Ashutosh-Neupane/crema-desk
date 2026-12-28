@@ -40,7 +40,7 @@ export default function Connections({ meta, doc, ctl, canCreate }: { meta: DocTy
     <div className="grid grid-cols-1 gap-x-column gap-y-field p-section sm:grid-cols-2 lg:grid-cols-3">
       {dash.transactions.map((t) => (
         <div key={t.label ?? t.items.join(",")}>
-          <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-500">{t.label}</h4>
+          <h4 className="mb-2 text-xs font-medium text-zinc-500">{t.label}</h4>
           <ul className="space-y-1">
             {t.items.map((dt) => (
               <li key={dt} className="group flex items-center gap-1">

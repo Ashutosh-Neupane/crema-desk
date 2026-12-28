@@ -34,7 +34,7 @@ function HtmlBody({ f }: BodyProps) {
   const html = String(f.html ?? "");
   return (
     <div>
-      <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-zinc-500">{String(f.label || "HTML")}</span>
+      <span className="mb-0.5 block text-xs font-medium text-zinc-500">{String(f.label || "HTML")}</span>
       {html.trim() ? (
         // the block's HTML as it will look, at full height like it prints (sanitized; Jinja tags show as written
         // until the preview fills them)

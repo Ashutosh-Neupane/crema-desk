@@ -118,7 +118,7 @@ export function LinksDialog({ doctype, name, onClose }: { doctype: string; name:
           {!isLoading && !groups.length && <p className="text-sm text-zinc-500">Not linked to any document</p>}
           {groups.map(([dt, g]) => (
             <section key={dt}>
-              <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-zinc-500">
+              <h3 className="mb-1 text-xs font-semibold text-zinc-500">
                 {dt} <span className="font-normal">({g.docs!.length})</span>
               </h3>
               <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">

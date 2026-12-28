@@ -44,7 +44,7 @@ function Facet({
   const shown = all ? items : items.slice(0, SHOW);
   return (
     <section aria-label={label} className="space-y-1">
-      <h3 className="px-2 text-xs font-medium tracking-wide text-[var(--ink-muted)] uppercase">
+      <h3 className="px-2 text-xs font-medium text-[var(--ink-muted)]">
         {label}
       </h3>
       {isLoading && (

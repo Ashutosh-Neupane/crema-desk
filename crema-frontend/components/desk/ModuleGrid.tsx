@@ -24,7 +24,7 @@ export function ModuleGrid({ sections, filter = "" }: { sections: NavSection[]; 
     <>
       {[...byApp.entries()].map(([app, mods]) => (
         <section key={app || "modules"}>
-          <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-zinc-500">{APP_TITLES[app] ?? (app || "Modules")}</h2>
+          <h2 className="mb-3 text-xs font-medium text-zinc-500">{APP_TITLES[app] ?? (app || "Modules")}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
             {mods.map((m) => {
               const firstLink = m.href ?? m.items.find((i) => i.type === "link")?.href ?? "/desk";

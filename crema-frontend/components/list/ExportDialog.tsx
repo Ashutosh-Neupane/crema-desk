@@ -131,7 +131,7 @@ export default function ExportDialog({
   const group = (dt: string, label: string, fields: DocField[]) => (
     <section key={dt}>
       <div className="mb-1.5 flex items-center gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{label}</h3>
+        <h3 className="text-xs font-semibold text-zinc-500">{label}</h3>
         <button
           type="button"
           className="text-xs text-zinc-500 hover:underline"

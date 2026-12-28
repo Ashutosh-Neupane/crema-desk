@@ -116,7 +116,7 @@ function StudioDialog({ mode, title, initial, meta, onApply, onClose }: {
       <div className="mt-4 grid h-[68vh] grid-cols-1 gap-3 md:grid-cols-[16rem_minmax(0,1fr)]">
         <aside aria-label="Insert" className="flex min-h-0 flex-col gap-3 overflow-hidden rounded-lg border border-zinc-200 p-3 dark:border-zinc-700">
           <div>
-            <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase">
+            <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-zinc-500">
               <Braces className="h-3.5 w-3.5" aria-hidden="true" /> Patterns
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -129,7 +129,7 @@ function StudioDialog({ mode, title, initial, meta, onApply, onClose }: {
           </div>
           {mode === "html" && meta && (
             <div className="flex min-h-0 flex-1 flex-col">
-              <h3 className="mb-1.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase">Fields of {meta.name}</h3>
+              <h3 className="mb-1.5 text-xs font-semibold text-zinc-500">Fields of {meta.name}</h3>
               <label className="relative mb-2 block">
                 <span className="sr-only">Search fields</span>
                 <Search className="pointer-events-none absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden="true" />

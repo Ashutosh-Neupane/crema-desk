@@ -124,7 +124,7 @@ function CueGroups({ cues, currency }: { cues: Cue[]; currency?: string }) {
     <div className="py-1">
       {shown.map((m) => (
         <section key={m} aria-label={m} className="px-4 py-2">
-          <h4 className="mb-1 text-[11px] font-semibold tracking-wide text-[var(--accent)] uppercase">{m}</h4>
+          <h4 className="mb-1 text-xs font-semibold text-[var(--ink-muted)]">{m}</h4>
           <ul>
             {cues
               .filter((c) => c.module === m)

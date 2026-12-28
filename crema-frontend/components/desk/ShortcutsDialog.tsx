@@ -16,7 +16,7 @@ export default function ShortcutsDialog({ open, onOpenChange }: { open: boolean;
         <div className="max-h-[70vh] space-y-5 overflow-y-auto pr-1">
           {groups.map(({ g, items }) => (
             <section key={g}>
-              <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-500">{g}</h3>
+              <h3 className="mb-2 text-xs font-medium text-zinc-500">{g}</h3>
               <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
                 {items.map((s) => (
                   <li key={`${s.keys}:${s.description}`} className="flex items-center gap-3 py-1.5 text-sm">

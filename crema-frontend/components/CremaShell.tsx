@@ -235,7 +235,7 @@ function NavSection({ section, depth = 0 }: { section: DeskNavigation["sections"
         <Link
           href={section.href}
           className={[
-            "mb-1 flex items-center gap-1.5 px-3 text-xs font-semibold uppercase tracking-wider",
+            "mb-1 flex items-center gap-1.5 px-3 text-xs font-semibold",
             sectionActive
               ? "text-primary"
               : "text-zinc-500 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300",
@@ -244,7 +244,7 @@ function NavSection({ section, depth = 0 }: { section: DeskNavigation["sections"
           {section.label}
         </Link>
       ) : (
-        <div className="mb-1 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+        <div className="mb-1 px-3 text-xs font-semibold text-zinc-500 dark:text-zinc-500">
           {section.label}
         </div>
       )}
