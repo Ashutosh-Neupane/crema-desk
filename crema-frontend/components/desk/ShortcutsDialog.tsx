@@ -1,7 +1,7 @@
 "use client";
 
-/** Shift+? — the shortcuts active on this page (Desk's "Keyboard Shortcuts" dialog). */
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/shadcn/dialog";
+/** ? (Shift+/) or Help → Keyboard shortcuts — the shortcuts active on this page (Desk's "Keyboard Shortcuts" dialog). */
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/shadcn/dialog";
 import { formatKeys, useRegisteredShortcuts } from "@/lib/shortcuts";
 
 export default function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
@@ -12,6 +12,7 @@ export default function ShortcutsDialog({ open, onOpenChange }: { open: boolean;
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Keyboard shortcuts</DialogTitle>
+          <DialogDescription>The keys that work on this page. Press ? anywhere outside a text field to see them again.</DialogDescription>
         </DialogHeader>
         <div className="max-h-[70vh] space-y-5 overflow-y-auto pr-1">
           {groups.map(({ g, items }) => (
