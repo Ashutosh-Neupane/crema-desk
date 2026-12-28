@@ -16,6 +16,7 @@ import { fetchDoctypeMetaClient } from "@/lib/frappe/doctype";
 import type { DocTypeMeta, DocField } from "@/lib/frappe/types";
 import { MultiSelectDialog } from "./multiSelect";
 import { makeLenientJQuery } from "./jquery";
+import { makeMicrotemplate } from "./microtemplate";
 import { deskRouteToUrl, deskSlug } from "@/lib/navigation/deskRoute";
 import { DeskDialog, confirm as deskConfirm, prompt as deskPrompt } from "./dialogs";
 import * as fmt from "@/lib/frappe/format";
@@ -634,6 +635,9 @@ export function createRuntime(ctx: RuntimeContext): Runtime {
     }
   };
   (frappe.utils as Record<string, unknown>).eval = (code: string) => evalExpr(code, "frappe.utils.eval");
+  // microtemplate.js: frappe.templates (filled by the meta's __js and app bundles), frappe.render_template
+  const tpl = makeMicrotemplate(scope, (m) => (frappe.throw as (m: unknown) => never)(m));
+  Object.assign(frappe, { template: tpl.template, templates: tpl.templates, render: tpl.render, render_template: tpl.render_template });
 
   return { frappe: globals.frappe as Runtime["frappe"], globals, evalScript, evalExpr, afterAjax };
 }

@@ -1156,6 +1156,12 @@ export class FormController {
 
   /** Evaluate the DocType's app JS + Client Scripts so their handlers register */
   loadScripts() {
+    // model.js sync: a DocType's .html templates come with its meta (__templates) into frappe.templates
+    const templates = (this.runtime.frappe as unknown as { templates?: Record<string, string> }).templates;
+    for (const m of [this.meta, ...Object.values(this.metas)]) {
+      const t = (m as { __templates?: Record<string, string> | null }).__templates;
+      if (templates && t && typeof t === "object") Object.assign(templates, t);
+    }
     const meta = this.meta as DocTypeMeta & { __js?: string; __custom_js?: string };
     this.runtime.evalScript(String(meta.__js ?? ""), `${meta.name} form js`);
     for (const m of Object.values(this.metas)) {
