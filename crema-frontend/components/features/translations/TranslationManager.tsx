@@ -157,15 +157,15 @@ const { data: languages = [] } = useQuery({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Globe className="h-5 w-5 text-zinc-500" />
-          <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">Translation Manager</h1>
+          <Globe className="h-5 w-5 text-ink-muted" />
+          <h1 className="text-xl font-semibold text-ink">Translation Manager</h1>
         </div>
       </div>
 
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -176,7 +176,7 @@ const { data: languages = [] } = useQuery({
         <select aria-label="Filter by language"
           value={selectedLanguage}
           onChange={(e) => setSelectedLanguage(e.target.value)}
-          className="h-8 rounded-lg border border-zinc-300 px-3 text-xs dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+          className="h-8 rounded-lg border border-outline-strong px-3 text-xs dark:bg-zinc-800 dark:text-zinc-100"
         >
           <option value="">All Languages</option>
           {languages.map((lang) => (
@@ -210,7 +210,7 @@ const { data: languages = [] } = useQuery({
           <select aria-label="Language"
             value={newTranslation.language}
             onChange={(e) => setNewTranslation((prev) => ({ ...prev, language: e.target.value }))}
-            className="h-8 rounded-lg border border-zinc-300 px-3 text-xs dark:border-zinc-700 dark:bg-zinc-800"
+            className="h-8 rounded-lg border border-outline-strong px-3 text-xs dark:bg-zinc-800"
           >
             <option value="">Select language…</option>
             {languages.map((lang) => (
@@ -230,34 +230,34 @@ const { data: languages = [] } = useQuery({
       {/* Translation list */}
       {isLoading ? (
         <div className="flex items-center justify-center p-12">
-          <Loader2 className="h-6 w-6 animate-spin text-zinc-500" />
+          <Loader2 className="h-6 w-6 animate-spin text-ink-muted" />
         </div>
       ) : filteredTranslations.length === 0 ? (
         <Card className="p-12 text-center">
           <Languages className="mx-auto h-8 w-8 text-zinc-300" />
-          <p className="mt-2 text-sm text-zinc-500">No translations found</p>
+          <p className="mt-2 text-sm text-ink-muted">No translations found</p>
         </Card>
       ) : (
         <Card className="overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-                <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500">Language</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500">Source Text</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500">Translation</th>
-                <th className="px-4 py-2 text-left text-xs font-medium text-zinc-500">Modified</th>
+              <tr className="border-b border-outline-strong bg-surface-base">
+                <th className="px-4 py-2 text-left text-xs font-medium text-ink-muted">Language</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-ink-muted">Source Text</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-ink-muted">Translation</th>
+                <th className="px-4 py-2 text-left text-xs font-medium text-ink-muted">Modified</th>
                 <th className="px-4 py-2 w-16" />
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200 dark:divide-zinc-700">
               {filteredTranslations.map((t) => (
-                <tr key={t.name} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+                <tr key={t.name} className="hover:bg-surface-hover">
                   <td className="px-4 py-2">
                     <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">{t.language}</span>
                   </td>
                   <td className="px-4 py-2 text-zinc-700 dark:text-zinc-300 max-w-xs truncate">{t.source_text}</td>
                   <td className="px-4 py-2 text-zinc-700 dark:text-zinc-300 max-w-xs truncate">{t.translated_text}</td>
-                  <td className="px-4 py-2 text-xs text-zinc-500">{formatDateTime(t.modified, false)}</td>
+                  <td className="px-4 py-2 text-xs text-ink-muted">{formatDateTime(t.modified, false)}</td>
                   <td className="px-4 py-2">
                     <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => handleEdit(t)}>
                       <Edit3 className="h-3 w-3" />

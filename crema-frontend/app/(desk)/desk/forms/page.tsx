@@ -22,21 +22,21 @@ export default function FormsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">New Document</h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <h1 className="text-2xl font-semibold text-ink">New Document</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             Select a DocType to create a new record
           </p>
         </div>
       </div>
 
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
         <input aria-label="Search DocTypes"
           type="text"
           placeholder="Search DocTypes…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-lg border border-zinc-300 pl-9 pr-4 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+          className="w-full rounded-lg border border-outline-strong pl-9 pr-4 py-2 text-sm dark:bg-zinc-800 dark:text-zinc-100"
         />
       </div>
 
@@ -50,22 +50,22 @@ export default function FormsPage() {
             <button
               key={dt.name}
               onClick={() => handleSelectDoctype(dt.name)}
-              className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-5 hover:border-zinc-300 hover:shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-zinc-600 text-left"
+              className="flex items-center gap-4 rounded-xl border border-outline-strong bg-white p-5 hover:border-zinc-300 hover:shadow-sm dark:bg-zinc-800 dark:hover:border-zinc-600 text-left"
             >
               <div className="rounded-lg bg-zinc-100 p-3 dark:bg-zinc-700">
-                <FileText className="h-6 w-6 text-zinc-600 dark:text-zinc-300" />
+                <FileText className="h-6 w-6 text-ink-muted" />
               </div>
               <div>
-                <h3 className="font-medium text-zinc-900 dark:text-zinc-100">{dt.name}</h3>
+                <h3 className="font-medium text-ink">{dt.name}</h3>
                 {dt.module && (
-                  <p className="text-xs text-zinc-500">{dt.module}</p>
+                  <p className="text-xs text-ink-muted">{dt.module}</p>
                 )}
               </div>
             </button>
           ))}
           {filtered.length === 0 && (
-            <div className="col-span-full rounded-lg border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700">
-              <p className="text-sm text-zinc-500">No DocTypes found matching &quot;{query}&quot;</p>
+            <div className="col-span-full rounded-lg border border-dashed border-outline-strong p-8 text-center">
+              <p className="text-sm text-ink-muted">No DocTypes found matching &quot;{query}&quot;</p>
             </div>
           )}
         </div>

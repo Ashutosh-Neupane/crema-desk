@@ -54,7 +54,7 @@ function InspectorPanel({ layout, selection, settings, meta, readOnly, actions }
     body = <SectionInspector s={selection.s} sec={sec} setLayout={actions.setLayout} readOnly={readOnly} onRemove={actions.removeSelected} />;
   } else body = <PageInspector settings={settings} setSetting={actions.setSetting} />;
   return (
-    <aside aria-label="Settings" className="hidden min-h-0 overflow-y-auto border-l border-zinc-200 md:block dark:border-zinc-800">
+    <aside aria-label="Settings" className="hidden min-h-0 overflow-y-auto border-l border-outline md:block">
       {body}
     </aside>
   );
@@ -144,7 +144,7 @@ export default function PrintBuilder({ name, deskHref }: { name: string; deskHre
       </div>
     );
   }
-  if (!b.doc || !b.layout) return <div className="flex h-[60vh] items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-zinc-500" aria-label="Loading" /></div>;
+  if (!b.doc || !b.layout) return <div className="flex h-[60vh] items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-ink-muted" aria-label="Loading" /></div>;
   if (b.classic) {
     return (
       <div className="mx-auto max-w-lg p-10 text-center">

@@ -28,7 +28,7 @@ const NUMERIC = new Set(["Currency", "Float", "Int", "Percent"]);
 /** Static equivalent of get_datatable(): a header row + one <tr> per data row; Currency cells via format_currency */
 export function ledgerTableHtml(columns: PreviewColumn[], data: unknown[][]): string {
   const th = columns
-    .map((c) => `<th class="whitespace-nowrap border-b border-zinc-200 bg-zinc-100 px-2 py-1.5 text-left text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 ${NUMERIC.has(c.fieldtype ?? "") ? "!text-right" : ""}">${esc(c.name)}</th>`)
+    .map((c) => `<th class="whitespace-nowrap border-b border-outline-strong bg-zinc-100 px-2 py-1.5 text-left text-xs font-medium text-ink-muted dark:bg-zinc-800 ${NUMERIC.has(c.fieldtype ?? "") ? "!text-right" : ""}">${esc(c.name)}</th>`)
     .join("");
   const body = data
     .map((row) => {
@@ -37,7 +37,7 @@ export function ledgerTableHtml(columns: PreviewColumn[], data: unknown[][]): st
           const v = row[i];
           const isNum = NUMERIC.has(c.fieldtype ?? "");
           const text = c.fieldtype === "Currency" ? formatCurrency(v, c.options) : v === "" || v == null ? "" : String(v);
-          return `<td class="border-b border-zinc-100 px-2 py-1.5 text-sm dark:border-zinc-800 ${isNum ? "whitespace-nowrap text-right tabular-nums" : ""}">${esc(text)}</td>`;
+          return `<td class="border-b border-outline px-2 py-1.5 text-sm ${isNum ? "whitespace-nowrap text-right tabular-nums" : ""}">${esc(text)}</td>`;
         })
         .join("");
       return `<tr>${tds}</tr>`;

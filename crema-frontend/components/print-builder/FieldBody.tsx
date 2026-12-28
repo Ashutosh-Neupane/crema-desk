@@ -27,20 +27,20 @@ function sampleValue(f: PFField, meta: DocTypeMeta | null, sample: Sample): stri
 }
 
 function StaticTextBody({ f, style }: BodyProps) {
-  return <div style={style} className="whitespace-pre-line">{String(f.text ?? "") || <span className="italic text-zinc-500">Empty text</span>}</div>;
+  return <div style={style} className="whitespace-pre-line">{String(f.text ?? "") || <span className="italic text-ink-muted">Empty text</span>}</div>;
 }
 
 function HtmlBody({ f }: BodyProps) {
   const html = String(f.html ?? "");
   return (
     <div>
-      <span className="mb-0.5 block text-xs font-medium text-zinc-500">{String(f.label || "HTML")}</span>
+      <span className="mb-0.5 block text-xs font-medium text-ink-muted">{String(f.label || "HTML")}</span>
       {html.trim() ? (
         // the block's HTML as it will look, at full height like it prints (sanitized; Jinja tags show as written
         // until the preview fills them)
         <div className="overflow-x-auto [&_img]:max-w-full" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
       ) : (
-        <span className="text-[11px] text-zinc-500">Empty HTML block — write it on the right, or Open editor for more room</span>
+        <span className="text-[11px] text-ink-muted">Empty HTML block — write it on the right, or Open editor for more room</span>
       )}
     </div>
   );
@@ -55,7 +55,7 @@ function DividerBody() {
 }
 
 function ImageBody({ f }: BodyProps) {
-  if (!f.image_url) return <div className="flex h-12 items-center justify-center rounded border border-dashed border-zinc-300 text-xs text-zinc-500">Image (set a URL)</div>;
+  if (!f.image_url) return <div className="flex h-12 items-center justify-center rounded border border-dashed border-zinc-300 text-xs text-ink-muted">Image (set a URL)</div>;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- user-supplied URL, not an optimisable asset
     <img src={String(f.image_url)} alt={String(f.label ?? "Image")} style={{ width: f.width ? String(f.width) : undefined }} className="max-h-24 max-w-full object-contain" />
@@ -63,7 +63,7 @@ function ImageBody({ f }: BodyProps) {
 }
 
 function BarcodeBody({ f }: BodyProps) {
-  return <div className="flex h-12 items-center justify-center rounded border border-dashed border-zinc-300 text-xs text-zinc-500">{f.barcode_format === "QR" ? "QR code" : "Barcode"} · {String(f.barcode_field || f.barcode_value || "no value yet")}</div>;
+  return <div className="flex h-12 items-center justify-center rounded border border-dashed border-zinc-300 text-xs text-ink-muted">{f.barcode_format === "QR" ? "QR code" : "Barcode"} · {String(f.barcode_field || f.barcode_value || "no value yet")}</div>;
 }
 
 type TableCol = { label?: string; fieldname: string; width?: number };
@@ -116,7 +116,7 @@ const BODIES: Record<string, (p: BodyProps) => ReactNode> = {
 };
 
 export default function FieldBody({ f, meta, sample, colon }: { f: PFField; meta: DocTypeMeta | null; sample: Sample; colon: boolean }) {
-  const label = f.show_label === "hide" ? null : <span className="text-[0.85em] text-zinc-500">{String(f.label ?? f.fieldname)}{colon && !f.hide_colon ? ":" : ""}</span>;
+  const label = f.show_label === "hide" ? null : <span className="text-[0.85em] text-ink-muted">{String(f.label ?? f.fieldname)}{colon && !f.hide_colon ? ":" : ""}</span>;
   const style: CSSProperties = { textAlign: (f.align as CSSProperties["textAlign"]) || undefined, fontWeight: f.bold ? 700 : undefined, fontSize: f.font_size ? `${Number(f.font_size)}px` : undefined };
   const Body = BODIES[f.fieldtype] ?? ValueBody;
   return <Body f={f} meta={meta} sample={sample} label={label} style={style} />;

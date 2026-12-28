@@ -42,8 +42,8 @@ function WorkflowList() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Workflow Builder</h1>
-          <p className="mt-1 text-sm text-zinc-500">Design approval and status workflows</p>
+          <h1 className="text-2xl font-semibold text-ink">Workflow Builder</h1>
+          <p className="mt-1 text-sm text-ink-muted">Design approval and status workflows</p>
         </div>
         <Link href="/desk/workflow-builder?doctype=Lead" className="inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-colors h-9 rounded-lg px-3 bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200">
           <Plus className="mr-1 h-4 w-4" aria-hidden="true" />
@@ -65,7 +65,7 @@ function WorkflowList() {
       ) : workflows.length === 0 ? (
         <Card className="p-10 text-center">
           <GitMerge className="mx-auto h-8 w-8 text-zinc-300" aria-hidden="true" />
-          <p className="mt-2 text-sm text-zinc-500">No workflows yet</p>
+          <p className="mt-2 text-sm text-ink-muted">No workflows yet</p>
         </Card>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -77,15 +77,15 @@ function WorkflowList() {
               <Card className="p-4 hover:shadow-md transition-shadow cursor-pointer">
                 <div className="flex items-start gap-3">
                   <div className="rounded-lg bg-zinc-100 p-2 dark:bg-zinc-800">
-                    <GitMerge className="h-5 w-5 text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
+                    <GitMerge className="h-5 w-5 text-ink-muted" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-medium text-zinc-900 dark:text-zinc-100">{wf.name}</p>
-                    <p className="text-xs text-zinc-500 mt-0.5">{wf.document_type}</p>
+                    <p className="font-medium text-ink">{wf.name}</p>
+                    <p className="text-xs text-ink-muted mt-0.5">{wf.document_type}</p>
                     <span className={`inline-block mt-1 rounded px-1.5 py-0.5 text-[10px] font-medium ${
                       wf.is_active
                         ? "bg-green-100 text-green-700 dark:bg-green-900/20 dark:text-green-300"
-                        : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800"
+                        : "bg-zinc-100 text-ink-muted dark:bg-zinc-800"
                     }`}>
                       {wf.is_active ? "Active" : "Inactive"}
                     </span>
@@ -210,8 +210,8 @@ function WorkflowBuilderView({ doctype }: { doctype: string }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Workflow Builder</h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <h1 className="text-2xl font-semibold text-ink">Workflow Builder</h1>
+          <p className="mt-1 text-sm text-ink-muted">
             {existing ? `Editing workflow for ` : `New workflow for `}
             <strong>{doctype}</strong>
           </p>
@@ -219,7 +219,7 @@ function WorkflowBuilderView({ doctype }: { doctype: string }) {
         <div className="flex items-center gap-2">
           <Link
             href="/desk/workflow-builder"
-            className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="rounded-lg border border-outline-strong px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-surface-hover dark:text-zinc-300"
           >
             ← All Workflows
           </Link>

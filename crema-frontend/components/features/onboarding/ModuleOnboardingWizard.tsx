@@ -42,7 +42,7 @@ export function ModuleOnboardingWizard() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center p-12">
-        <Loader2 className="h-8 w-8 animate-spin text-zinc-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-ink-muted" />
       </div>
     );
   }
@@ -52,17 +52,17 @@ export function ModuleOnboardingWizard() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <h1 className="text-2xl font-semibold text-ink">
           Module Onboarding
         </h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-ink-muted">
           Complete setup steps for installed modules
         </p>
       </div>
 
       <div className="grid gap-4">
         {modules.length === 0 ? (
-          <Card className="p-10 text-center text-sm text-zinc-500">
+          <Card className="p-10 text-center text-sm text-ink-muted">
             <CheckCircle2 className="mx-auto h-8 w-8 text-green-500" />
             <p className="mt-2">No module onboarding steps available.</p>
           </Card>
@@ -71,8 +71,8 @@ export function ModuleOnboardingWizard() {
             <Card key={mod.name} className="p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <p className="font-medium text-zinc-900 dark:text-zinc-100">{mod.title}</p>
-                  <p className="text-xs text-zinc-500">Module: {mod.module}</p>
+                  <p className="font-medium text-ink">{mod.title}</p>
+                  <p className="text-xs text-ink-muted">Module: {mod.module}</p>
                 </div>
                 <Badge variant={mod.is_complete ? "default" : "secondary"}>
                   {mod.is_complete ? "Complete" : "Incomplete"}
@@ -87,7 +87,7 @@ export function ModuleOnboardingWizard() {
                       className={`flex items-center justify-between rounded-lg border p-3 ${
                         done
                           ? "border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-900/10"
-                          : "border-zinc-200 dark:border-zinc-700"
+                          : "border-outline-strong"
                       }`}
                     >
                       <div>
@@ -95,7 +95,7 @@ export function ModuleOnboardingWizard() {
                           {idx + 1}. {step.title}
                         </p>
                         {step.description && (
-                          <p className="text-xs text-zinc-500 mt-0.5">{step.description}</p>
+                          <p className="text-xs text-ink-muted mt-0.5">{step.description}</p>
                         )}
                       </div>
                       <Badge variant={done ? "default" : "secondary"}>

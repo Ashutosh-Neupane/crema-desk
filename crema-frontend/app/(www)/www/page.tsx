@@ -19,7 +19,7 @@ export default function WwwIndexPage() {
           <li key={page.path}>
             <Link
               href={`/www/${page.path}`}
-              className="flex items-center justify-between rounded-lg border border-[var(--border-color)] bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800"
+              className="flex items-center justify-between rounded-lg border border-[var(--border-color)] bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-surface-hover"
             >
               {page.label}
               <code className="text-xs text-[var(--text-muted)]">/{page.path}</code>

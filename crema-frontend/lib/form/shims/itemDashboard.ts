@@ -128,7 +128,7 @@ export function install(rt: Runtime, opts: ShimOptions) {
       const parent = (p && "nodeType" in p ? p : (p as { [0]?: HTMLElement } | undefined)?.[0]) as HTMLElement | undefined;
       const root = document.createElement("div");
       root.className = "stock-levels";
-      root.innerHTML = `<div class="result"></div><div class="more hidden px-4 py-3"><button type="button" class="btn-more rounded-md border border-zinc-300 px-2 py-0.5 text-xs text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800">${__("More")}</button></div>`;
+      root.innerHTML = `<div class="result"></div><div class="more hidden px-4 py-3"><button type="button" class="btn-more rounded-md border border-outline-strong px-2 py-0.5 text-xs text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">${__("More")}</button></div>`;
       parent?.appendChild(root);
       this.content = root;
       this.result = root.querySelector(".result") as HTMLElement;
@@ -217,13 +217,13 @@ export function install(rt: Runtime, opts: ShimOptions) {
 
     /** item_dashboard_list.html */
     list(c: { data: Row[]; max_count: number; can_write: boolean; show_item: boolean }) {
-      const btn = "rounded-md border border-zinc-300 px-2 py-0.5 text-xs text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800";
+      const btn = "rounded-md border border-outline-strong px-2 py-0.5 text-xs text-zinc-700 hover:bg-surface-hover dark:text-zinc-300";
       const link = "cursor-pointer text-sky-700 hover:underline dark:text-sky-400";
       return c.data
         .map((d) => {
           const attrs = `data-disable_quick_entry="${d.disable_quick_entry ? 1 : 0}" data-warehouse="${d.warehouse}" data-actual_qty="${d.actual_qty}" data-stock-uom="${d.stock_uom}" data-item="${d.item_code}"`;
           const reservedW = Math.trunc((Math.abs(d.total_reserved) / c.max_count) * 100) || 5;
-          return `<div class="dashboard-list-item border-b border-zinc-200 py-2 text-sm dark:border-zinc-800"><div class="grid grid-cols-12 items-center gap-2">
+          return `<div class="dashboard-list-item border-b border-outline py-2 text-sm"><div class="grid grid-cols-12 items-center gap-2">
   <div class="col-span-3"><a role="link" tabindex="0" class="${link}" data-type="warehouse" data-name="${d.warehouse}">${d.warehouse}</a></div>
   <div class="col-span-3">${c.show_item ? `<a role="link" tabindex="0" class="${link}" data-type="item" data-name="${d.item_code}">${d.item_code}${d.item_name !== d.item_code ? ` (${d.item_name})` : ""}</a>` : ""}</div>
   <div class="col-span-1" title="${__("Reserved Stock")}">${d.reserved_stock}</div>

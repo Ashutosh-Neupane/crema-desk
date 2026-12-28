@@ -61,25 +61,25 @@ export function SettingsClient() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
           <Card className="p-6">
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Profile</h2>
-            <p className="mt-1 text-sm text-zinc-500">Your account information from Frappe.</p>
+            <h2 className="text-lg font-semibold text-ink">Profile</h2>
+            <p className="mt-1 text-sm text-ink-muted">Your account information from Frappe.</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <Label className="text-xs font-medium text-zinc-500">Full Name</Label>
-                <p className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
+                <Label className="text-xs font-medium text-ink-muted">Full Name</Label>
+                <p className="mt-1 text-sm text-ink">
                   {user?.full_name || user?.first_name || "—"}
                 </p>
               </div>
               <div>
-                <Label className="text-xs font-medium text-zinc-500">Email</Label>
-                <p className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">{user?.email || "—"}</p>
+                <Label className="text-xs font-medium text-ink-muted">Email</Label>
+                <p className="mt-1 text-sm text-ink">{user?.email || "—"}</p>
               </div>
               <div>
-                <Label className="text-xs font-medium text-zinc-500">Username</Label>
-                <p className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">{user?.name || "—"}</p>
+                <Label className="text-xs font-medium text-ink-muted">Username</Label>
+                <p className="mt-1 text-sm text-ink">{user?.name || "—"}</p>
               </div>
               <div>
-                <Label className="text-xs font-medium text-zinc-500">Language</Label>
+                <Label className="text-xs font-medium text-ink-muted">Language</Label>
                 <div className="mt-1 flex gap-2">
                   <Input
                     value={language}
@@ -95,16 +95,16 @@ export function SettingsClient() {
           </Card>
 
           <Card className="p-6">
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">System</h2>
+            <h2 className="text-lg font-semibold text-ink">System</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <Label className="text-xs font-medium text-zinc-500">Theme</Label>
-                <p className="mt-1 text-sm text-zinc-900 dark:text-zinc-100">
+                <Label className="text-xs font-medium text-ink-muted">Theme</Label>
+                <p className="mt-1 text-sm text-ink">
                   {bootInfo?.desk_theme || "System"}
                 </p>
               </div>
               <div>
-                <Label className="text-xs font-medium text-zinc-500">Timezone</Label>
+                <Label className="text-xs font-medium text-ink-muted">Timezone</Label>
                 <div className="mt-1 flex gap-2">
                   <Input
                     value={timezone}
@@ -122,15 +122,15 @@ export function SettingsClient() {
 
         <div className="space-y-6">
           <Card className="p-6">
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Preferences</h2>
+            <h2 className="text-lg font-semibold text-ink">Preferences</h2>
             <div className="mt-4 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-zinc-700 dark:text-zinc-300">Dark Mode</span>
-                <span className="text-xs text-zinc-500">Use theme toggle in header</span>
+                <span className="text-xs text-ink-muted">Use theme toggle in header</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-zinc-700 dark:text-zinc-300">Notifications</span>
-                <span className="text-xs text-zinc-500">{bootInfo?.notification_count ?? 0} unread</span>
+                <span className="text-xs text-ink-muted">{bootInfo?.notification_count ?? 0} unread</span>
               </div>
             </div>
           </Card>

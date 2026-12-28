@@ -67,8 +67,8 @@ export function SystemConsole() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">System Console</h2>
-        <p className="text-sm text-zinc-500">Execute SQL queries against the database (read-only recommended)</p>
+        <h2 className="text-lg font-semibold text-ink">System Console</h2>
+        <p className="text-sm text-ink-muted">Execute SQL queries against the database (read-only recommended)</p>
       </div>
 
       <Card className="p-4">
@@ -77,7 +77,7 @@ export function SystemConsole() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="SELECT name FROM tabUser LIMIT 10…"
-            className="w-full h-32 rounded-lg border border-zinc-300 bg-white px-4 py-3 font-mono text-sm dark:border-zinc-700 dark:bg-zinc-800"
+            className="w-full h-32 rounded-lg border border-outline-strong bg-white px-4 py-3 font-mono text-sm dark:bg-zinc-800"
             spellCheck={false}
           />
           <div className="flex items-center gap-2">
@@ -95,7 +95,7 @@ export function SystemConsole() {
       {(result || error) && (
         <Card className="p-4">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">Results</h3>
+            <h3 className="text-sm font-medium text-ink">Results</h3>
             {result && (
               <Badge variant="secondary">{result.rows.length} rows</Badge>
             )}
@@ -112,9 +112,9 @@ export function SystemConsole() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-zinc-200 dark:border-zinc-700">
+                  <tr className="border-b border-outline-strong">
                     {result.columns.map((col) => (
-                      <th key={col} className="text-left py-2 px-3 font-medium text-zinc-600 dark:text-zinc-400">
+                      <th key={col} className="text-left py-2 px-3 font-medium text-ink-muted">
                         {col}
                       </th>
                     ))}
@@ -123,10 +123,10 @@ export function SystemConsole() {
                 <tbody>
                   {result.rows.map((row) => (
                     // result rows have no id of their own: key by the row array, which is stable for this result
-                    <tr key={objectKey(row)} className="border-b border-zinc-100 dark:border-zinc-800">
+                    <tr key={objectKey(row)} className="border-b border-outline">
                       {row.map((cell, j) => (
-                        <td key={j} className="py-2 px-3 text-zinc-900 dark:text-zinc-100">
-                          {cell === null ? <span className="text-zinc-500">NULL</span> : String(cell)}
+                        <td key={j} className="py-2 px-3 text-ink">
+                          {cell === null ? <span className="text-ink-muted">NULL</span> : String(cell)}
                         </td>
                       ))}
                     </tr>
@@ -137,7 +137,7 @@ export function SystemConsole() {
           )}
 
           {result && result.rows.length === 0 && !error && (
-            <p className="text-sm text-zinc-500 text-center py-4">Query returned 0 rows</p>
+            <p className="text-sm text-ink-muted text-center py-4">Query returned 0 rows</p>
           )}
         </Card>
       )}
@@ -145,7 +145,7 @@ export function SystemConsole() {
       {history.length > 0 && (
         <Card className="p-4">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <h3 className="text-sm font-medium text-ink flex items-center gap-2">
               <Clock className="h-4 w-4" />
               History
             </h3>
@@ -158,7 +158,7 @@ export function SystemConsole() {
               <button
                 key={`${entry.timestamp}:${entry.query}`}
                 onClick={() => loadFromHistory(entry)}
-                className="w-full text-left rounded-lg px-3 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                className="w-full text-left rounded-lg px-3 py-2 text-sm hover:bg-surface-hover"
               >
                 <code className="text-xs text-zinc-700 dark:text-zinc-300">{entry.query}</code>
                 {entry.error && <p className="text-xs text-red-600 mt-1">{entry.error}</p>}

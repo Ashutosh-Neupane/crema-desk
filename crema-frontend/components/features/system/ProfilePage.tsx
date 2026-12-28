@@ -26,7 +26,7 @@ export function ProfilePage() {
             <Skeleton className="h-4 w-72" />
           </div>
         ) : !user ? (
-          <p className="text-sm text-zinc-500">Not signed in.</p>
+          <p className="text-sm text-ink-muted">Not signed in.</p>
         ) : (
           <div className="flex flex-col gap-6 sm:flex-row">
             {/* Avatar */}
@@ -40,39 +40,39 @@ export function ProfilePage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <UserIcon className="h-10 w-10 text-zinc-500" />
+                  <UserIcon className="h-10 w-10 text-ink-muted" />
                 )}
               </div>
-              <span className="text-xs text-zinc-500">Profile picture</span>
+              <span className="text-xs text-ink-muted">Profile picture</span>
             </div>
 
             {/* Details */}
             <div className="flex-1 space-y-4">
               <div>
-                <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                <h2 className="text-xl font-semibold text-ink">
                   {user.full_name || user.email}
                 </h2>
-                <p className="text-sm text-zinc-500">{user.email}</p>
+                <p className="text-sm text-ink-muted">{user.email}</p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <InfoRow
-                  icon={<Mail className="h-4 w-4 text-zinc-500" />}
+                  icon={<Mail className="h-4 w-4 text-ink-muted" />}
                   label="Email"
                   value={user.email}
                 />
                 <InfoRow
-                  icon={<UserIcon className="h-4 w-4 text-zinc-500" />}
+                  icon={<UserIcon className="h-4 w-4 text-ink-muted" />}
                   label="Full Name"
                   value={user.full_name || "-"}
                 />
                 <InfoRow
-                  icon={<Globe className="h-4 w-4 text-zinc-500" />}
+                  icon={<Globe className="h-4 w-4 text-ink-muted" />}
                   label="Language"
                   value={user.language || "-"}
                 />
                 <InfoRow
-                  icon={<ImageIcon className="h-4 w-4 text-zinc-500" />}
+                  icon={<ImageIcon className="h-4 w-4 text-ink-muted" />}
                   label="User ID"
                   value={user.name || "-"}
                 />
@@ -81,7 +81,7 @@ export function ProfilePage() {
               {Array.isArray(user.roles) && user.roles.length > 0 && (
                 <div>
                   <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    <Shield className="h-4 w-4 text-zinc-500" />
+                    <Shield className="h-4 w-4 text-ink-muted" />
                     Roles
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -111,12 +111,12 @@ function InfoRow({
   value: string;
 }) {
   return (
-    <div className="rounded-lg border border-zinc-100 bg-zinc-50 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900">
-      <div className="flex items-center gap-1.5 text-xs text-zinc-500">
+    <div className="rounded-lg border border-outline bg-surface-base px-3 py-2">
+      <div className="flex items-center gap-1.5 text-xs text-ink-muted">
         {icon}
         {label}
       </div>
-      <p className="mt-1 truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">
+      <p className="mt-1 truncate text-sm font-medium text-ink">
         {value}
       </p>
     </div>
