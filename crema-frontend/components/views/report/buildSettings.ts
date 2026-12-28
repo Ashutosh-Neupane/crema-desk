@@ -12,6 +12,8 @@ export interface ReportBridge {
   resultRef: React.RefObject<RunResult | null>;
   setFilterValues: (patch: FilterValues) => void;
   bumpRun: () => void;
+  /** re-render the filters after a script changed a filter's df in place */
+  refreshFilters: () => void;
   addInnerButton: (button: InnerButton) => void;
   /** frappe.set_route from the report's JS (open_general_ledger → General Ledger) */
   navigate: (url: string) => void;
@@ -33,6 +35,8 @@ interface FilterControlHandle {
   df: ReportFilter;
   get_value: () => unknown;
   set_value: (v: unknown) => Promise<void>;
+  set_input: (v: unknown) => void;
+  refresh: () => void;
 }
 
 function makeReportApi(name: string, b: ReportBridge, getControls: () => FilterControlHandle[]) {
@@ -48,13 +52,18 @@ function makeReportApi(name: string, b: ReportBridge, getControls: () => FilterC
       b.setFilterValues(typeof fn === "string" ? { [fn]: v } : fn);
       return Promise.resolve();
     },
+    // query_report.js get_filter: the filter's control, whose df a script may change and then refresh()
+    // (monthly_attendance_sheet.js fills Year's options in onload; set_reqd_filter toggles reqd)
     get_filter: (fn: string) =>
-      lenient({
-        df: { fieldname: fn },
-        get_value: () => b.valuesRef.current[fn],
-        set_value: (v: unknown) => b.setFilterValues({ [fn]: v }),
-        set_input: (v: unknown) => b.setFilterValues({ [fn]: v }),
-      }),
+      lenient(
+        (getControls().find((c) => c.df.fieldname === fn) as unknown as Record<string, unknown> | undefined) ?? {
+          df: { fieldname: fn },
+          get_value: () => b.valuesRef.current[fn],
+          set_value: (v: unknown) => b.setFilterValues({ [fn]: v }),
+          set_input: (v: unknown) => b.setFilterValues({ [fn]: v }),
+          refresh: () => {},
+        },
+      ),
     refresh: b.bumpRun,
     trigger_refresh: b.bumpRun,
     get data() {
@@ -94,6 +103,8 @@ export async function buildSettings(name: string, scriptName: string, m: { scrip
       b.setFilterValues({ [df.fieldname]: v });
       return Promise.resolve();
     },
+    set_input: (v: unknown) => b.setFilterValues({ [df.fieldname]: v }),
+    refresh: b.refreshFilters,
   }));
   return {
     ...qr,
