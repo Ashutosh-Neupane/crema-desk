@@ -95,10 +95,16 @@ export function MissingFieldsDialog({ doctype, missing, onClose }: { doctype: st
 
 export type ConfirmKind = "submit" | "cancel" | "delete";
 
-const CONFIRM_TEXT: Record<ConfirmKind, { title: (n: string) => string; description: string }> = {
-  submit: { title: (n) => `Permanently submit ${n}?`, description: "Submitted documents cannot be edited." },
-  cancel: { title: (n) => `Permanently cancel ${n}?`, description: "Cancelled documents cannot be edited; you can amend them." },
-  delete: { title: (n) => `Delete ${n}?`, description: "This cannot be undone." },
+const CONFIRM_TEXT: Record<ConfirmKind, { title: (n: string) => string; description: string; confirm: string; dismiss: string; danger: boolean }> = {
+  submit: { title: (n) => `Permanently submit ${n}?`, description: "Submitted documents cannot be edited.", confirm: "Submit", dismiss: "Not now", danger: false },
+  cancel: {
+    title: (n) => `Permanently cancel ${n}?`,
+    description: "Its ledger and stock entries are reversed and it can't be edited again; you can amend it into a new draft. Documents made from it that are still submitted have to be cancelled first.",
+    confirm: "Cancel document",
+    dismiss: "Keep it",
+    danger: true,
+  },
+  delete: { title: (n) => `Delete ${n}?`, description: "This cannot be undone.", confirm: "Delete", dismiss: "Keep it", danger: true },
 };
 
 export function ConfirmDialog({ kind, name, onClose, onConfirm }: { kind: ConfirmKind | null; name: string; onClose: () => void; onConfirm: (kind: ConfirmKind) => void }) {
@@ -111,13 +117,13 @@ export function ConfirmDialog({ kind, name, onClose, onConfirm }: { kind: Confir
           <DialogDescription>{text.description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <button type="button" onClick={onClose} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200">No</button>
+          <button type="button" onClick={onClose} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200">{text.dismiss}</button>
           <button
             type="button"
             onClick={() => kind && onConfirm(kind)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium text-white ${kind === "delete" ? "bg-red-600 hover:bg-red-700" : "bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"}`}
+            className={`rounded-lg px-4 py-2 text-sm font-medium text-white ${text.danger ? "bg-red-600 hover:bg-red-700" : "bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"}`}
           >
-            Yes
+            {text.confirm}
           </button>
         </DialogFooter>
       </DialogContent>

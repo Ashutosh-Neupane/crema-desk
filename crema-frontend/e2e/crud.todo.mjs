@@ -95,7 +95,7 @@ await shot("3_commented");
 step("delete via … menu");
 await page.getByRole("button", { name: "More actions" }).click();
 await page.getByRole("menuitem", { name: /Delete/ }).click();
-await page.getByRole("button", { name: "Yes" }).click();
+await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
 await page.waitForURL(/\/desk\/todo$/, { timeout: 15000 });
 const gone = await page.request.get(`${BASE}/api/frappe/api/resource/ToDo/${encodeURIComponent(name)}`);
 check(gone.status() === 404, `backend returns 404 for deleted ${name}`);

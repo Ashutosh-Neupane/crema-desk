@@ -113,12 +113,12 @@ check((await trigger().getAttribute("aria-label")) === "Layout: Crema Open Edite
 await trigger().click();
 await page.getByRole("menuitem", { name: "Manage Layouts" }).click();
 await mng.getByRole("button", { name: "Delete Crema Open (copy)" }).click();
-await mng.getByRole("button", { name: "Yes" }).click();
+await mng.getByRole("button", { name: "Delete", exact: true }).click();
 await page.waitForTimeout(1500);
 check(!(await layoutDoc("Crema Open (copy)")), "copy deleted");
 check((await trigger().getAttribute("aria-label")) === "Layout: Crema Open Edited", "deleting another layout keeps the active one");
 await mng.getByRole("button", { name: "Delete Crema Open Edited" }).click();
-await mng.getByRole("button", { name: "Yes" }).click();
+await mng.getByRole("button", { name: "Delete", exact: true }).click();
 await page.waitForTimeout(1500);
 check((await trigger().getAttribute("aria-label")) === "Layout: Default Layout", "deleting the active layout → Default Layout");
 await page.keyboard.press("Escape");

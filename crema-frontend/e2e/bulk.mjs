@@ -65,7 +65,7 @@ await shot("bulk_tags", false);
 step("Delete");
 await openList();
 await page.getByRole("menuitem", { name: "Delete" }).click();
-await page.getByRole("button", { name: "Yes" }).click();
+await page.getByRole("dialog").getByRole("button", { name: /^Delete \d+$/ }).click();
 await page.waitForTimeout(2500);
 for (const n of names) {
   const r = await page.request.get(`${BASE}/api/frappe/api/resource/ToDo/${n}`);

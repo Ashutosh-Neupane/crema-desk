@@ -667,14 +667,14 @@ export function ManageLayoutsDialog({
                         onClick={() => void remove(l)}
                         className="rounded bg-red-600 px-2 py-0.5 text-white"
                       >
-                        Yes
+                        Delete
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirm(null)}
                         className="rounded border border-outline-strong px-2 py-0.5"
                       >
-                        No
+                        Keep
                       </button>
                     </span>
                   ) : (
