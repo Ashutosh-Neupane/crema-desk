@@ -62,7 +62,7 @@ function pageEntries(cremaApp: boolean): Entry[] {
 const GROUP_CLASS =
   "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-zinc-500";
 const ITEM_CLASS =
-  "flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-zinc-800 data-[selected=true]:bg-zinc-100 dark:text-zinc-200 dark:data-[selected=true]:bg-zinc-800";
+  "flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-ink data-[selected=true]:bg-zinc-100 dark:data-[selected=true]:bg-zinc-800";
 
 interface Groups {
   lists: Entry[];
@@ -209,9 +209,9 @@ function EntryGroup({ heading, entries, onGo }: { heading: string; entries: Entr
     <Command.Group heading={heading} className={GROUP_CLASS}>
       {entries.map((e) => (
         <Command.Item key={e.id} value={e.id} onSelect={() => onGo(e.href)} className={ITEM_CLASS}>
-          <e.icon className="h-4 w-4 shrink-0 text-zinc-500" />
+          <e.icon className="h-4 w-4 shrink-0 text-ink-muted" />
           <span className="truncate">{e.label}</span>
-          {e.hint && <span className="ml-auto truncate text-xs text-zinc-500">{e.hint}</span>}
+          {e.hint && <span className="ml-auto truncate text-xs text-ink-muted">{e.hint}</span>}
         </Command.Item>
       ))}
     </Command.Group>
@@ -229,11 +229,11 @@ function CalcGroup({ calc, onDone }: { calc: NonNullable<ReturnType<typeof calcu
         }}
         className={ITEM_CLASS}
       >
-        <Calculator className="h-4 w-4 shrink-0 text-zinc-500" />
+        <Calculator className="h-4 w-4 shrink-0 text-ink-muted" />
         <span className="truncate">
           {calc.expr} = <span className="font-semibold">{calc.text}</span>
         </span>
-        <span className="ml-auto truncate text-xs text-zinc-500">Copy result</span>
+        <span className="ml-auto truncate text-xs text-ink-muted">Copy result</span>
       </Command.Item>
     </Command.Group>
   );
@@ -249,10 +249,10 @@ function DocsGroup({ docs, search, onGo }: { docs: DocResult[]; search: string; 
           onSelect={() => r.doctype && r.name && onGo(`${doctypeUrl(r.doctype)}/${enc(r.name)}`)}
           className="flex cursor-pointer items-start gap-3 rounded-md px-3 py-2 text-sm data-[selected=true]:bg-zinc-100 dark:data-[selected=true]:bg-zinc-800"
         >
-          <FileText className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
+          <FileText className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
           <div className="min-w-0">
-            <div className="truncate text-zinc-800 dark:text-zinc-200">{r.title || r.name}</div>
-            <div className="truncate text-xs text-zinc-500">
+            <div className="truncate text-ink">{r.title || r.name}</div>
+            <div className="truncate text-xs text-ink-muted">
               {r.doctype}
               {r.content ? ` · ${contentHint(r.content).slice(0, 90)}` : ""}
             </div>
@@ -270,12 +270,12 @@ function OpenGroup({ docs, onGo }: { docs: NamedDoc[]; onGo: (href: string) => v
     <Command.Group heading="Open" className={GROUP_CLASS}>
       {docs.map((d) => (
         <Command.Item key={`open:${d.doctype}:${d.name}`} value={`open:${d.doctype}:${d.name}`} onSelect={() => onGo(`${doctypeUrl(d.doctype)}/${enc(d.name)}`)} className={ITEM_CLASS}>
-          <ArrowRight className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           <span className="min-w-0 truncate">
             Open {d.name}
-            {d.title && d.title !== d.name ? <span className="text-zinc-500"> · {d.title}</span> : null}
+            {d.title && d.title !== d.name ? <span className="text-ink-muted"> · {d.title}</span> : null}
           </span>
-          <span className="ml-auto shrink-0 text-xs text-zinc-500">{d.doctype}</span>
+          <span className="ml-auto shrink-0 text-xs text-ink-muted">{d.doctype}</span>
         </Command.Item>
       ))}
     </Command.Group>
@@ -289,12 +289,12 @@ function RecentGroup({ docs, onGo }: { docs: RecentDoc[]; onGo: (href: string) =
     <Command.Group heading="Recent" className={GROUP_CLASS}>
       {docs.map((d) => (
         <Command.Item key={`recent:${d.doctype}:${d.name}`} value={`recent:${d.doctype}:${d.name}`} onSelect={() => onGo(`${doctypeUrl(d.doctype)}/${enc(d.name)}`)} className={ITEM_CLASS}>
-          <History className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+          <History className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           <span className="min-w-0 truncate">
             {d.title && d.title !== d.name ? `${d.title} · ` : ""}
             <span className="tabular-nums">{d.name}</span>
           </span>
-          <span className="ml-auto shrink-0 text-xs text-zinc-500">{d.doctype}</span>
+          <span className="ml-auto shrink-0 text-xs text-ink-muted">{d.doctype}</span>
         </Command.Item>
       ))}
     </Command.Group>
@@ -316,9 +316,9 @@ function AskClaudeGroup({ search, onDone }: { search: string; onDone: () => void
         }}
         className={ITEM_CLASS}
       >
-        <Sparkles className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+        <Sparkles className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
         <span className="truncate">{question ? <>Ask Claude: “{question}”</> : "Ask in Claude"}</span>
-        <kbd className="ml-auto hidden text-xs text-zinc-500 sm:inline">⌘I</kbd>
+        <kbd className="ml-auto hidden text-xs text-ink-muted sm:inline">⌘I</kbd>
       </Command.Item>
     </Command.Group>
   );
@@ -344,7 +344,7 @@ function ThemeGroup({ onDone }: { onDone: () => void }) {
           }}
           className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm data-[selected=true]:bg-zinc-100 dark:data-[selected=true]:bg-zinc-800"
         >
-          <Icon className="h-4 w-4 text-zinc-500" />
+          <Icon className="h-4 w-4 text-ink-muted" />
           <span>{label} theme</span>
         </Command.Item>
       ))}
@@ -357,11 +357,11 @@ function PaletteTrigger({ onOpen }: { onOpen: () => void }) {
     <button
       onClick={onOpen}
       aria-label="Search or type a command"
-      className="flex items-center gap-2 rounded-md bg-zinc-100 p-1.5 sm:w-[clamp(14rem,30vw,28rem)] sm:px-3 text-sm text-zinc-500 transition-colors hover:bg-zinc-200/70 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700"
+      className="flex items-center gap-2 rounded-md bg-zinc-100 p-1.5 sm:w-[clamp(14rem,30vw,28rem)] sm:px-3 text-sm text-ink-muted transition-colors hover:bg-zinc-200/70 dark:bg-zinc-800 dark:hover:bg-zinc-700"
     >
       <Search className="h-4 w-4" />
       <span className="hidden truncate sm:inline">Search or type a command</span>
-      <kbd className="ml-auto hidden rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-medium dark:border-zinc-700 dark:bg-zinc-900 sm:inline">
+      <kbd className="ml-auto hidden rounded border border-outline-strong bg-surface-raised px-1.5 py-0.5 text-[10px] font-medium sm:inline">
         ⌘K
       </kbd>
     </button>
@@ -405,7 +405,7 @@ function PaletteResults({ search, onGo, onClose }: { search: string; onGo: (href
       {q.length >= 2 && docs.length > 0 && <DocsGroup docs={docs} search={search} onGo={onGo} />}
       {cremaApp && <AskClaudeGroup search={search} onDone={onClose} />}
       {!q && <ThemeGroup onDone={onClose} />}
-      {nothing && <div className="px-3 py-8 text-center text-sm text-zinc-500">No results for “{search.trim()}”</div>}
+      {nothing && <div className="px-3 py-8 text-center text-sm text-ink-muted">No results for “{search.trim()}”</div>}
     </Command.List>
   );
 }
@@ -453,23 +453,23 @@ export default function CommandPalette() {
             if (e.target === e.currentTarget) close();
           }}
         >
-          <div className="mt-[12vh] w-full max-w-xl overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
+          <div className="mt-[12vh] w-full max-w-xl overflow-hidden rounded-xl border border-outline-strong bg-surface-raised shadow-2xl">
             <Command shouldFilter={false} loop className="flex flex-col">
-              <div className="flex items-center gap-3 border-b border-zinc-200 px-4 dark:border-zinc-700">
-                <Search className="h-4 w-4 shrink-0 text-zinc-500" />
+              <div className="flex items-center gap-3 border-b border-outline-strong px-4">
+                <Search className="h-4 w-4 shrink-0 text-ink-muted" />
                 <Command.Input
                   autoFocus
                   value={search}
                   onValueChange={setSearch}
                   placeholder="Search for anything — e.g. Sales Order, new customer, a document name"
-                  className="h-12 w-full bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-500 dark:text-zinc-100"
+                  className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-zinc-500"
                 />
-                <kbd className="rounded border border-zinc-200 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:border-zinc-700">ESC</kbd>
+                <kbd className="rounded border border-outline-strong px-1.5 py-0.5 text-[10px] text-ink-muted">ESC</kbd>
               </div>
 
               <PaletteResults search={search} onGo={go} onClose={close} />
 
-              <div className="flex items-center gap-4 border-t border-zinc-200 px-4 py-2 text-[11px] text-zinc-500 dark:border-zinc-700">
+              <div className="flex items-center gap-4 border-t border-outline-strong px-4 py-2 text-[11px] text-ink-muted">
                 <span>↑↓ navigate</span>
                 <span>↵ open</span>
                 <span>esc close</span>

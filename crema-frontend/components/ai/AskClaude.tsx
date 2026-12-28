@@ -141,7 +141,7 @@ export default function AskClaude() {
         aria-label="Ask in Claude"
         title="Ask in Claude (⌘I)"
         aria-expanded={open}
-        className="inline-flex rounded-lg p-1.5 text-zinc-600 transition-colors hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+        className="inline-flex rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-hover"
       >
         <Sparkles className="h-4 w-4" aria-hidden="true" />
       </PopoverTrigger>

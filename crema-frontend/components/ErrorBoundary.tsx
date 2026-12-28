@@ -50,8 +50,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400" />
           </div>
           <div className="text-center">
-            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Something went wrong</h2>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <h2 className="text-lg font-semibold text-ink">Something went wrong</h2>
+            <p className="mt-2 text-sm text-ink-muted">
               {this.state.error?.message || "An unexpected error occurred"}
             </p>
           </div>

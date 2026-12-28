@@ -170,7 +170,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 function NavIcon({ icon, color }: { icon?: string | null; color?: string }) {
   const Icon = icon ? ICON_MAP[icon] : undefined;
-  if (Icon) return <Icon className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-zinc-600 dark:group-hover:text-zinc-300" />;
+  if (Icon) return <Icon className="h-4 w-4 shrink-0 text-ink-muted group-hover:text-zinc-600 dark:group-hover:text-zinc-300" />;
   return (
     <span
       className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
@@ -204,7 +204,7 @@ function NavLink({
         "group flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors",
         isActive
           ? "bg-card text-foreground shadow-[var(--shadow-xs)] dark:bg-zinc-800"
-          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100",
+          : "text-ink-muted hover:bg-surface-hover hover:text-ink",
       ].join(" ")}
     >
       <NavIcon icon={icon} color={color} />
@@ -358,13 +358,13 @@ function SidebarToggle() {
   return (
     <button
       onClick={toggleSidebar}
-      className="rounded-lg p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+      className="rounded-lg p-1.5 hover:bg-surface-hover transition-colors"
       aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
     >
       {sidebarOpen ? (
-        <PanelLeftClose className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+        <PanelLeftClose className="h-4 w-4 text-ink-muted" />
       ) : (
-        <PanelLeftOpen className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+        <PanelLeftOpen className="h-4 w-4 text-ink-muted" />
       )}
     </button>
   );
@@ -434,8 +434,8 @@ function ThemeMenu() {
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger aria-label="Theme" title="Theme">
-        <span className="rounded-lg p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors inline-flex">
-          <ThemeIcon className="h-4 w-4 text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
+        <span className="rounded-lg p-1.5 hover:bg-surface-hover transition-colors inline-flex">
+          <ThemeIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
         </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

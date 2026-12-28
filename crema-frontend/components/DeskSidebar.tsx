@@ -108,12 +108,12 @@ function SidebarLink({ item, nested }: { item: NavLinkItem; nested?: boolean }) 
         nested ? "pl-7" : "",
         active
           ? // one treatment in both themes: a raised pill with a hairline, never the hover fill
-            "bg-white font-medium text-zinc-900 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-800 dark:text-zinc-100 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.4)]"
-          : "text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-100",
+            "bg-white font-medium text-ink shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-800 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.4)]"
+          : "text-ink-muted hover:bg-zinc-200/60 hover:text-ink dark:hover:bg-zinc-800/50",
       ].join(" ")}
     >
       {!nested && (
-        <span className={active ? "text-zinc-700 dark:text-zinc-200" : "text-zinc-500 group-hover:text-zinc-600 dark:group-hover:text-zinc-300"}>
+        <span className={active ? "text-zinc-700 dark:text-zinc-200" : "text-ink-muted group-hover:text-zinc-600 dark:group-hover:text-zinc-300"}>
           <SidebarIcon name={item.icon} />
         </span>
       )}
@@ -132,16 +132,16 @@ function SidebarGroup({ group }: { group: NavSection }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-2 rounded-md px-2 py-[5px] text-[13px] text-zinc-600 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:bg-zinc-800"
+        className="flex w-full items-center gap-2 rounded-md px-2 py-[5px] text-[13px] text-ink-muted hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
       >
-        <span className="text-zinc-500">
+        <span className="text-ink-muted">
           <SidebarIcon name={group.icon} />
         </span>
         <span className="truncate">{group.label}</span>
         {expanded ? (
-          <ChevronDown className="ml-auto h-3.5 w-3.5 text-zinc-500" />
+          <ChevronDown className="ml-auto h-3.5 w-3.5 text-ink-muted" />
         ) : (
-          <ChevronRight className="ml-auto h-3.5 w-3.5 text-zinc-500" />
+          <ChevronRight className="ml-auto h-3.5 w-3.5 text-ink-muted" />
         )}
       </button>
       {expanded && (
@@ -197,19 +197,19 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
             <span className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-zinc-200/60 dark:hover:bg-zinc-800">
               <HeaderMark section={active} app={active.app ? appByName.get(active.app) : undefined} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{active.label}</span>
+                <span className="block truncate text-sm font-semibold text-ink">{active.label}</span>
                 {active.app && (
-                  <span className="block truncate text-[11px] text-zinc-500">{appTitle(active.app)}</span>
+                  <span className="block truncate text-[11px] text-ink-muted">{appTitle(active.app)}</span>
                 )}
               </span>
-              <ChevronsUpDown className="h-4 w-4 text-zinc-500" />
+              <ChevronsUpDown className="h-4 w-4 text-ink-muted" />
             </span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="max-h-[70vh] w-64 overflow-y-auto">
             {byApp.map(([app, mods], gi) => (
               <div key={app || gi}>
                 {gi > 0 && <DropdownMenuSeparator />}
-                <DropdownMenuLabel className="text-xs font-medium text-zinc-500">
+                <DropdownMenuLabel className="text-xs font-medium text-ink-muted">
                   {app ? appTitle(app) : "Modules"}
                 </DropdownMenuLabel>
                 {mods.map((m) => (
@@ -224,7 +224,7 @@ export default function DeskSidebar({ navigation }: { navigation: DeskNavigation
             {tools.length > 0 && (
               <>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-xs font-medium text-zinc-500">Crema</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-xs font-medium text-ink-muted">Crema</DropdownMenuLabel>
                 {tools.map((t) => (
                   <DropdownMenuItem key={t.id} onClick={() => choose(t)}>
                     <span className="truncate">{t.label}</span>
