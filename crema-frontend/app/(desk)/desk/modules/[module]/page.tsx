@@ -41,7 +41,7 @@ const colorClasses: Record<string, string> = {
   yellow: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/20 dark:text-yellow-400",
   red:    "bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400",
   cyan:   "bg-cyan-50 text-cyan-600 dark:bg-cyan-900/20 dark:text-cyan-400",
-  gray:   "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
+  gray:   "bg-zinc-100 text-ink-muted dark:bg-zinc-800",
 };
 
 async function getModuleData(moduleName: string): Promise<ModulePageData> {
@@ -121,11 +121,11 @@ export default async function ModuleDefPage({ params }: Props) {
           <Layers className="h-5 w-5" aria-hidden="true" />
           <span className="font-semibold">{mod?.name ?? moduleName}</span>
         </div>
-        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <h1 className="text-2xl font-semibold text-ink">
           {mod?.module_name ?? mod?.name ?? moduleName}
         </h1>
         {mod?.app_name && (
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-ink-muted">
             Part of <strong>{mod.app_name}</strong>
           </p>
         )}
@@ -133,7 +133,7 @@ export default async function ModuleDefPage({ params }: Props) {
 
       {/* Sections */}
       {sections.length === 0 ? (
-        <Card className="p-12 text-center text-sm text-zinc-500">
+        <Card className="p-12 text-center text-sm text-ink-muted">
           This module has no visible contents.
         </Card>
       ) : (
@@ -141,8 +141,8 @@ export default async function ModuleDefPage({ params }: Props) {
           {sections.map((section) => (
             <Card key={section.key} className="p-5">
               <div className="mb-3 flex items-center gap-2">
-                <section.icon className="h-4 w-4 text-zinc-500" aria-hidden="true" />
-                <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                <section.icon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                <h2 className="text-sm font-semibold text-ink">
                   {section.label}
                 </h2>
               </div>
@@ -151,7 +151,7 @@ export default async function ModuleDefPage({ params }: Props) {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="flex items-center justify-between rounded-lg px-2 py-1.5 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      className="flex items-center justify-between rounded-lg px-2 py-1.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-300"
                     >
                       <span className="truncate">{item.label}</span>
                       <ExternalLink className="h-3 w-3 shrink-0 text-zinc-300" aria-hidden="true" />

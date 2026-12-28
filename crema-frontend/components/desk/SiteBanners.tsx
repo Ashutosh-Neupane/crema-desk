@@ -14,7 +14,7 @@ export default function SiteBanners() {
   if (ctx.boot?.read_only) {
     banners.push({
       key: "read-only",
-      cls: "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
+      cls: "bg-zinc-100 text-ink-muted dark:bg-zinc-800",
       message: "This site is in read-only mode - it is undergoing maintenance or being updated.",
     });
   }

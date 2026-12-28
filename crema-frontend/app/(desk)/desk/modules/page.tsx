@@ -35,7 +35,7 @@ const colorClasses: Record<string, string> = {
   yellow: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/20 dark:text-yellow-400",
   red:    "bg-red-50    text-red-600    dark:bg-red-900/20    dark:text-red-400",
   cyan:   "bg-cyan-50   text-cyan-600   dark:bg-cyan-900/20   dark:text-cyan-400",
-  gray:   "bg-zinc-100  text-zinc-600   dark:bg-zinc-800      dark:text-zinc-400",
+  gray:   "bg-zinc-100  text-ink-muted   dark:bg-zinc-800",
 };
 
 async function getModules(): Promise<ModuleDef[]> {
@@ -57,15 +57,15 @@ export default async function ModulesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Modules</h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        <h1 className="text-2xl font-semibold text-ink">Modules</h1>
+        <p className="mt-1 text-sm text-ink-muted">
           Browse module definitions from your Frappe installation.
           Each module groups doctypes, reports, pages and workspaces.
         </p>
       </div>
 
       {modules.length === 0 ? (
-        <Card className="p-12 text-center text-sm text-zinc-500">
+        <Card className="p-12 text-center text-sm text-ink-muted">
           No modules found. Install an app such as ERPNext to add modules.
         </Card>
       ) : (
@@ -83,11 +83,11 @@ export default async function ModulesPage() {
                       <Layers className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-zinc-900 dark:text-zinc-100">
+                      <p className="truncate font-semibold text-ink">
                         {m.name}
                       </p>
                       {m.app_name && (
-                        <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                        <p className="truncate text-xs text-ink-muted">
                           {m.app_name}
                         </p>
                       )}

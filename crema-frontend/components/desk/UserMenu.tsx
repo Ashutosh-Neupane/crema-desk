@@ -100,17 +100,17 @@ export default function UserMenu({
     <>
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger>
-          <span className="flex items-center gap-1.5 rounded-lg p-1 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="User menu">
+          <span className="flex items-center gap-1.5 rounded-lg p-1 transition-colors hover:bg-surface-hover" aria-label="User menu">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
               {(fullName?.[0] ?? email?.[0] ?? "U").toUpperCase()}
             </span>
-            <ChevronDown className="h-3.5 w-3.5 text-zinc-500" />
+            <ChevronDown className="h-3.5 w-3.5 text-ink-muted" />
           </span>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60">
-          <div className="border-b border-zinc-200 px-3 py-2 dark:border-zinc-700">
-            <div className="font-medium text-zinc-900 dark:text-zinc-100">{fullName || email || "User"}</div>
-            <div className="truncate text-xs text-zinc-500">{email}</div>
+          <div className="border-b border-outline-strong px-3 py-2">
+            <div className="font-medium text-ink">{fullName || email || "User"}</div>
+            <div className="truncate text-xs text-ink-muted">{email}</div>
           </div>
           <div className="py-1">
             <DropdownMenuItem onClick={close(() => router.push(`/desk/user/${encodeURIComponent(ctx?.user ?? email ?? "")}`))}>
@@ -138,11 +138,11 @@ export default function UserMenu({
             ))}
           </div>
           <DropdownMenuSeparator />
-          <div className="px-3 pb-1 pt-2 text-xs font-semibold text-zinc-500">Help</div>
+          <div className="px-3 pb-1 pt-2 text-xs font-semibold text-ink-muted">Help</div>
           {!siteHasShortcuts && (
             <DropdownMenuItem onClick={close(onShortcuts)}>
               <Keyboard className="h-4 w-4" /> Keyboard shortcuts
-              <kbd className="ml-auto rounded border border-zinc-200 px-1.5 font-sans text-xs text-zinc-500 dark:border-zinc-700">?</kbd>
+              <kbd className="ml-auto rounded border border-outline-strong px-1.5 font-sans text-xs text-ink-muted">?</kbd>
             </DropdownMenuItem>
           )}
           {helpRows.map((item) => (

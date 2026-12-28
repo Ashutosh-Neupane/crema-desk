@@ -24,7 +24,7 @@ export function ModuleGrid({ sections, filter = "" }: { sections: NavSection[]; 
     <>
       {[...byApp.entries()].map(([app, mods]) => (
         <section key={app || "modules"}>
-          <h2 className="mb-3 text-xs font-medium text-zinc-500">{APP_TITLES[app] ?? (app || "Modules")}</h2>
+          <h2 className="mb-3 text-xs font-medium text-ink-muted">{APP_TITLES[app] ?? (app || "Modules")}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
             {mods.map((m) => {
               const firstLink = m.href ?? m.items.find((i) => i.type === "link")?.href ?? "/desk";
@@ -32,14 +32,14 @@ export function ModuleGrid({ sections, filter = "" }: { sections: NavSection[]; 
                 <Link
                   key={m.id}
                   href={firstLink}
-                  className="group flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+                  className="group flex flex-col gap-3 rounded-xl border border-outline bg-surface-raised p-3.5 transition hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-sm dark:hover:border-zinc-700"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700 transition-colors group-hover:bg-zinc-900 group-hover:text-white dark:bg-zinc-800 dark:text-zinc-200 dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900">
                     <SidebarIcon name={m.icon} className="h-[18px] w-[18px]" />
                   </span>
                   <span>
-                    <span className="block truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{m.label}</span>
-                    <span className="block text-xs text-zinc-500">{countLinks(m)} items</span>
+                    <span className="block truncate text-sm font-medium text-ink">{m.label}</span>
+                    <span className="block text-xs text-ink-muted">{countLinks(m)} items</span>
                   </span>
                 </Link>
               );

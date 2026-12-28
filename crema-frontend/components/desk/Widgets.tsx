@@ -23,9 +23,9 @@ export function WidgetShell({
   className?: string;
 }) {
   return (
-    <section className={`flex min-w-0 flex-col rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 ${className}`}>
+    <section className={`flex min-w-0 flex-col rounded-xl border border-outline bg-surface-raised p-4 ${className}`}>
       <header className="mb-3 flex items-center gap-2">
-        <h3 className="min-w-0 truncate text-sm font-medium text-zinc-800 dark:text-zinc-200">{title}</h3>
+        <h3 className="min-w-0 truncate text-sm font-medium text-ink">{title}</h3>
         <div className="ml-auto flex items-center gap-1">{action}</div>
       </header>
       {children}
@@ -47,7 +47,7 @@ export function ChartCard({ name, label, height = 240, className }: { name: stri
             value={timespan ?? data.timespan ?? "Last Year"}
             onChange={(e) => setTimespan(e.target.value)}
             aria-label="Time span"
-            className="rounded-md border border-zinc-200 bg-transparent px-1.5 py-0.5 text-xs text-zinc-600 dark:border-zinc-700 dark:text-zinc-300"
+            className="rounded-md border border-outline-strong bg-transparent px-1.5 py-0.5 text-xs text-ink-muted"
           >
             {[...new Set([...(data.timespan ? [data.timespan] : []), ...TIMESPANS])].map((t) => (
               <option key={t} value={t}>
@@ -61,7 +61,7 @@ export function ChartCard({ name, label, height = 240, className }: { name: stri
       {isLoading ? (
         <div className="animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800" style={{ height }} />
       ) : error ? (
-        <div className="flex items-center justify-center px-4 text-center text-sm text-zinc-500" style={{ height }}>
+        <div className="flex items-center justify-center px-4 text-center text-sm text-ink-muted" style={{ height }}>
           {(error as Error).message}
         </div>
       ) : data ? (
@@ -78,7 +78,7 @@ function NumberCardValue({ data }: { data?: NumberCardResult }) {
   if (value != null) shown = data?.fieldtype === "Currency" ? formatMoney(value, data.currency) : formatCompact(value);
   return (
     <span
-      className="text-2xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50"
+      className="text-2xl font-semibold tabular-nums text-ink"
       title={value != null ? formatValue(value, data?.fieldtype, data?.currency) : undefined}
     >
       {shown}
@@ -104,7 +104,7 @@ function NumberCardChange({ change, interval }: { change: number; interval: stri
 
 function NumberCardBody({ data, isLoading, error }: { data?: NumberCardResult; isLoading: boolean; error: unknown }) {
   if (isLoading) return <div className="mt-2 h-8 w-24 animate-pulse rounded bg-zinc-100 dark:bg-zinc-800" />;
-  if (error) return <p className="mt-2 text-xs text-zinc-500">{(error as Error).message}</p>;
+  if (error) return <p className="mt-2 text-xs text-ink-muted">{(error as Error).message}</p>;
   return (
     <div className="mt-1.5 flex items-baseline gap-2">
       <NumberCardValue data={data} />
@@ -117,9 +117,9 @@ function NumberCardBody({ data, isLoading, error }: { data?: NumberCardResult; i
 export function NumberCard({ name, label }: { name: string; label?: string }) {
   const { data, isLoading, error } = useNumberCard(name);
   return (
-    <section className="group relative min-w-0 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+    <section className="group relative min-w-0 rounded-xl border border-outline bg-surface-raised p-4">
       <div className="flex items-start gap-2">
-        <h3 className="min-w-0 flex-1 truncate text-xs font-medium text-zinc-500 dark:text-zinc-400">{label || data?.label || name}</h3>
+        <h3 className="min-w-0 flex-1 truncate text-xs font-medium text-ink-muted">{label || data?.label || name}</h3>
         {data?.doctype && (
           <Link
             href={`${doctypeUrl(data.doctype)}`}

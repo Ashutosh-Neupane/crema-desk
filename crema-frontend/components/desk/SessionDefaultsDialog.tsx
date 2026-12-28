@@ -85,14 +85,14 @@ export default function SessionDefaultsDialog({ open, onClose, isSystemManager }
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900" />
           </div>
         ) : fields.length === 0 ? (
-          <p className="py-4 text-sm text-zinc-500">
+          <p className="py-4 text-sm text-ink-muted">
             No session defaults are configured. A System Manager can set them up in Session Default Settings.
           </p>
         ) : (
           <div className="grid gap-3 py-1">
             {fields.map((f) => (
               <div key={f.fieldname} className="grid gap-1.5">
-                <label htmlFor={`session-default-${f.fieldname}`} className="text-xs font-medium text-zinc-500">
+                <label htmlFor={`session-default-${f.fieldname}`} className="text-xs font-medium text-ink-muted">
                   {f.label}
                 </label>
                 <LinkInput
@@ -110,7 +110,7 @@ export default function SessionDefaultsDialog({ open, onClose, isSystemManager }
             <Link
               href="/desk/session-default-settings/Session%20Default%20Settings"
               onClick={close}
-              className="text-sm text-zinc-600 underline-offset-4 hover:underline dark:text-zinc-300"
+              className="text-sm text-ink-muted underline-offset-4 hover:underline"
             >
               Configure
             </Link>

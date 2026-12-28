@@ -32,18 +32,18 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
           <DialogDescription>Open Source applications for the web.</DialogDescription>
         </DialogHeader>
         <div className="space-y-2 py-2" aria-label="Installed Apps">
-          <div className="text-xs font-semibold text-zinc-500">Installed apps</div>
+          <div className="text-xs font-semibold text-ink-muted">Installed apps</div>
           {isLoading ? (
-            <Loader2 className="mx-auto h-5 w-5 animate-spin text-zinc-500" aria-label="Loading" />
+            <Loader2 className="mx-auto h-5 w-5 animate-spin text-ink-muted" aria-label="Loading" />
           ) : error ? (
             <p className="text-sm text-red-600">{error instanceof Error ? error.message : "Could not load versions"}</p>
           ) : (
             apps.map(([name, app]) => (
               <div key={name} className="flex items-center justify-between gap-3 text-sm">
                 <span className="text-zinc-700 dark:text-zinc-200">{app.title || name}</span>
-                <span className="text-zinc-500">
+                <span className="text-ink-muted">
                   v{app.version}
-                  {app.branch ? <span className="ml-2 text-xs text-zinc-500">({app.branch})</span> : null}
+                  {app.branch ? <span className="ml-2 text-xs text-ink-muted">({app.branch})</span> : null}
                 </span>
               </div>
             ))

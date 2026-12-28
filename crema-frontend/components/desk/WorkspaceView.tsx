@@ -124,10 +124,10 @@ function Shortcut({ s }: { s: NonNullable<WorkspaceDoc["shortcuts"]>[number] }) 
   const Icon = s.type === "Report" ? BarChart3 : s.type === "URL" ? Link2 : s.type === "Dashboard" ? LayoutGrid : FileText;
   const body = (
     <>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-ink-muted dark:bg-zinc-800">
         {s.icon ? <SidebarIcon name={s.icon} /> : <Icon className="h-4 w-4" />}
       </span>
-      <span className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-800 dark:text-zinc-100">{s.label}</span>
+      <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{s.label}</span>
       {count != null && count > 0 && (
         <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium tabular-nums text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
           {s.format ? s.format.replace("{}", String(count)) : count}
@@ -136,7 +136,7 @@ function Shortcut({ s }: { s: NonNullable<WorkspaceDoc["shortcuts"]>[number] }) 
       <ArrowUpRight className="h-3.5 w-3.5 text-zinc-300 transition-colors group-hover:text-zinc-500 dark:text-zinc-600" />
     </>
   );
-  const cls = "group flex h-full items-center gap-3 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/60";
+  const cls = "group flex h-full items-center gap-3 rounded-xl border border-outline bg-surface-raised px-3 py-2.5 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/60";
   if (!href) return <div className={cls}>{body}</div>;
   return <WsLink href={href} className={cls}>{body}</WsLink>;
 }
@@ -150,11 +150,11 @@ function LinkCard({ title, links }: { title: string; links: LinkRow[] }) {
           return (
             <li key={`${l.link_type}-${l.link_to}-${l.label}`}>
               {href ? (
-                <WsLink href={href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100">
-                  <span className={l.onboard ? "font-medium text-zinc-900 dark:text-zinc-100" : ""}>{l.label}</span>
+                <WsLink href={href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-ink-muted hover:bg-surface-hover hover:text-ink">
+                  <span className={l.onboard ? "font-medium text-ink" : ""}>{l.label}</span>
                 </WsLink>
               ) : (
-                <span className="block px-2 py-1.5 text-[13px] text-zinc-500">{l.label}</span>
+                <span className="block px-2 py-1.5 text-[13px] text-ink-muted">{l.label}</span>
               )}
             </li>
           );
@@ -183,20 +183,20 @@ function QuickList({ q }: { q: NonNullable<WorkspaceDoc["quick_lists"]>[number] 
     <WidgetShell
       title={q.label || q.document_type}
       className="h-full"
-      action={<Link href={`${doctypeUrl(q.document_type)}`} className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">View all</Link>}
+      action={<Link href={`${doctypeUrl(q.document_type)}`} className="text-xs text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200">View all</Link>}
     >
       {data?.length ? (
         <ul className="-mx-2">
           {data.map((d) => (
             <li key={d.name}>
-              <Link href={`${doctypeUrl(q.document_type)}/${enc(d.name)}`} className="flex items-center rounded-md px-2 py-1.5 text-[13px] text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+              <Link href={`${doctypeUrl(q.document_type)}/${enc(d.name)}`} className="flex items-center rounded-md px-2 py-1.5 text-[13px] text-zinc-700 hover:bg-surface-hover dark:text-zinc-300">
                 <span className="truncate">{d.name}</span>
               </Link>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-zinc-500">Nothing here yet</p>
+        <p className="text-sm text-ink-muted">Nothing here yet</p>
       )}
     </WidgetShell>
   );
@@ -293,10 +293,10 @@ function WorkspaceTitle({ ws }: { ws: { title?: string; label?: string; name: st
         <SidebarIcon name={ws.icon} />
       </span>
       <div>
-        <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{title}</h1>
-        {ws.module && ws.module !== title && <p className="text-xs text-zinc-500">{ws.module}</p>}
+        <h1 className="text-xl font-semibold text-ink">{title}</h1>
+        {ws.module && ws.module !== title && <p className="text-xs text-ink-muted">{ws.module}</p>}
       </div>
-      <Link href={`/desk/workspace/${enc(ws.name)}`} className="ml-auto rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+      <Link href={`/desk/workspace/${enc(ws.name)}`} className="ml-auto rounded-lg border border-outline-strong px-3 py-1.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200">
         Edit
       </Link>
     </div>
@@ -381,7 +381,7 @@ export default function WorkspaceView({ name }: { name: string }) {
           <WorkspaceBlock key={b.id ?? objectKey(b)} b={b} ws={ws} cards={cards} page={page} />
         ))}
       </div>
-      {!blocks.length && <p className="text-sm text-zinc-500">This workspace is empty.</p>}
+      {!blocks.length && <p className="text-sm text-ink-muted">This workspace is empty.</p>}
     </div>
   );
 }

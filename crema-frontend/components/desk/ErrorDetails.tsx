@@ -45,7 +45,7 @@ export function ErrorDetailsHost() {
           <DialogDescription>{info?.message}</DialogDescription>
         </DialogHeader>
         <div className="relative">
-          <pre className="max-h-[50vh] overflow-auto rounded-md bg-zinc-100 p-3 font-mono text-xs leading-relaxed text-zinc-800 dark:bg-zinc-950 dark:text-zinc-200" tabIndex={0} aria-label="Traceback">
+          <pre className="max-h-[50vh] overflow-auto rounded-md bg-zinc-100 p-3 font-mono text-xs leading-relaxed text-ink dark:bg-zinc-950" tabIndex={0} aria-label="Traceback">
             {info?.traceback}
           </pre>
         </div>

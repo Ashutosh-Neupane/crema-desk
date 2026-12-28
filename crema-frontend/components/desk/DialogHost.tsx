@@ -59,16 +59,16 @@ function DialogView({ d }: { d: DeskDialog; version: number }) {
       {/* Native <dialog> shown non-modally (`open`, not showModal()): showModal() would put it in the top layer and make
           everything outside inert, including the portalled Link / date pickers its controls open. Escape and stacking
           stay with DialogHost (topmost closes first), like Desk's bootstrap modals. */}
-      <dialog open aria-modal="true" aria-label={d.opts.title} style={wideStyle} className={`relative m-0 ${width} rounded-xl border border-zinc-200 bg-zinc-50 p-0 text-inherit shadow-2xl dark:border-zinc-700 dark:bg-zinc-950`}>
+      <dialog open aria-modal="true" aria-label={d.opts.title} style={wideStyle} className={`relative m-0 ${width} rounded-xl border border-outline-strong bg-surface-base p-0 text-inherit shadow-2xl`}>
         <div className="flex items-center gap-2 px-5 py-3">
-          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{d.opts.title}</h2>
+          <h2 className="text-base font-semibold text-ink">{d.opts.title}</h2>
           {ind && (
-            <span className="indicator inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-300">
+            <span className="indicator inline-flex items-center gap-1.5 text-xs text-ink-muted">
               <span className={`h-2 w-2 rounded-full ${dot}`} />
               {ind.label}
             </span>
           )}
-          <button type="button" onClick={() => d.hide()} aria-label="Close" className="ml-auto rounded-md p-1 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800"><X className="h-4 w-4" /></button>
+          <button type="button" onClick={() => d.hide()} aria-label="Close" className="ml-auto rounded-md p-1 text-ink-muted hover:bg-zinc-200 dark:hover:bg-zinc-800"><X className="h-4 w-4" /></button>
         </div>
         <div className="px-5" onKeyDown={(e) => e.key === "Enter" && (e.metaKey || e.ctrlKey) && void primary()}>
           {/* frappe.confirm/msgprint HTML comes from the app's own scripts (Desk renders it as HTML too) */}
@@ -104,12 +104,12 @@ function DialogView({ d }: { d: DeskDialog; version: number }) {
         </div>
         <div className="flex items-center justify-end gap-2 px-5 py-3">
           {d.customActions.map((a) => (
-            <button key={objectKey(a)} type="button" onClick={() => void a.action?.call(d)} className="mr-auto rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm text-zinc-800 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100">
+            <button key={objectKey(a)} type="button" onClick={() => void a.action?.call(d)} className="mr-auto rounded-lg border border-outline-strong bg-surface-raised px-4 py-2 text-sm text-ink hover:bg-zinc-50">
               {a.label}
             </button>
           ))}
           {d.opts.secondary_action_label && (
-            <button type="button" onClick={() => void d.opts.secondary_action?.()} className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm text-zinc-800 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100">
+            <button type="button" onClick={() => void d.opts.secondary_action?.()} className="rounded-lg border border-outline-strong bg-surface-raised px-4 py-2 text-sm text-ink hover:bg-zinc-50">
               {d.opts.secondary_action_label}
             </button>
           )}
