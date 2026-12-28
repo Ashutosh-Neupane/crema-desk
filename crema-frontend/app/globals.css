@@ -910,8 +910,3 @@ select:not([multiple]):not([size]) {
 }
 .crema-col > [data-fieldtype] select:disabled { appearance: none; background-image: none; }
 .crema-col > [data-fieldtype] input:disabled ~ svg { display: none; }
-
-/* A floating button never covers the bottom bar's Save / Submit / Cancel: it sits above the bar while one is open */
-body:has([data-bottombar]) .crema-fab {
-  bottom: calc(4.5rem + env(safe-area-inset-bottom));
-}

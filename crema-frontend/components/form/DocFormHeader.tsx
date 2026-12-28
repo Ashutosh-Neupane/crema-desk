@@ -244,7 +244,7 @@ export function DocFormHeader({
 /** phones: custom buttons and the main actions in a bar at the bottom */
 export function DocFormBottomBar({ buttons, actions }: { buttons: CustomButton[]; actions: MainActionsProps }) {
   return (
-    <div role="toolbar" aria-label="Document actions" data-bottombar="" className="fixed inset-x-0 bottom-0 z-30 mb-0 flex items-center gap-2 border-t border-zinc-200 bg-[var(--bg-color)]/95 px-gutter pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur dark:border-zinc-800">
+    <div role="toolbar" aria-label="Document actions" className="fixed inset-x-0 bottom-0 z-30 mb-0 flex items-center gap-2 border-t border-zinc-200 bg-[var(--bg-color)]/95 px-gutter pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur dark:border-zinc-800">
       <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none]">
         <CustomButtons buttons={buttons} />
       </div>

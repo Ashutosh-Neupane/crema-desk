@@ -1,14 +1,13 @@
 "use client";
 
 /**
- * The ✦ chat button at the bottom right (⌘I): "Ask in Claude" (docs/PHASE2_DESIGN.md § 5.17 hand-off, § 5.19). A website can't send messages into
+ * The Claude button in the top bar (⌘I, or "Ask Claude" in the ⌘K palette): "Ask in Claude" (docs/PHASE2_DESIGN.md § 5.17 hand-off, § 5.19). A website can't send messages into
  * a person's Claude subscription, so Crema hands the question over: the desktop app opens with the prompt filled in
  * (claude://claude.ai/new?q=, documented, ~14,000 characters), and on the web the prompt is copied and claude.ai
  * opens. The prompt names this page so Claude can read it through the connector.
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { CircleCheck, Copy, ExternalLink, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shadcn/popover";
@@ -22,8 +21,8 @@ function claudePrompt(question: string, page: { title: string; url: string }): s
   return `${question.trim()}\n\n${context}`.slice(0, MAX_PROMPT);
 }
 
-function Body({ onDone }: { onDone: () => void }) {
-  const [question, setQuestion] = useState("");
+function Body({ onDone, initial }: { onDone: () => void; initial: string }) {
+  const [question, setQuestion] = useState(initial);
   // the popover opens to type a question: focus it (a ref, as the popover mounts the field on open)
   const field = useRef<HTMLTextAreaElement>(null);
   useEffect(() => field.current?.focus(), []);
@@ -43,9 +42,6 @@ function Body({ onDone }: { onDone: () => void }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-fg)]">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
         <label htmlFor="ask-claude-q" className="flex-1 text-sm font-semibold text-[var(--ink-default)]">
           Ask in Claude
         </label>
@@ -88,35 +84,43 @@ function Body({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** full-screen tools and the print page have their own controls in that corner */
-const HIDDEN_ON = ["/desk/print-format-builder", "/desk/print/"];
+/** `crema:ask-claude` toggles the popover; with `detail.question` (the ⌘K "Ask Claude" item) it opens with that text */
+export type AskClaudeEvent = CustomEvent<{ question?: string } | null>;
 
+/** the top-bar button, next to search; shown only where the crema app is installed */
 export default function AskClaude() {
   const { installed } = useCremaApp();
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [initial, setInitial] = useState("");
   useEffect(() => {
-    const toggle = () => setOpen((o) => !o);
-    document.addEventListener("crema:ask-claude", toggle);
-    return () => document.removeEventListener("crema:ask-claude", toggle);
+    const onAsk = (e: Event) => {
+      const question = (e as AskClaudeEvent).detail?.question;
+      if (question != null) {
+        setInitial(question);
+        setOpen(true);
+      } else setOpen((o) => !o);
+    };
+    document.addEventListener("crema:ask-claude", onAsk);
+    return () => document.removeEventListener("crema:ask-claude", onAsk);
   }, []);
-  if (!installed || HIDDEN_ON.some((p) => pathname.startsWith(p))) return null;
+  if (!installed) return null;
+  const onOpenChange = (o: boolean) => {
+    setOpen(o);
+    if (!o) setInitial("");
+  };
   return (
-    <div className="crema-fab fixed right-4 bottom-4 z-40 print:hidden sm:right-6 sm:bottom-6">
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger
-          aria-label="Ask in Claude"
-          title="Ask in Claude (⌘I)"
-          aria-expanded={open}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-fg)] shadow-lg ring-1 ring-black/5 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        >
-          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Sparkles className="h-5 w-5" aria-hidden="true" />}
-        </PopoverTrigger>
-        {/* opens upward from the button, like a chat window */}
-        <PopoverContent align="end" className="bottom-full mt-0 mb-3 w-[24rem] max-w-[calc(100vw-2rem)] rounded-xl">
-          {open && <Body onDone={() => setOpen(false)} />}
-        </PopoverContent>
-      </Popover>
-    </div>
+    <Popover open={open} onOpenChange={onOpenChange}>
+      <PopoverTrigger
+        aria-label="Ask in Claude"
+        title="Ask in Claude (⌘I)"
+        aria-expanded={open}
+        className="inline-flex rounded-lg p-1.5 text-zinc-600 transition-colors hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+      >
+        <Sparkles className="h-4 w-4" aria-hidden="true" />
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-[24rem] max-w-[calc(100vw-2rem)] rounded-xl max-sm:fixed max-sm:inset-x-4 max-sm:top-13 max-sm:w-auto max-sm:max-w-none">
+        {open && <Body key={initial} initial={initial} onDone={() => onOpenChange(false)} />}
+      </PopoverContent>
+    </Popover>
   );
 }
