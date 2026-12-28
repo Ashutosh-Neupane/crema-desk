@@ -16,11 +16,12 @@ import { addRecentDoc } from "@/lib/utils/recentDocs";
 import { useDocRealtime } from "@/lib/services/realtime";
 import type { DocTypeMeta } from "@/lib/frappe/types";
 import type { DeskContext } from "@/app/api/desk/context/route";
+import { appBundleHelpers, installedAppsOf, type HelperScript } from "@/lib/desk-runtime/appHelpers";
 
 export type Loaded = { doc: Doc; docinfo: DocInfo };
 type Metas = { meta: DocTypeMeta; children: DocTypeMeta[] };
 
-function makeController(metas: Metas, ctx: DeskContext, base: Doc, isNew: boolean, docinfo: DocInfo | undefined, navigate: (href: string) => void) {
+function makeController(metas: Metas, ctx: DeskContext, base: Doc, isNew: boolean, docinfo: DocInfo | undefined, navigate: (href: string) => void, helpers: HelperScript[]) {
   // Desk set_default_state: a new doc starts in the workflow state for docstatus 0
   const wfNew = isNew ? getWorkflow(metas.meta) : null;
   const doc = wfNew && !base[wfNew.workflow_state_field] ? { ...base, [wfNew.workflow_state_field]: defaultState(wfNew, 0) ?? undefined } : base;
@@ -37,7 +38,7 @@ function makeController(metas: Metas, ctx: DeskContext, base: Doc, isNew: boolea
   });
   c.setDocinfo(docinfo);
   attachDoctypeAdapters(c);
-  c.loadScripts();
+  c.loadScripts(helpers);
   return c;
 }
 
@@ -52,6 +53,26 @@ async function applyRouteOptions(c: FormController, routeOptions: Array<[string,
 }
 
 const noopSubscribe = () => () => {};
+
+/** every script the form runs (its own JS, its child tables', Client Scripts): what decides the app helpers it needs */
+const formScriptText = (metas: Metas) => [metas.meta, ...metas.children].map((m) => `${(m as { __js?: string }).__js ?? ""}\n${(m as { __custom_js?: string }).__custom_js ?? ""}`).join("\n");
+
+/** the app bundle helpers (hrms.*) the form's scripts name, loaded before the scripts run (Desk: app_include_js) */
+function useFormHelpers(metas: Metas | undefined, ctx: DeskContext | undefined) {
+  const [loaded, setLoaded] = useState<{ key: Metas; helpers: HelperScript[] } | null>(null);
+  useEffect(() => {
+    if (!metas || !ctx) return;
+    let cancelled = false;
+    const apps = installedAppsOf(ctx.boot) ?? [];
+    void appBundleHelpers(formScriptText(metas), apps)
+      .catch(() => [])
+      .then((helpers) => !cancelled && setLoaded({ key: metas, helpers }));
+    return () => {
+      cancelled = true;
+    };
+  }, [metas, ctx]);
+  return loaded && loaded.key === metas ? loaded.helpers : null;
+}
 
 export function useDocForm(doctype: string, name: string | undefined, metas: Metas | undefined, ctx: DeskContext | undefined) {
   const router = useRouter();
@@ -87,17 +108,18 @@ export function useDocForm(doctype: string, name: string | undefined, metas: Met
   // One controller per form instance, created once meta, context and the doc are known
   const ctlRef = useRef<FormController | null>(null);
   const [ctl, setCtl] = useState<FormController | null>(null);
+  const helpers = useFormHelpers(metas, ctx);
   useEffect(() => {
-    if (!metas || !ctx || ctlRef.current) return;
+    if (!metas || !ctx || !helpers || ctlRef.current) return;
     if (!isNew && !loaded) return;
     const base = isNew ? newFormDoc(metas.meta, ctx, prefill) : loaded!.doc;
-    const c = makeController(metas, ctx, base, isNew, loaded?.docinfo, (href) => router.push(href));
+    const c = makeController(metas, ctx, base, isNew, loaded?.docinfo, (href) => router.push(href), helpers);
     ctlRef.current = c;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time controller creation once inputs are ready
     setCtl(c);
     const routeOptions = routeOptionsOf(metas.meta);
     void c.runLoadEvents(true).then(() => applyRouteOptions(c, routeOptions));
-  }, [metas, ctx, loaded, isNew, prefill, router]);
+  }, [metas, ctx, helpers, loaded, isNew, prefill, router]);
 
   // Later reloads (Reload / after cancel) feed the same controller
   useEffect(() => {

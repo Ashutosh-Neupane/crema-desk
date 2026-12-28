@@ -1154,8 +1154,9 @@ export class FormController {
     return this.buttonHandle(b.label, b.group);
   }
 
-  /** Evaluate the DocType's app JS + Client Scripts so their handlers register */
-  loadScripts() {
+  /** Evaluate the app bundle helpers, then the DocType's app JS + Client Scripts so their handlers register */
+  loadScripts(helpers: Array<{ label: string; code: string }> = []) {
+    for (const h of helpers) this.runtime.evalScript(h.code, h.label);
     // model.js sync: a DocType's .html templates come with its meta (__templates) into frappe.templates
     const templates = (this.runtime.frappe as unknown as { templates?: Record<string, string> }).templates;
     for (const m of [this.meta, ...Object.values(this.metas)]) {

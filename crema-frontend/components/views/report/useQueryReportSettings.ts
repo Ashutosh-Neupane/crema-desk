@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { reportHelpers } from "@/lib/desk-runtime/appHelpers";
+import { installedAppsOf, reportHelpers } from "@/lib/desk-runtime/appHelpers";
 import { deskCall } from "@/lib/frappe/form";
 import { buildSettings, type ReportBridge, type RuntimeContext } from "./buildSettings";
 import { enc, initialFilterValues, type FilterValues, type InnerButton, type ReportDocInfo, type ReportFilter, type RunResult, type Settings } from "./queryReportTypes";
@@ -22,7 +22,7 @@ async function loadReport(name: string, ctx: RuntimeContext, bridge: ReportBridg
   if (isCancelled()) return null;
   const m = (s.env.message ?? {}) as { script?: string; filters?: ReportFilter[] };
   // the app's shared report JS the script builds on (erpnext.financial_statements, erpnext.utils, …)
-  const helpers = await reportHelpers(m.script ?? "");
+  const helpers = await reportHelpers(m.script ?? "", installedAppsOf(ctx.boot));
   if (isCancelled()) return null;
   const info = (meta?.env.message ?? {}) as ReportDocInfo;
   if (info.report_type === "Report Builder" && info.ref_doctype) return { redirect: `${doctypeUrl(info.ref_doctype)}/view/report/${enc(name)}` };
