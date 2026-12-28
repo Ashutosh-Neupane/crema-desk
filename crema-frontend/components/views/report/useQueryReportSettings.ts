@@ -17,7 +17,7 @@ type Loaded = { redirect: string } | { settings: Settings; info: ReportDocInfo; 
 async function loadReport(name: string, ctx: RuntimeContext, bridge: ReportBridge, isCancelled: () => boolean): Promise<Loaded | null> {
   const [s, meta] = await Promise.all([
     deskCall("frappe.desk.query_report.get_script", { report_name: name }),
-    deskCall("frappe.client.get_value", { doctype: "Report", filters: { name }, fieldname: ["report_type", "ref_doctype", "reference_report", "is_standard"] }).catch(() => null),
+    deskCall("frappe.client.get_value", { doctype: "Report", filters: { name }, fieldname: ["report_type", "ref_doctype", "reference_report", "is_standard", "module", "documentation_url"] }).catch(() => null),
   ]);
   if (isCancelled()) return null;
   const m = (s.env.message ?? {}) as { script?: string; filters?: ReportFilter[] };

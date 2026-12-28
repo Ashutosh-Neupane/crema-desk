@@ -191,7 +191,8 @@ export default function QueryReport({ name }: { name: string }) {
     <div className="flex min-h-full flex-col">
       <QueryReportHeader
         name={name}
-        refDoctype={s.reportDoc.ref_doctype}
+        module={s.reportDoc.module}
+        helpUrl={s.reportDoc.documentation_url}
         innerButtons={s.innerButtons}
         hasChart={!!shown?.chart}
         showChart={showChart}
