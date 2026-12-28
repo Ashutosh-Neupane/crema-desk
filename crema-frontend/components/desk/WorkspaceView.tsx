@@ -234,6 +234,27 @@ function CustomBlockBlock({ d, page }: BlockProps) {
   return allowed ? <div className={span(d.col)}><CustomBlock name={String(d.custom_block_name)} /></div> : null;
 }
 
+const wsTitle = (ws: { title?: string; label?: string; name: string }) => ws.title || ws.label || ws.name;
+
+/** the workspace's icon, title, its module when that differs, and Edit */
+function WorkspaceTitle({ ws }: { ws: { title?: string; label?: string; name: string; icon?: string; module?: string } }) {
+  const title = wsTitle(ws);
+  return (
+    <div className="flex items-center gap-3">
+      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+        <SidebarIcon name={ws.icon} />
+      </span>
+      <div>
+        <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{title}</h1>
+        {ws.module && ws.module !== title && <p className="text-xs text-zinc-500">{ws.module}</p>}
+      </div>
+      <Link href={`/desk/workspace/${enc(ws.name)}`} className="ml-auto rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+        Edit
+      </Link>
+    </div>
+  );
+}
+
 /** One content block (Desk workspace.js block types), placed on the 12-column grid; unknown types render nothing */
 function WorkspaceBlock({ b, ...rest }: Omit<BlockProps, "d"> & { b: Block }) {
   const p: BlockProps = { d: b.data ?? {}, ...rest };
@@ -303,19 +324,10 @@ export default function WorkspaceView({ name }: { name: string }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-          <SidebarIcon name={ws.icon} />
-        </span>
-        <div>
-          <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{ws.title || ws.label || ws.name}</h1>
-          {ws.module && ws.module !== (ws.title || ws.label || ws.name) && <p className="text-xs text-zinc-500">{ws.module}</p>}
-        </div>
-        <Link href={`/desk/workspace/${enc(ws.name)}`} className="ml-auto rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
-          Edit
-        </Link>
-      </div>
+      <WorkspaceTitle ws={ws} />
       <div className="grid grid-cols-12 gap-4">
+        {/* card titles are h3: when the workspace opens with cards rather than a Heading block, give them an h2 */}
+        {blocks[0] && blocks[0].type !== "header" && <h2 className="sr-only">{wsTitle(ws)} overview</h2>}
         {blocks.map((b) => (
           // Desk blocks carry an editor id; older content without one keys by the parsed block object
           <WorkspaceBlock key={b.id ?? objectKey(b)} b={b} ws={ws} cards={cards} page={page} />
