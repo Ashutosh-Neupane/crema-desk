@@ -18,8 +18,8 @@ import DatePicker from "@/components/form/DatePicker";
 import { doctypeUrl } from "@/lib/navigation/deskUrl";
 
 const enc = encodeURIComponent;
-const input = "h-9 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
-const ghost = "rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200";
+const input = "h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm dark:text-zinc-100";
+const ghost = "rounded-lg border border-outline-strong px-4 py-2 text-sm dark:text-zinc-200";
 const primary = "inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900";
 
 export function RenameDialog({
@@ -115,18 +115,18 @@ export function LinksDialog({ doctype, name, onClose }: { doctype: string; name:
         <div className="max-h-[60vh] space-y-4 overflow-auto">
           {isLoading && <div className="h-20 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-800" />}
           {error && <p className="text-sm text-red-600">{(error as Error).message}</p>}
-          {!isLoading && !groups.length && <p className="text-sm text-zinc-500">Not linked to any document</p>}
+          {!isLoading && !groups.length && <p className="text-sm text-ink-muted">Not linked to any document</p>}
           {groups.map(([dt, g]) => (
             <section key={dt}>
-              <h3 className="mb-1 text-xs font-semibold text-zinc-500">
+              <h3 className="mb-1 text-xs font-semibold text-ink-muted">
                 {dt} <span className="font-normal">({g.docs!.length})</span>
               </h3>
-              <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+              <ul className="divide-y divide-outline rounded-lg border border-outline">
                 {g.docs!.slice(0, 50).map((d) => (
                   <li key={String(d.name)}>
-                    <Link href={`${doctypeUrl(dt)}/${enc(String(d.name))}`} onClick={onClose} className="flex items-center gap-3 px-3 py-1.5 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
-                      <span className="font-medium text-zinc-900 dark:text-zinc-100">{String(d.name)}</span>
-                      {d.status ? <span className="text-xs text-zinc-500">{String(d.status)}</span> : null}
+                    <Link href={`${doctypeUrl(dt)}/${enc(String(d.name))}`} onClick={onClose} className="flex items-center gap-3 px-3 py-1.5 text-sm hover:bg-surface-hover">
+                      <span className="font-medium text-ink">{String(d.name)}</span>
+                      {d.status ? <span className="text-xs text-ink-muted">{String(d.status)}</span> : null}
                       {Number(d.docstatus) === 2 && <span className="text-xs text-red-500">Cancelled</span>}
                     </Link>
                   </li>
@@ -181,7 +181,7 @@ export function ReminderDialog({ doctype, name, onClose }: { doctype: string; na
         </div>
         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
           Note
-          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} className="mt-1 w-full rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-sm font-normal dark:border-zinc-700 dark:bg-zinc-900" />
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} className="mt-1 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 py-1.5 text-sm font-normal" />
         </label>
         <DialogFooter>
           <button type="button" onClick={onClose} className={ghost}>

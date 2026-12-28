@@ -42,10 +42,10 @@ export default function MulticheckField({ field, value, onChange, disabled }: Fi
     <div role="group" aria-label={field.label || field.fieldname} data-fieldname={field.fieldname} className="space-y-2">
       {!!field.select_all && !readOnly && (
         <div className="flex gap-2">
-          <button type="button" onClick={() => selectAll(true)} className="rounded-md border border-zinc-200 px-2 py-0.5 text-xs dark:border-zinc-700">
+          <button type="button" onClick={() => selectAll(true)} className="rounded-md border border-outline-strong px-2 py-0.5 text-xs">
             Select All
           </button>
-          <button type="button" onClick={() => selectAll(false)} className="rounded-md border border-zinc-200 px-2 py-0.5 text-xs dark:border-zinc-700">
+          <button type="button" onClick={() => selectAll(false)} className="rounded-md border border-outline-strong px-2 py-0.5 text-xs">
             Unselect All
           </button>
         </div>

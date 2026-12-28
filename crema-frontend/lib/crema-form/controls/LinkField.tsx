@@ -45,7 +45,7 @@ function FilterNote({ doctype, filters, text }: { doctype: string; filters: unkn
   const { data: meta } = useDoctype(text ? "" : doctype);
   const note = text || describeFilters(doctype, filters, meta);
   if (!note) return null;
-  return <li role="note" className="border-t border-zinc-100 px-3 py-1.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800">{note}</li>;
+  return <li role="note" className="border-t border-outline px-3 py-1.5 text-xs leading-relaxed text-ink-muted">{note}</li>;
 }
 
 function CreateLinked({ doctype, initial, onDone, onClose }: { doctype: string; initial: string; onDone: (name: string) => void; onClose: () => void }) {
@@ -117,13 +117,13 @@ function useLinkSearch(doctype: string, query: () => Record<string, unknown> | u
 
 function ReadOnlyLink({ doctype, current, display }: { doctype: string; current: string; display: string }) {
   return (
-    <div className="crema-ro flex min-h-[38px] items-center gap-1 rounded-lg border border-transparent bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">
+    <div className="crema-ro flex min-h-[38px] items-center gap-1 rounded-lg border border-transparent bg-zinc-100 px-3 py-2 text-sm text-ink dark:bg-zinc-800/70">
       {current ? (
         <Link href={docUrl(doctype, current)} title={display !== current ? current : undefined} className="truncate hover:underline">
           {display}
         </Link>
       ) : (
-        <span className="text-zinc-500">—</span>
+        <span className="text-ink-muted">—</span>
       )}
     </div>
   );
@@ -152,7 +152,7 @@ function LinkListbox({ listRef, id, pos, doctype, results, extras, active, loadi
       role="listbox"
       id={id}
       style={{ position: "fixed", top: pos?.top ?? -9999, left: pos?.left ?? -9999, width: pos?.width }}
-      className="z-[70] max-h-72 overflow-auto rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+      className="z-[70] max-h-72 overflow-auto rounded-lg border border-outline-strong bg-surface-raised py-1 shadow-lg"
     >
       {results.map((r, i) => (
         <li
@@ -165,11 +165,11 @@ function LinkListbox({ listRef, id, pos, doctype, results, extras, active, loadi
           }}
           className={`block w-full cursor-pointer px-3 py-1.5 text-left text-sm ${i === active ? "bg-zinc-100 dark:bg-zinc-800" : "hover:bg-zinc-50 dark:hover:bg-zinc-800/60"}`}
         >
-          <span className="block truncate font-medium text-zinc-900 dark:text-zinc-100">{r.label || r.value}</span>
-          {r.description && r.description !== r.value && <span className="block truncate text-xs text-zinc-500">{r.description}</span>}
+          <span className="block truncate font-medium text-ink">{r.label || r.value}</span>
+          {r.description && r.description !== r.value && <span className="block truncate text-xs text-ink-muted">{r.description}</span>}
         </li>
       ))}
-      {!loading && results.length === 0 && <li className="px-3 py-1.5 text-sm text-zinc-500">No {doctype} found</li>}
+      {!loading && results.length === 0 && <li className="px-3 py-1.5 text-sm text-ink-muted">No {doctype} found</li>}
       <FilterNote doctype={doctype} filters={filters} text={filterText} />
       {extras.map((x, k) => {
         const on = active === results.length + k;
@@ -227,7 +227,7 @@ const asText = (value: unknown) => (typeof value === "string" ? value : value ==
 
 const inputClass = (compact: boolean | undefined, error: unknown) =>
   [
-    "w-full bg-white pr-8 text-sm text-zinc-900 transition-colors focus:outline-none dark:bg-zinc-900 dark:text-zinc-100",
+    "w-full bg-surface-raised pr-8 text-sm text-ink transition-colors focus:outline-none",
     compact
       ? `h-8 rounded-md border bg-transparent px-2 focus:bg-white dark:bg-transparent dark:focus:bg-zinc-900 ${error ? "border-red-400" : "border-transparent hover:border-zinc-200 focus:border-zinc-400 dark:hover:border-zinc-700"}`
       : `rounded-lg border px-3 py-2 focus:ring-2 ${error ? "border-red-500 focus:ring-red-500/20" : "border-zinc-300 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700"}`,
@@ -343,7 +343,7 @@ function LinkEditor({ field, inputId, onChange, error, getQuery, compact, doc, e
         <Link
           href={docUrl(doctype, current)}
           aria-label={`Open ${current}`}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-zinc-500 opacity-0 transition-opacity hover:text-zinc-700 group-hover:opacity-100 dark:hover:text-zinc-200"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-muted opacity-0 transition-opacity hover:text-zinc-700 group-hover:opacity-100 dark:hover:text-zinc-200"
         >
           <ArrowUpRight className="h-4 w-4" />
         </Link>

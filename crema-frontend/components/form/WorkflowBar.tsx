@@ -62,11 +62,11 @@ export default function WorkflowBar({
       <Stepper workflow={workflow} doc={doc} state={state} next={next} docinfo={docinfo} styles={styles} user={user} onHelp={onHelp} />
       {/* whose move it is */}
       {dirty && next.length > 0 ? (
-        <p className="text-xs text-zinc-500">Save your changes to continue the workflow.</p>
+        <p className="text-xs text-ink-muted">Save your changes to continue the workflow.</p>
       ) : mine.length > 0 ? (
         <WaitingOnYou state={state} mine={mine} busy={busy} onRun={onRun} />
       ) : next.length > 0 ? (
-        <div role="status" aria-label="Workflow status" className="space-y-0.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300">
+        <div role="status" aria-label="Workflow status" className="space-y-0.5 rounded-lg border border-outline bg-zinc-50 px-3 py-2 text-sm text-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-300">
           {status.waitingOn.length > 0 && <p>Waiting on {roleList(status.waitingOn)}.</p>}
         </div>
       ) : null}
@@ -119,12 +119,12 @@ function Stepper({
     <ol aria-label="Workflow steps" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
       {history.map((h) => (
         <li key={`${h.state}-${h.creation}`} className="flex items-center gap-1.5" data-step="done">
-          <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300" title={`${h.state} · ${userLabel(h.owner, user)} · ${h.creation}`}>
+          <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-ink-muted dark:bg-zinc-800" title={`${h.state} · ${userLabel(h.owner, user)} · ${h.creation}`}>
             <Check className="h-3 w-3 text-green-600 dark:text-green-400" aria-hidden />
             {h.state}
-            <span className="text-zinc-500">· {userLabel(h.owner, user)}, {timeAgo(h.creation)}</span>
+            <span className="text-ink-muted">· {userLabel(h.owner, user)}, {timeAgo(h.creation)}</span>
           </span>
-          <ArrowRight className="h-3 w-3 text-zinc-500" aria-hidden />
+          <ArrowRight className="h-3 w-3 text-ink-muted" aria-hidden />
         </li>
       ))}
       <li data-step="current" aria-current="step">
@@ -135,21 +135,21 @@ function Stepper({
       </li>
       {nextStates.length > 0 ? (
         <>
-          <ArrowRight className="h-3 w-3 text-zinc-500" aria-hidden />
+          <ArrowRight className="h-3 w-3 text-ink-muted" aria-hidden />
           {nextStates.map((t, i) => (
-            <li key={t.next_state} data-step="next" className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
+            <li key={t.next_state} data-step="next" className="flex items-center gap-1 text-ink-muted">
               {i > 0 && <span className="text-zinc-300 dark:text-zinc-600">/</span>}
-              <span className="rounded-full border border-dashed border-zinc-300 px-2 py-0.5 dark:border-zinc-600">{t.next_state}</span>
+              <span className="rounded-full border border-dashed border-outline-strong px-2 py-0.5">{t.next_state}</span>
             </li>
           ))}
         </>
       ) : (
-        <li className="pl-1 text-zinc-500" data-step="end">
+        <li className="pl-1 text-ink-muted" data-step="end">
           End of workflow
         </li>
       )}
       <li className="ml-auto">
-        <button type="button" onClick={onHelp} className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 dark:hover:bg-zinc-800 dark:hover:text-zinc-200" aria-label="Workflow help">
+        <button type="button" onClick={onHelp} className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-ink-muted hover:bg-surface-hover hover:text-zinc-800 dark:hover:text-zinc-200" aria-label="Workflow help">
           <HelpCircle className="h-3.5 w-3.5" /> {workflow.name}
         </button>
       </li>
@@ -174,7 +174,7 @@ function WaitingOnYou({ state, mine, busy, onRun }: { state: string; mine: Trans
             className={
               i === 0
                 ? "inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-400"
-                : "rounded-md border border-blue-300 bg-white px-3 py-1.5 text-sm font-medium text-blue-900 hover:bg-blue-100 disabled:opacity-60 dark:border-blue-800 dark:bg-zinc-900 dark:text-blue-100 dark:hover:bg-blue-950"
+                : "rounded-md border border-blue-300 bg-surface-raised px-3 py-1.5 text-sm font-medium text-blue-900 hover:bg-blue-100 disabled:opacity-60 dark:border-blue-800 dark:text-blue-100 dark:hover:bg-blue-950"
             }
           >
             {busy && i === 0 && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
@@ -190,7 +190,7 @@ function WaitingOnYou({ state, mine, busy, onRun }: { state: string; mine: Trans
 function Unavailable({ selfBlocked, conditionBlocked }: { selfBlocked: Transition[]; conditionBlocked: Transition[] }) {
   if (!selfBlocked.length && !conditionBlocked.length) return null;
   return (
-    <div aria-label="Unavailable actions" className="space-y-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+    <div aria-label="Unavailable actions" className="space-y-0.5 text-xs text-ink-muted">
       {selfBlocked.length > 0 && (
         <p>
           You created this document and self-approval is off for <strong>{selfBlocked.map((t) => t.action).join(", ")}</strong>: someone else with the role must do it.

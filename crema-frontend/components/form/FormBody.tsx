@@ -134,7 +134,7 @@ export default function FormBody({
           {/* Desk's grid help-box: the table's description under it */}
           {df.description && !errors[df.fieldname] && (
             // react-doctor-disable-next-line dangerous-html-sink
-            <span className="text-xs text-zinc-500 dark:text-zinc-400 [&_a]:underline" dangerouslySetInnerHTML={{ __html: sanitizeHtml(String(df.description)) }} />
+            <span className="text-xs text-ink-muted [&_a]:underline" dangerouslySetInnerHTML={{ __html: sanitizeHtml(String(df.description)) }} />
           )}
         </div>
       );
@@ -226,7 +226,7 @@ export default function FormBody({
   };
 
   return (
-    <div className={compact ? "@container" : "@container overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}>
+    <div className={compact ? "@container" : "@container overflow-hidden rounded-lg border border-outline bg-surface-raised"}>
       {tabs.length > 1 && <FormTabs tabs={tabs} current={current} onSelect={setActiveTab} errors={tabErrors} cards={cards} compact={compact} shown={TABS_SHOWN} />}
       {shown.map((s, i) => (
         <Fragment key={s.fieldname}>{renderSection(s, shown[i + 1], headingOver(i))}</Fragment>

@@ -199,7 +199,7 @@ function DocFormView({
       {newLayout && <SummaryCard meta={meta} doc={doc} visible={(df) => ctl.fieldStatus(df) !== "None"} />}
       <FormDashboard state={snap.dashboard} />
       {view.docstatus === 2 && (
-        <p className="text-xs text-zinc-500">Cancelled. Use Amend to create a corrected copy.</p>
+        <p className="text-xs text-ink-muted">Cancelled. Use Amend to create a corrected copy.</p>
       )}
 
       <DocFormMain

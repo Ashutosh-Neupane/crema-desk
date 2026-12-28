@@ -23,7 +23,7 @@ import type { FieldControlProps } from "./index";
 import { codeSizing, completionsFrom, jsonParseError, languageFor, markdownImageDrop, warnUnknownLanguage } from "./codeEditor";
 
 const SMALL_BUTTON =
-  "rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800";
+  "rounded-md border border-outline-strong px-2 py-0.5 text-xs text-ink-muted hover:bg-surface-hover";
 
 /** read-only Code: Copy to Clipboard (code.js) */
 function CopyButton({ text }: { text: string }) {
@@ -44,7 +44,7 @@ function CopyButton({ text }: { text: string }) {
       title="Copy to Clipboard"
       aria-label="Copy to Clipboard"
       onClick={() => void copy()}
-      className="absolute right-2 top-2 rounded-md border border-zinc-200 bg-white p-1 text-zinc-500 hover:text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:text-zinc-200"
+      className="absolute right-2 top-2 rounded-md border border-outline-strong bg-surface-raised p-1 text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
     </button>
@@ -58,7 +58,7 @@ function CodePreview({ kind, text, label }: { kind: "markdown" | "html"; text: s
     <div
       role="document"
       aria-label={`${label} preview`}
-      className="crema-rich min-h-[120px] rounded-lg border border-zinc-200 px-4 py-3 text-sm text-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+      className="crema-rich min-h-[120px] rounded-lg border border-outline-strong px-4 py-3 text-sm text-ink"
       dangerouslySetInnerHTML={{ __html: previewHtml || "<p class='text-zinc-500'>Nothing to preview</p>" }}
     />
   );
@@ -79,7 +79,7 @@ function StatusLines({ dropMsg, jsonError }: { dropMsg: string | null; jsonError
   return (
     <>
       {dropMsg && (
-        <p role="status" className="text-xs text-zinc-500">
+        <p role="status" className="text-xs text-ink-muted">
           {dropMsg}
         </p>
       )}
@@ -107,7 +107,7 @@ function codeExtensions(field: FieldControlProps["field"], readOnly: boolean, wr
 function editorClass(invalid: boolean, readOnly: boolean) {
   return [
     "overflow-hidden rounded-lg border text-[13px]",
-    invalid ? "border-red-500" : "border-zinc-300 focus-within:border-zinc-500 dark:border-zinc-700 dark:focus-within:border-zinc-500",
+    invalid ? "border-red-500" : "border-outline-strong focus-within:border-zinc-500 dark:focus-within:border-zinc-500",
     readOnly ? "opacity-90" : "",
   ].join(" ");
 }
@@ -118,7 +118,7 @@ function PreviewToggle({ preview, onToggle }: { preview: boolean; onToggle: () =
       <button
         type="button"
         onClick={onToggle}
-        className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+        className="rounded-md border border-outline-strong bg-surface-raised px-2 py-0.5 text-xs font-medium text-zinc-700 hover:bg-surface-hover dark:text-zinc-200"
       >
         {preview ? "Edit" : "Preview"}
       </button>

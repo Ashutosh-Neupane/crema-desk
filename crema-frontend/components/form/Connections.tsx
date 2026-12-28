@@ -40,11 +40,11 @@ export default function Connections({ meta, doc, ctl, canCreate }: { meta: DocTy
     <div className="grid grid-cols-1 gap-x-column gap-y-field p-section sm:grid-cols-2 lg:grid-cols-3">
       {dash.transactions.map((t) => (
         <div key={t.label ?? t.items.join(",")}>
-          <h4 className="mb-2 text-xs font-medium text-zinc-500">{t.label}</h4>
+          <h4 className="mb-2 text-xs font-medium text-ink-muted">{t.label}</h4>
           <ul className="space-y-1">
             {t.items.map((dt) => (
               <li key={dt} className="group flex items-center gap-1">
-                <Link href={listHref(dt)} title={counts?.[dt] ? `${counts[dt].count} linked${counts[dt].open ? `, ${counts[dt].open} open` : ""}` : undefined} className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800">
+                <Link href={listHref(dt)} title={counts?.[dt] ? `${counts[dt].count} linked${counts[dt].open ? `, ${counts[dt].open} open` : ""}` : undefined} className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200">
                   <span className="truncate">{dt}</span>
                   {!!counts?.[dt]?.count && (
                     <span data-connection-count={dt} className={`ml-auto rounded-full px-1.5 text-xs font-medium tabular-nums ${counts[dt].open ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200" : "bg-zinc-200/70 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200"}`}>
@@ -61,7 +61,7 @@ export default function Connections({ meta, doc, ctl, canCreate }: { meta: DocTy
                     }}
                     aria-label={`New ${dt} from this ${meta.name}`}
                     title={`New ${dt} from this ${meta.name}`}
-                    className="shrink-0 rounded-md border border-zinc-200 p-1 text-zinc-500 opacity-60 transition-opacity group-hover:opacity-100 hover:bg-zinc-100 hover:text-zinc-800 focus-visible:opacity-100 dark:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                    className="shrink-0 rounded-md border border-outline-strong p-1 text-ink-muted opacity-60 transition-opacity group-hover:opacity-100 hover:bg-surface-hover hover:text-zinc-800 focus-visible:opacity-100 dark:hover:text-zinc-100"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>

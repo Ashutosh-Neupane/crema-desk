@@ -13,8 +13,8 @@ export default function ImageField({ field, value }: FieldControlProps) {
 
   if (!src) {
     return (
-      <div className="flex h-32 w-full items-center justify-center rounded-lg border border-dashed border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-        <div className="flex flex-col items-center gap-1 text-zinc-500">
+      <div className="flex h-32 w-full items-center justify-center rounded-lg border border-dashed border-outline-strong bg-surface-base">
+        <div className="flex flex-col items-center gap-1 text-ink-muted">
           <ImageIcon className="h-6 w-6" aria-hidden="true" />
           <span className="text-xs">No image</span>
         </div>
@@ -23,12 +23,12 @@ export default function ImageField({ field, value }: FieldControlProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700">
+    <div className="overflow-hidden rounded-lg border border-outline-strong">
       {/* eslint-disable-next-line @next/next/no-img-element -- image URL comes from the Frappe backend at runtime */}
       <img
         src={src}
         alt={String(field.label ?? field.fieldname)}
-        className="max-h-64 w-full bg-zinc-50 object-contain dark:bg-zinc-900"
+        className="max-h-64 w-full bg-surface-base object-contain"
       />
     </div>
   );

@@ -8,7 +8,7 @@ import type { FormController, Row } from "@/lib/form/FormController";
 import type { DocTypeMeta } from "@/lib/frappe/types";
 import { LAYOUT, copyOf, csvCell, parseCsv } from "@/components/form/gridData";
 
-const outlineBtn = "inline-flex items-center gap-1 rounded-md border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const outlineBtn = "inline-flex items-center gap-1 rounded-md border border-outline-strong px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 /** Desk grid_pagination (50 rows a page) and, when the Table field allows bulk edit, Download / Upload as CSV */
 export function GridFooter({
@@ -62,27 +62,27 @@ export function GridFooter({
   };
   if (pages <= 1 && !bulkEdit) return null;
   return (
-    <div className="flex items-center gap-2 border-t border-zinc-100 px-3 py-1.5 text-xs text-zinc-500 dark:border-zinc-800">
+    <div className="flex items-center gap-2 border-t border-outline px-3 py-1.5 text-xs text-ink-muted">
       {pages > 1 && (
         <nav aria-label={`${label} pages`} className="flex items-center gap-1">
-          <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded px-2 py-0.5 hover:bg-zinc-100 disabled:opacity-40 dark:hover:bg-zinc-800">
+          <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded px-2 py-0.5 hover:bg-surface-hover disabled:opacity-40">
             Previous
           </button>
           <span>
             Page {page + 1} of {pages} · {rows.length} rows
           </span>
-          <button type="button" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} className="rounded px-2 py-0.5 hover:bg-zinc-100 disabled:opacity-40 dark:hover:bg-zinc-800">
+          <button type="button" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} className="rounded px-2 py-0.5 hover:bg-surface-hover disabled:opacity-40">
             Next
           </button>
         </nav>
       )}
       {bulkEdit && (
         <div className="ml-auto flex items-center gap-2">
-          <button type="button" onClick={download} className="inline-flex items-center gap-1 rounded px-2 py-0.5 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+          <button type="button" onClick={download} className="inline-flex items-center gap-1 rounded px-2 py-0.5 hover:bg-surface-hover">
             <Download className="h-3.5 w-3.5" aria-hidden /> Download
           </button>
           {canUpload && (
-            <label className="inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <label className="inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 hover:bg-surface-hover">
               <Upload className="h-3.5 w-3.5" aria-hidden /> Upload
               <input
                 type="file"
@@ -176,16 +176,16 @@ export function GridActions({
         </button>
       )}
       {!cannotAdd && (
-        <button type="button" onClick={() => void duplicate()} className="inline-flex items-center gap-1 rounded-md border border-zinc-200 px-2.5 py-1 text-xs text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+        <button type="button" onClick={() => void duplicate()} className="inline-flex items-center gap-1 rounded-md border border-outline-strong px-2.5 py-1 text-xs text-zinc-700 hover:bg-surface-hover dark:text-zinc-200">
           <Copy className="h-3.5 w-3.5" /> Duplicate
         </button>
       )}
-      <span className="text-xs text-zinc-500">{selected.size} selected</span>
+      <span className="text-xs text-ink-muted">{selected.size} selected</span>
     </Bar>
   );
 }
 
 function Bar({ children }: { children?: React.ReactNode }) {
-  return <div className="flex items-center gap-2 border-t border-zinc-100 bg-white px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900">{children}</div>;
+  return <div className="flex items-center gap-2 border-t border-outline bg-surface-raised px-3 py-2">{children}</div>;
 }
 

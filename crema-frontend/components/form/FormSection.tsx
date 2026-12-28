@@ -6,10 +6,10 @@ import type { SectionPlan } from "@/lib/form/sectionPlan";
 import type { DocField } from "@/lib/frappe/types";
 
 const GRID: Record<number, string> = { 2: "@xl:grid-cols-2", 3: "@xl:grid-cols-2 @4xl:grid-cols-3" };
-const HEADING = "text-sm font-semibold text-zinc-900 dark:text-zinc-100";
+const HEADING = "text-sm font-semibold text-ink";
 
 function Chevron({ closed }: { closed: boolean }) {
-  return <ChevronDown aria-hidden="true" className={`h-4 w-4 text-zinc-500 transition-transform ${closed ? "-rotate-90" : ""}`} />;
+  return <ChevronDown aria-hidden="true" className={`h-4 w-4 text-ink-muted transition-transform ${closed ? "-rotate-90" : ""}`} />;
 }
 
 /** the label as a plain heading, or as the button that collapses / unfolds the section */
@@ -18,7 +18,7 @@ function SectionHeading({ heading, plan, onToggle }: { heading: string; plan: Se
   return (
     <button type="button" onClick={onToggle} aria-expanded={!plan.collapsed} className={`flex w-full items-center gap-2 text-left ${plan.collapsed ? "" : "mb-field"}`}>
       <h2 className={HEADING}>{heading}</h2>
-      {plan.mode === "fold" && plan.collapsed && <span className="text-xs text-zinc-500">{plan.emptyCount} empty</span>}
+      {plan.mode === "fold" && plan.collapsed && <span className="text-xs text-ink-muted">{plan.emptyCount} empty</span>}
       <Chevron closed={plan.collapsed} />
     </button>
   );
@@ -26,7 +26,7 @@ function SectionHeading({ heading, plan, onToggle }: { heading: string; plan: Se
 
 function MoreFields({ plan, onMore }: { plan: SectionPlan; onMore: () => void }) {
   return (
-    <button type="button" onClick={onMore} aria-expanded={plan.moreOpen} className="mt-field inline-flex items-center gap-1 text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
+    <button type="button" onClick={onMore} aria-expanded={plan.moreOpen} className="mt-field inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink">
       <Chevron closed={!plan.moreOpen} />
       {plan.moreOpen ? "Fewer fields" : `More fields (${plan.moreCount} empty)`}
     </button>

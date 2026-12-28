@@ -57,8 +57,8 @@ function useProblems(rows: F[], off: boolean): Problem[] {
 
 function EmptyPanel({ count, cdt }: { count: number; cdt: string }) {
   return (
-    <div className="space-y-3 text-sm text-zinc-500">
-      <p className="font-medium text-zinc-800 dark:text-zinc-100">{count} fields</p>
+    <div className="space-y-3 text-sm text-ink-muted">
+      <p className="font-medium text-ink">{count} fields</p>
       <p>
         Select a field to edit its properties. Drag a card to reorder it, onto another column, to
         the edge of a section for a new column beside it, or onto a tab.
@@ -73,7 +73,7 @@ function EmptyPanel({ count, cdt }: { count: number; cdt: string }) {
 }
 
 const addBtn =
-  "inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-sm text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800";
+  "inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-sm text-ink-muted hover:bg-surface-hover";
 
 export default function FormBuilder({
   ctl,
@@ -143,11 +143,11 @@ export default function FormBuilder({
         className={`grid grid-cols-1 gap-0 ${readOnly ? "lg:grid-cols-[minmax(0,1fr)_20rem]" : "lg:grid-cols-[11.5rem_minmax(0,1fr)_21rem]"}`}
       >
         {!readOnly && (
-          <div className="border-zinc-200 p-3 dark:border-zinc-800 lg:border-r">
+          <div className="border-outline p-3 lg:border-r">
             <BuilderPalette onAdd={act.addOfType} />
           </div>
         )}
-        <div className="min-w-0 border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/40 lg:border-r">
+        <div className="min-w-0 border-outline bg-zinc-50/70 p-4 dark:bg-zinc-950/40 lg:border-r">
           <ProblemList problems={problems} onPick={setSelected} />
           <div className="mb-4 flex flex-wrap items-center gap-1">
             {tabs.map((t, i) => (
@@ -169,7 +169,7 @@ export default function FormBuilder({
               <button
                 type="button"
                 onClick={() => setSelected(activeTab.brk!.name)}
-                className="ml-auto text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                className="ml-auto text-xs text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200"
               >
                 Tab properties
               </button>
@@ -199,7 +199,7 @@ export default function FormBuilder({
             <button
               type="button"
               onClick={act.addSection}
-              className="mt-4 inline-flex w-full items-center justify-center gap-1 rounded-xl border border-dashed border-zinc-300 bg-white/60 py-2.5 text-sm text-zinc-500 transition-colors hover:border-zinc-400 hover:bg-white hover:text-zinc-800 dark:border-zinc-700 dark:bg-transparent dark:hover:text-zinc-200"
+              className="mt-4 inline-flex w-full items-center justify-center gap-1 rounded-xl border border-dashed border-outline-strong bg-white/60 py-2.5 text-sm text-ink-muted transition-colors hover:border-zinc-400 hover:bg-white hover:text-zinc-800 dark:bg-transparent dark:hover:text-zinc-200"
             >
               <Plus className="h-4 w-4" /> Add section
             </button>

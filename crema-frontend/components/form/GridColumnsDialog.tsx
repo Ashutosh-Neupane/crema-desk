@@ -60,12 +60,12 @@ export default function GridColumnsDialog({
           <DialogTitle>Column Settings: {title}</DialogTitle>
           <DialogDescription>Columns you see in this table. Saved for you only; Desk uses the same setting.</DialogDescription>
         </DialogHeader>
-        <ol aria-label="Columns" className="divide-y divide-zinc-100 rounded-md border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        <ol aria-label="Columns" className="divide-y divide-outline rounded-md border border-outline">
           {cols.map((c, i) => (
             <li key={c.fieldname} className="flex items-center gap-2 px-3 py-1.5 text-sm">
-              <span className="w-5 text-xs tabular-nums text-zinc-500">{i + 1}</span>
-              <span className="min-w-0 flex-1 truncate text-zinc-900 dark:text-zinc-100">{label(c.fieldname)}</span>
-              <label className="flex items-center gap-1 text-xs text-zinc-500">
+              <span className="w-5 text-xs tabular-nums text-ink-muted">{i + 1}</span>
+              <span className="min-w-0 flex-1 truncate text-ink">{label(c.fieldname)}</span>
+              <label className="flex items-center gap-1 text-xs text-ink-muted">
                 <input
                   type="number"
                   min={MIN_COL_PX}
@@ -76,14 +76,14 @@ export default function GridColumnsDialog({
                   value={c.width || ""}
                   onChange={(e) => setCols(cols.map((x) => (x.fieldname === c.fieldname ? { ...x, width: Number(e.target.value) } : x)))}
                   onBlur={() => setCols(cols.map((x) => (x.fieldname === c.fieldname ? { ...x, width: clampWidth(x.width) } : x)))}
-                  className="w-16 rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-right tabular-nums dark:border-zinc-700 dark:bg-zinc-900"
+                  className="w-16 rounded border border-outline-strong bg-surface-raised px-1.5 py-0.5 text-right tabular-nums"
                 />
                 px
               </label>
-              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${label(c.fieldname)} up`} className="rounded p-1 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:hover:bg-zinc-800">
+              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${label(c.fieldname)} up`} className="rounded p-1 text-ink-muted hover:bg-surface-hover disabled:opacity-30">
                 <ArrowUp className="h-3.5 w-3.5" />
               </button>
-              <button type="button" onClick={() => move(i, 1)} disabled={i === cols.length - 1} aria-label={`Move ${label(c.fieldname)} down`} className="rounded p-1 text-zinc-500 hover:bg-zinc-100 disabled:opacity-30 dark:hover:bg-zinc-800">
+              <button type="button" onClick={() => move(i, 1)} disabled={i === cols.length - 1} aria-label={`Move ${label(c.fieldname)} down`} className="rounded p-1 text-ink-muted hover:bg-surface-hover disabled:opacity-30">
                 <ArrowDown className="h-3.5 w-3.5" />
               </button>
               <button
@@ -91,7 +91,7 @@ export default function GridColumnsDialog({
                 // Desk remove_selected_column: "At least one column is required to show in the grid."
                 onClick={() => (cols.length > 1 ? setCols(cols.filter((x) => x.fieldname !== c.fieldname)) : setError("At least one column is required to show in the grid."))}
                 aria-label={`Remove ${label(c.fieldname)}`}
-                className="rounded p-1 text-zinc-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
+                className="rounded p-1 text-ink-muted hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -106,7 +106,7 @@ export default function GridColumnsDialog({
               const f = available.find((x) => x.fieldname === e.target.value);
               if (f) setCols([...cols, { fieldname: f.fieldname, width: 140 }]);
             }}
-            className="w-full rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-sm text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+            className="w-full rounded-md border border-outline-strong bg-surface-raised px-2 py-1.5 text-sm text-zinc-700 dark:text-zinc-200"
           >
             <option value="">+ Add a column…</option>
             {unused.map((f) => (
@@ -118,7 +118,7 @@ export default function GridColumnsDialog({
         )}
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <DialogFooter className="gap-2 sm:justify-between">
-          <button type="button" disabled={busy} onClick={() => void run(onReset)} className="rounded-md px-3 py-1.5 text-sm text-zinc-600 hover:bg-zinc-100 disabled:opacity-60 dark:text-zinc-300 dark:hover:bg-zinc-800">
+          <button type="button" disabled={busy} onClick={() => void run(onReset)} className="rounded-md px-3 py-1.5 text-sm text-ink-muted hover:bg-surface-hover disabled:opacity-60">
             Reset to default
           </button>
           <button

@@ -119,7 +119,7 @@ function AcList({ listRef, id, label, pos, items, active, setActive, onPick }: L
       role="listbox"
       aria-label={`${label} suggestions`}
       style={{ position: "fixed", top: pos?.top ?? -9999, left: pos?.left ?? -9999, width: pos?.width }}
-      className="z-50 max-h-60 overflow-y-auto rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+      className="z-50 max-h-60 overflow-y-auto rounded-lg border border-outline-strong bg-surface-raised py-1 shadow-lg"
     >
       {items.map((i, k) => (
         // the input owns the keyboard (aria-activedescendant style); options are picked with the pointer
@@ -133,8 +133,8 @@ function AcList({ listRef, id, label, pos, items, active, setActive, onPick }: L
           onClick={() => onPick(i.value)}
           className={`cursor-pointer px-3 py-1.5 text-sm ${k === active ? "bg-zinc-100 dark:bg-zinc-800" : ""}`}
         >
-          <span className="font-medium text-zinc-900 dark:text-zinc-100">{i.label}</span>
-          {i.description && <span className="block text-xs text-zinc-500">{i.description}</span>}
+          <span className="font-medium text-ink">{i.label}</span>
+          {i.description && <span className="block text-xs text-ink-muted">{i.description}</span>}
         </li>
       ))}
     </ul>
@@ -142,7 +142,7 @@ function AcList({ listRef, id, label, pos, items, active, setActive, onPick }: L
 }
 
 const inputClass = (error: unknown) =>
-  `w-full rounded-lg border bg-white px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 dark:bg-zinc-900 dark:text-zinc-100 ${error ? "border-red-500 focus:ring-red-500/20" : "border-zinc-300 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700"}`;
+  `w-full rounded-lg border bg-surface-raised px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 ${error ? "border-red-500 focus:ring-red-500/20" : "border-zinc-300 focus:border-zinc-500 focus:ring-zinc-900/10 dark:border-zinc-700"}`;
 
 export default function AutocompleteField(props: FieldControlProps) {
   const { field, value, disabled } = props;
@@ -150,7 +150,7 @@ export default function AutocompleteField(props: FieldControlProps) {
   const { items, runQuery } = useAcItems(props);
   const labelOf = (v: string) => items.find((i) => i.value === v)?.label ?? v;
   if (disabled || field.read_only) {
-    return <div className="crema-ro min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200">{current ? labelOf(current) : "—"}</div>;
+    return <div className="crema-ro min-h-[38px] rounded-lg bg-zinc-100 px-3 py-2 text-sm text-ink dark:bg-zinc-800/70">{current ? labelOf(current) : "—"}</div>;
   }
   return <AcEditor {...props} current={current} items={items} runQuery={runQuery} labelOf={labelOf} />;
 }

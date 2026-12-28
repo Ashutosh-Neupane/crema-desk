@@ -134,7 +134,7 @@ export default function Grid({
   const rowProps = { ctl, table, label, rows, pageRows, pageStart, cols, readOnly: tableReadOnly, cannotAdd, cannotDelete, overrides, errors, selected, onToggle: toggle, onEdit: setEditing };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
+    <div className="overflow-hidden rounded-lg border border-outline">
       {phone ? (
         <GridCards {...rowProps} />
       ) : (

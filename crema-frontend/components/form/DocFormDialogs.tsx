@@ -16,8 +16,8 @@ export function PageError({ error, doctype, name }: { error: { message: string; 
   const { heading, detail } = pageErrorText(error, doctype, name);
   return (
     <div className="mx-auto max-w-lg p-10 text-center" role="alert">
-      <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{heading}</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{detail}</p>
+      <h1 className="text-lg font-semibold text-ink">{heading}</h1>
+      <p className="mt-2 text-sm text-ink-muted">{detail}</p>
       <Link href={`${doctypeUrl(doctype)}`} className="mt-4 inline-block text-sm text-zinc-600 underline">Back to {doctype} list</Link>
     </div>
   );
@@ -41,7 +41,7 @@ export function WorkflowHelpDialog({ open, onOpenChange, workflow, status }: { o
               <span key={`${t.action}|${t.allowed}|${t.next_state}`}>{i > 0 && ", "}<strong>{t.action}</strong> by role {t.allowed}</span>
             )) : <strong>None: End of Workflow</strong>}
           </p>
-          <p className="text-zinc-500"><strong>Note:</strong> Other permission rules may also apply.</p>
+          <p className="text-ink-muted"><strong>Note:</strong> Other permission rules may also apply.</p>
         </div>
       </DialogContent>
     </Dialog>
@@ -54,19 +54,19 @@ export function JumpToField({ meta, onClose, onPick }: { meta: DocTypeMeta; onCl
   useBackdropClose(backdrop, onClose);
   return (
     <div ref={backdrop} className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[12vh]">
-      <Command loop className="w-full max-w-md overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900" onKeyDown={(e) => e.key === "Escape" && onClose()}>
-        <Command.Input autoFocus placeholder="Jump to field…" className="h-11 w-full border-b border-zinc-200 bg-transparent px-4 text-sm text-zinc-900 outline-none dark:border-zinc-700 dark:text-zinc-100" />
+      <Command loop className="w-full max-w-md overflow-hidden rounded-xl border border-outline-strong bg-surface-raised shadow-2xl" onKeyDown={(e) => e.key === "Escape" && onClose()}>
+        <Command.Input autoFocus placeholder="Jump to field…" className="h-11 w-full border-b border-outline-strong bg-transparent px-4 text-sm text-ink outline-none" />
         <Command.List className="max-h-80 overflow-y-auto p-1.5">
-          <Command.Empty className="px-3 py-6 text-center text-sm text-zinc-500">No field found</Command.Empty>
+          <Command.Empty className="px-3 py-6 text-center text-sm text-ink-muted">No field found</Command.Empty>
           {jumpableFields(meta).map((f) => (
             <Command.Item
               key={f.fieldname}
               value={`${f.label} ${f.fieldname}`}
               onSelect={() => onPick(f.fieldname)}
-              className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-800 data-[selected=true]:bg-zinc-100 dark:text-zinc-200 dark:data-[selected=true]:bg-zinc-800"
+              className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm text-ink data-[selected=true]:bg-zinc-100 dark:data-[selected=true]:bg-zinc-800"
             >
               <span className="flex-1 truncate">{f.label}</span>
-              <span className="text-xs text-zinc-500">{f.fieldtype}</span>
+              <span className="text-xs text-ink-muted">{f.fieldtype}</span>
             </Command.Item>
           ))}
         </Command.List>
@@ -118,7 +118,7 @@ export function ConfirmDialog({ kind, name, onClose, onConfirm }: { kind: Confir
           <DialogDescription>{text.description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <button type="button" onClick={onClose} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200">{text.dismiss}</button>
+          <button type="button" onClick={onClose} className="rounded-lg border border-outline-strong px-4 py-2 text-sm dark:text-zinc-200">{text.dismiss}</button>
           <button
             type="button"
             onClick={() => kind && onConfirm(kind)}

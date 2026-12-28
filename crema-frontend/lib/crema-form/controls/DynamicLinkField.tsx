@@ -60,7 +60,7 @@ export default function DynamicLinkField({ field, inputId, value, onChange, disa
         disabled={disabled || !!field.read_only || !targetDoctype}
         placeholder={String(field.placeholder ?? `Search ${targetDoctype || "..."}...`)}
         autoComplete="off"
-        className={`w-full rounded-lg border px-3 py-2 text-sm transition-colors ${!targetDoctype ? "bg-zinc-100 dark:bg-zinc-800 cursor-not-allowed opacity-60" : "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100"} border-zinc-300 focus:border-zinc-900 focus:ring-zinc-900/20 dark:border-zinc-700 dark:focus:border-zinc-500 focus:outline-none focus:ring-2`}
+        className={`w-full rounded-lg border px-3 py-2 text-sm transition-colors ${!targetDoctype ? "bg-zinc-100 dark:bg-zinc-800 cursor-not-allowed opacity-60" : "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100"} border-outline-strong focus:border-zinc-900 focus:ring-zinc-900/20 dark:focus:border-zinc-500 focus:outline-none focus:ring-2`}
       />
       {loading && (
         <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -68,7 +68,7 @@ export default function DynamicLinkField({ field, inputId, value, onChange, disa
         </div>
       )}
       {showDropdown && results.length > 0 && (
-        <div className="absolute z-50 mt-1 w-full rounded-lg border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-800">
+        <div className="absolute z-50 mt-1 w-full rounded-lg border border-outline-strong bg-white shadow-lg dark:bg-zinc-800">
           {results.map((item) => (
             <button
               key={item.value}
@@ -77,9 +77,9 @@ export default function DynamicLinkField({ field, inputId, value, onChange, disa
               onClick={() => selectResult(item)}
               className="flex w-full flex-col px-3 py-2 text-left text-sm hover:bg-zinc-50 dark:hover:bg-zinc-700 first:rounded-t-lg last:rounded-b-lg"
             >
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">{item.value}</span>
+              <span className="font-medium text-ink">{item.value}</span>
               {item.description !== item.value && (
-                <span className="text-xs text-zinc-500 dark:text-zinc-400">{item.description}</span>
+                <span className="text-xs text-ink-muted">{item.description}</span>
               )}
             </button>
           ))}

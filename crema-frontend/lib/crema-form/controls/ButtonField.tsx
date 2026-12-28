@@ -10,7 +10,7 @@ import type { FieldControlProps } from "./index";
  * title as the tooltip.
  */
 const COLOR: Record<string, string> = {
-  Default: "border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700",
+  Default: "border border-outline-strong bg-white text-zinc-700 hover:bg-zinc-50 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700",
   Primary: "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200",
   Info: "bg-sky-600 text-white hover:bg-sky-700",
   Success: "bg-emerald-600 text-white hover:bg-emerald-700",

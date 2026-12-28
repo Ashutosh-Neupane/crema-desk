@@ -42,7 +42,7 @@ function Check({
 }
 
 const inputCls =
-  "h-8 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm text-zinc-900 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm text-ink focus:border-zinc-400 focus:outline-none";
 
 const OPTIONS_HELP: Record<string, string> = {
   Select: "One option per line",
@@ -55,7 +55,7 @@ const OPTIONS_HELP: Record<string, string> = {
   Data: "Email, Name, Phone, URL, Barcode, IBAN (optional)",
 };
 const textareaCls =
-  "w-full rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 py-1.5 text-sm text-ink";
 export type SetProp = (k: string, v: unknown) => void;
 const flag = (set: SetProp, k: string) => (v: boolean) => set(k, v ? 1 : 0);
 
@@ -67,12 +67,12 @@ export interface MoveActions {
 
 function MoveButtons({ move }: { move: MoveActions }) {
   const btn =
-    "inline-flex h-8 flex-1 items-center justify-center gap-1 whitespace-nowrap px-2 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 disabled:opacity-35 disabled:hover:bg-transparent dark:text-zinc-200 dark:hover:bg-zinc-800";
+    "inline-flex h-8 flex-1 items-center justify-center gap-1 whitespace-nowrap px-2 text-xs text-zinc-700 transition-colors hover:bg-surface-hover disabled:opacity-35 disabled:hover:bg-transparent dark:text-zinc-200";
   // one segmented row: left / right column, or a new column beside (the keyboard way to do what dragging does)
   return (
     <div className="space-y-1">
-      <span className="text-xs font-medium text-zinc-500">Move</span>
-      <div className="flex divide-x divide-zinc-200 overflow-hidden rounded-md border border-zinc-200 dark:divide-zinc-700 dark:border-zinc-700" role="group" aria-label="Move field">
+      <span className="text-xs font-medium text-ink-muted">Move</span>
+      <div className="flex divide-x divide-zinc-200 overflow-hidden rounded-md border border-outline-strong dark:divide-zinc-700" role="group" aria-label="Move field">
         <button type="button" className={btn} disabled={!move.left} onClick={move.left} aria-label="Column to the left" title="Column to the left">
           <ArrowLeftToLine className="h-3.5 w-3.5" aria-hidden="true" /> Left
         </button>
@@ -157,7 +157,7 @@ export function Properties({
       <button
         type="button"
         onClick={() => setAdvanced((a) => !a)}
-        className="flex w-full items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+        className="flex w-full items-center gap-1 text-xs font-medium text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200"
       >
         <ChevronDown
           className={`h-3.5 w-3.5 transition-transform ${advanced ? "" : "-rotate-90"}`}
@@ -184,12 +184,12 @@ function PanelHeader({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h3>
+      <h3 className="text-sm font-semibold text-ink">{title}</h3>
       <button
         type="button"
         onClick={onDuplicate}
         aria-label="Duplicate field"
-        className="ml-auto rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
+        className="ml-auto rounded p-1 text-ink-muted hover:bg-surface-hover hover:text-zinc-700"
       >
         <Copy className="h-4 w-4" />
       </button>
@@ -207,7 +207,7 @@ function PanelHeader({
         type="button"
         onClick={onClose}
         aria-label="Close properties"
-        className="rounded p-1 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+        className="rounded p-1 text-ink-muted hover:bg-surface-hover"
       >
         <X className="h-4 w-4" />
       </button>
@@ -219,7 +219,7 @@ function PanelHeader({
 function LayoutLooks({ f, set }: { f: F; set: SetProp }) {
   if (f.fieldtype !== "Section Break") return null;
   return (
-    <div className="grid grid-cols-2 gap-x-2 rounded-lg border border-zinc-100 p-2 dark:border-zinc-800">
+    <div className="grid grid-cols-2 gap-x-2 rounded-lg border border-outline p-2">
       <Check label="Collapsible" checked={!!f.collapsible} onChange={flag(set, "collapsible")} />
       <Check label="Hide border" checked={!!f.hide_border} onChange={flag(set, "hide_border")} />
     </div>
@@ -254,7 +254,7 @@ function FieldEssentials({
       {move && <MoveButtons move={move} />}
       <CommonFlags f={f} set={set} />
       <label className="block space-y-1">
-        <span className="text-xs font-medium text-zinc-500">Description</span>
+        <span className="text-xs font-medium text-ink-muted">Description</span>
         <textarea
           value={String(f.description ?? "")}
           onChange={(e) => set("description", e.target.value || null)}
@@ -272,7 +272,7 @@ function LabelInput({ value, onChange }: { value: string; onChange: (v: string) 
   useEffect(() => ref.current?.focus(), []);
   return (
     <label className="block space-y-1">
-      <span className="text-xs font-medium text-zinc-500">Label</span>
+      <span className="text-xs font-medium text-ink-muted">Label</span>
       <input
         ref={ref}
         value={value}
@@ -299,7 +299,7 @@ function TypeAndName({
   return (
     <div className="grid grid-cols-2 gap-2">
       <label className="block space-y-1">
-        <span className="text-xs font-medium text-zinc-500">Type</span>
+        <span className="text-xs font-medium text-ink-muted">Type</span>
         <select
           value={f.fieldtype}
           onChange={(e) => set("fieldtype", e.target.value)}
@@ -335,7 +335,7 @@ function TypeAndName({
         </select>
       </label>
       <label className="block space-y-1">
-        <span className="text-xs font-medium text-zinc-500">Field name</span>
+        <span className="text-xs font-medium text-ink-muted">Field name</span>
         <input
           value={String(f.fieldname ?? "")}
           onChange={(e) => set("fieldname", scrub(e.target.value))}
@@ -361,9 +361,9 @@ function OptionsInput({ f, set }: { f: F; set: SetProp }) {
   const isLink = ["Link", "Table", "Table MultiSelect"].includes(f.fieldtype);
   return (
     <label className="block space-y-1">
-      <span className="text-xs font-medium text-zinc-500">
+      <span className="text-xs font-medium text-ink-muted">
         {OPTIONS_LABEL[f.fieldtype] ?? "Options"}{" "}
-        <span className="font-normal text-zinc-500">· {OPTIONS_HELP[f.fieldtype] ?? ""}</span>
+        <span className="font-normal text-ink-muted">· {OPTIONS_HELP[f.fieldtype] ?? ""}</span>
       </span>
       {isLink ? (
         <LinkInput
@@ -412,7 +412,7 @@ const ADVANCED_FLAGS: Array<[string, string]> = [
 
 function CommonFlags({ f, set }: { f: F; set: SetProp }) {
   return (
-    <div className="grid grid-cols-2 gap-x-2 rounded-lg border border-zinc-100 p-2 dark:border-zinc-800">
+    <div className="grid grid-cols-2 gap-x-2 rounded-lg border border-outline p-2">
       {COMMON_FLAGS.map(([k, label]) => (
         <Check key={k} label={label} checked={!!f[k]} onChange={flag(set, k)} />
       ))}
@@ -437,7 +437,7 @@ function AdvancedProps({ f, layout, set }: { f: F; layout: boolean; set: SetProp
     <div className="space-y-3">
       {texts.map(([k, label]) => (
         <label key={k} className="block space-y-1">
-          <span className="text-xs font-medium text-zinc-500">{label}</span>
+          <span className="text-xs font-medium text-ink-muted">{label}</span>
           <input
             value={String(f[k] ?? "")}
             onChange={(e) => set(k, e.target.value || null)}
@@ -449,7 +449,7 @@ function AdvancedProps({ f, layout, set }: { f: F; layout: boolean; set: SetProp
       {!layout && (
         <div className="grid grid-cols-2 gap-2">
           <label className="block space-y-1">
-            <span className="text-xs font-medium text-zinc-500">Length</span>
+            <span className="text-xs font-medium text-ink-muted">Length</span>
             <input
               type="number"
               value={String(f.length ?? "")}
@@ -458,7 +458,7 @@ function AdvancedProps({ f, layout, set }: { f: F; layout: boolean; set: SetProp
             />
           </label>
           <label className="block space-y-1">
-            <span className="text-xs font-medium text-zinc-500">Grid columns (1–10)</span>
+            <span className="text-xs font-medium text-ink-muted">Grid columns (1–10)</span>
             <input
               type="number"
               min={0}

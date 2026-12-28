@@ -38,12 +38,12 @@ function Pill({ doctype, value, onRemove }: { doctype: string; value: string; on
   });
   const label = (isTitleLink && title) || value;
   return (
-    <span data-pill={value} className="inline-flex max-w-full items-center gap-1 rounded-md bg-zinc-100 py-0.5 pl-2 pr-1 text-xs text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
+    <span data-pill={value} className="inline-flex max-w-full items-center gap-1 rounded-md bg-zinc-100 py-0.5 pl-2 pr-1 text-xs text-ink dark:bg-zinc-800">
       <Link href={`${doctypeUrl(doctype)}/${encodeURIComponent(value)}`} title={label !== value ? value : undefined} className="truncate hover:underline">
         {label}
       </Link>
       {onRemove && (
-        <button type="button" aria-label={`Remove ${label}`} onMouseDown={(e) => e.preventDefault()} onClick={onRemove} className="rounded p-0.5 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-800 dark:hover:bg-zinc-700">
+        <button type="button" aria-label={`Remove ${label}`} onMouseDown={(e) => e.preventDefault()} onClick={onRemove} className="rounded p-0.5 text-ink-muted hover:bg-zinc-200 hover:text-zinc-800 dark:hover:bg-zinc-700">
           <X className="h-3 w-3" />
         </button>
       )}
@@ -109,7 +109,7 @@ export default function TableMultiSelectField(props: Props) {
       {values.map((v, i) => (
         <Pill key={v} doctype={String(linkField?.options ?? "")} value={v} onRemove={readOnly ? undefined : () => remove(i)} />
       ))}
-      {readOnly && !values.length && <span className="text-sm text-zinc-500">—</span>}
+      {readOnly && !values.length && <span className="text-sm text-ink-muted">—</span>}
       {!readOnly && linkField && (
         <div className="min-w-[10rem] flex-1 [&_input]:border-0 [&_input]:px-1 [&_input]:py-1 [&_input]:ring-0 [&_input]:focus:ring-0">
           <LinkField

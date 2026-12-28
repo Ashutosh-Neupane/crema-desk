@@ -126,7 +126,7 @@ function FieldCard({ f, selected, onSelect }: { f: F; selected: boolean; onSelec
       // the whole card drags with a pointer (a click still selects: the drag starts after 4px); the grip is the
       // keyboard handle (Space to lift, arrows to move)
       onPointerDown={listeners?.onPointerDown as React.PointerEventHandler | undefined}
-      className={`group flex cursor-grab touch-none items-center gap-2 rounded-lg border bg-white px-2 py-2 text-sm transition-colors dark:bg-zinc-900 ${selected ? "border-zinc-900 ring-1 ring-zinc-900 dark:border-zinc-100 dark:ring-zinc-100" : "border-zinc-200 hover:border-zinc-300 dark:border-zinc-700 dark:hover:border-zinc-600"} ${isDragging ? "z-10 opacity-70 shadow-lg" : ""}`}
+      className={`group flex cursor-grab touch-none items-center gap-2 rounded-lg border bg-surface-raised px-2 py-2 text-sm transition-colors ${selected ? "border-zinc-900 ring-1 ring-zinc-900 dark:border-zinc-100 dark:ring-zinc-100" : "border-zinc-200 hover:border-zinc-300 dark:border-zinc-700 dark:hover:border-zinc-600"} ${isDragging ? "z-10 opacity-70 shadow-lg" : ""}`}
     >
       <button
         type="button"
@@ -152,8 +152,8 @@ function FieldCard({ f, selected, onSelect }: { f: F; selected: boolean; onSelec
             </span>
           )}
         </span>
-        {!!f.hidden && <EyeOff className="h-3.5 w-3.5 shrink-0 text-zinc-500" />}
-        <span className="ml-auto shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+        {!!f.hidden && <EyeOff className="h-3.5 w-3.5 shrink-0 text-ink-muted" />}
+        <span className="ml-auto shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-ink-muted dark:bg-zinc-800">
           {f.fieldtype}
         </span>
       </button>
@@ -185,21 +185,21 @@ export function SectionCard({
 }) {
   const gaps = !readOnly && dragging && s.columns.length < 4;
   return (
-    <div className="crema-rise rounded-xl border border-zinc-200 bg-white p-3 shadow-[var(--elevation-1)] dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="crema-rise rounded-xl border border-outline bg-surface-raised p-3 shadow-[var(--elevation-1)]">
       <div className="mb-2 flex items-center gap-2">
         <button
           type="button"
           onClick={() => s.brk && onSelect(s.brk.name)}
-          className="flex items-center gap-1.5 text-sm font-semibold text-zinc-800 dark:text-zinc-100"
+          className="flex items-center gap-1.5 text-sm font-semibold text-ink"
         >
-          <LayoutPanelTop className="h-3.5 w-3.5 text-zinc-500" />
-          {s.brk?.label || <span className="font-normal text-zinc-500">Untitled section</span>}
+          <LayoutPanelTop className="h-3.5 w-3.5 text-ink-muted" />
+          {s.brk?.label || <span className="font-normal text-ink-muted">Untitled section</span>}
         </button>
         {!readOnly && (
           <button
             type="button"
             onClick={onAddColumn}
-            className="ml-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="ml-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs text-ink-muted hover:bg-surface-hover"
           >
             <Columns3 className="h-3.5 w-3.5" /> Column
           </button>
@@ -226,7 +226,7 @@ export function SectionCard({
                     />
                   ))}
                   {!c.fields.length && (
-                    <p className="text-center text-xs text-zinc-500">
+                    <p className="text-center text-xs text-ink-muted">
                       {dragging ? "Drop here" : "Empty column"}
                     </p>
                   )}
@@ -262,7 +262,7 @@ function ColumnFooter({
       <button
         type="button"
         onClick={onAdd}
-        className="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-xs text-zinc-500 hover:border-zinc-400 hover:text-zinc-800 dark:border-zinc-700 dark:hover:text-zinc-200"
+        className="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-dashed border-outline-strong py-1.5 text-xs text-ink-muted hover:border-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
       >
         <Plus className="h-3.5 w-3.5" /> Add field
       </button>
@@ -271,7 +271,7 @@ function ColumnFooter({
           type="button"
           onClick={onRemove}
           aria-label="Remove empty column"
-          className="rounded-md border border-dashed border-zinc-300 px-2 text-zinc-500 hover:border-red-300 hover:text-red-600 dark:border-zinc-700"
+          className="rounded-md border border-dashed border-outline-strong px-2 text-ink-muted hover:border-red-300 hover:text-red-600"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -283,10 +283,10 @@ function ColumnFooter({
 /** what follows the pointer while dragging */
 export function DragPreview({ f }: { f: F }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm shadow-lg dark:border-zinc-600 dark:bg-zinc-900">
-      <GripVertical className="h-4 w-4 text-zinc-500" />
-      <span className="truncate text-zinc-800 dark:text-zinc-100">{f.label || f.fieldname}</span>
-      <span className="ml-auto rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-500 dark:bg-zinc-800">
+    <div className="flex items-center gap-2 rounded-lg border border-outline-strong bg-surface-raised px-2 py-2 text-sm shadow-lg">
+      <GripVertical className="h-4 w-4 text-ink-muted" />
+      <span className="truncate text-ink">{f.label || f.fieldname}</span>
+      <span className="ml-auto rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-ink-muted dark:bg-zinc-800">
         {f.fieldtype}
       </span>
     </div>

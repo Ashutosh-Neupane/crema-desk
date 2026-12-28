@@ -42,18 +42,18 @@ function useAttachUpload(field: FieldControlProps["field"], doc: FieldControlPro
 
 function AttachedFile({ url, label, disabled, onClear }: { url: string; label: string; disabled?: boolean; onClear: () => void }) {
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-white p-2 dark:border-zinc-700 dark:bg-zinc-900">
+    <div className="flex items-center gap-3 rounded-lg border border-outline-strong bg-surface-raised p-2">
       {isImageUrl(url) ? (
         // eslint-disable-next-line @next/next/no-img-element -- served by the Frappe file proxy at runtime
-        <img src={url} alt={label} width={48} height={48} decoding="async" className="h-12 w-12 shrink-0 rounded-md border border-zinc-200 object-cover dark:border-zinc-700" />
+        <img src={url} alt={label} width={48} height={48} decoding="async" className="h-12 w-12 shrink-0 rounded-md border border-outline-strong object-cover" />
       ) : (
-        <Paperclip className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden />
+        <Paperclip className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden />
       )}
-      <a href={url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate text-sm text-zinc-800 hover:underline dark:text-zinc-200">
+      <a href={url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate text-sm text-ink hover:underline">
         {fileNameFromUrl(url)}
       </a>
       {!disabled && (
-        <button type="button" onClick={onClear} aria-label={`Clear ${label}`} className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800">
+        <button type="button" onClick={onClear} aria-label={`Clear ${label}`} className="rounded p-1 text-ink-muted hover:bg-surface-hover hover:text-zinc-700">
           <X className="h-4 w-4" aria-hidden />
         </button>
       )}
@@ -78,7 +78,7 @@ function LinkEntry({ onSet, onCancel }: { onSet: (url: string) => void; onCancel
         }}
         placeholder="https://… or /files/…"
         aria-label="File URL"
-        className="h-8 flex-1 rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+        className="h-8 flex-1 rounded-md border border-outline-strong bg-surface-raised px-2 text-sm"
       />
       <button type="button" disabled={!link.trim()} onClick={() => onSet(link.trim())} className="rounded-md bg-zinc-900 px-3 text-sm text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900">
         Set
@@ -90,13 +90,13 @@ function LinkEntry({ onSet, onCancel }: { onSet: (url: string) => void; onCancel
 function PickButtons({ image, onPick, onLink }: { image: boolean; onPick: () => void; onLink: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={onPick} className="inline-flex items-center gap-1.5 font-medium text-zinc-800 hover:underline dark:text-zinc-200">
+      <button type="button" onClick={onPick} className="inline-flex items-center gap-1.5 font-medium text-ink hover:underline">
         <FileUp className="h-4 w-4" aria-hidden /> {image ? "Upload image" : "Attach"}
       </button>
-      <button type="button" onClick={onLink} className="inline-flex items-center gap-1.5 text-zinc-500 hover:underline">
+      <button type="button" onClick={onLink} className="inline-flex items-center gap-1.5 text-ink-muted hover:underline">
         <Link2 className="h-4 w-4" aria-hidden /> Link
       </button>
-      <span className="text-xs text-zinc-500">or drop a file here</span>
+      <span className="text-xs text-ink-muted">or drop a file here</span>
     </div>
   );
 }
@@ -111,12 +111,12 @@ export default function AttachmentField({ field, value, onChange, disabled, doc,
   const { progress, upload } = useAttachUpload(field, doc, image, onChange);
 
   if (url) return <AttachedFile url={url} label={label} disabled={disabled} onClear={() => onChange("")} />;
-  if (disabled) return <div className="text-sm text-zinc-500">—</div>;
+  if (disabled) return <div className="text-sm text-ink-muted">—</div>;
 
   let body;
   if (progress !== null) {
     body = (
-      <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400" role="status">
+      <div className="flex items-center gap-2 text-ink-muted" role="status">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Uploading… {progress}%
       </div>
     );

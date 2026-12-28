@@ -14,7 +14,7 @@ export default function CheckField({ field, value, onChange, disabled }: FieldCo
         checked={checked}
         onChange={(e) => onChange(e.target.checked ? 1 : 0)}
         disabled={isDisabled}
-        className="h-4 w-4 rounded border-zinc-300 accent-zinc-900 dark:border-zinc-600 dark:accent-zinc-100"
+        className="h-4 w-4 rounded border-outline-strong accent-zinc-900 dark:accent-zinc-100"
       />
       <span className="text-sm text-zinc-700 dark:text-zinc-300">
         {field.label || field.fieldname}

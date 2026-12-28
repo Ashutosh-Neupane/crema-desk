@@ -14,15 +14,15 @@ import { multiValues, useMultiOptions } from "./multiOptions";
 
 function boxClass(readOnly: boolean, error: unknown) {
   if (readOnly) return "border-transparent bg-zinc-100 dark:bg-zinc-800/70";
-  return error ? "border-red-500" : "border-zinc-300 focus-within:border-zinc-500 dark:border-zinc-700";
+  return error ? "border-red-500" : "border-outline-strong focus-within:border-zinc-500";
 }
 
 function Pill({ value, label, onRemove }: { value: string; label: string; onRemove?: () => void }) {
   return (
-    <span data-pill={value} className="inline-flex items-center gap-1 rounded-md bg-zinc-100 py-0.5 pl-2 pr-1 text-xs text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
+    <span data-pill={value} className="inline-flex items-center gap-1 rounded-md bg-zinc-100 py-0.5 pl-2 pr-1 text-xs text-ink dark:bg-zinc-800">
       {label}
       {onRemove && (
-        <button type="button" aria-label={`Remove ${label}`} onClick={onRemove} className="rounded p-0.5 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-800 dark:hover:bg-zinc-700">
+        <button type="button" aria-label={`Remove ${label}`} onClick={onRemove} className="rounded p-0.5 text-ink-muted hover:bg-zinc-200 hover:text-zinc-800 dark:hover:bg-zinc-700">
           <X className="h-3 w-3" />
         </button>
       )}
@@ -70,12 +70,12 @@ export default function MultiselectField({ field, inputId, value, onChange, disa
     <div
       ref={anchor}
       data-fieldname={field.fieldname}
-      className={`flex flex-wrap items-center gap-1.5 rounded-lg border px-2 py-1.5 ${boxClass(readOnly, error)} bg-white dark:bg-zinc-900`}
+      className={`flex flex-wrap items-center gap-1.5 rounded-lg border px-2 py-1.5 ${boxClass(readOnly, error)} bg-surface-raised`}
     >
       {selected.map((v) => (
         <Pill key={v} value={v} label={labelOf(v)} onRemove={readOnly ? undefined : () => emit(selected.filter((s) => s !== v))} />
       ))}
-      {readOnly && !selected.length && <span className="text-sm text-zinc-500">—</span>}
+      {readOnly && !selected.length && <span className="text-sm text-ink-muted">—</span>}
       {!readOnly && (
         <input
           id={inputId ?? field.fieldname}
@@ -105,7 +105,7 @@ export default function MultiselectField({ field, inputId, value, onChange, disa
               close: () => setOpen(false),
             })
           }
-          className="min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-sm text-zinc-900 focus:outline-none dark:text-zinc-100"
+          className="min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-sm text-ink focus:outline-none"
         />
       )}
       {open && !readOnly && offered.length > 0 && (
@@ -115,7 +115,7 @@ export default function MultiselectField({ field, inputId, value, onChange, disa
           role="listbox"
           aria-label={`${label} options`}
           style={{ position: "fixed", top: pos?.top ?? -9999, left: pos?.left ?? -9999, width: pos?.width }}
-          className="z-50 max-h-60 overflow-y-auto rounded-lg border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+          className="z-50 max-h-60 overflow-y-auto rounded-lg border border-outline-strong bg-surface-raised py-1 shadow-lg"
         >
           {offered.map((o, k) => (
             // the input owns the keyboard; options are picked with the pointer
@@ -129,8 +129,8 @@ export default function MultiselectField({ field, inputId, value, onChange, disa
               onClick={() => add(o.value)}
               className={`cursor-pointer px-3 py-1.5 text-sm ${k === active ? "bg-zinc-100 dark:bg-zinc-800" : ""}`}
             >
-              <span className="text-zinc-900 dark:text-zinc-100">{o.label}</span>
-              {o.description && <span className="block text-xs text-zinc-500">{o.description}</span>}
+              <span className="text-ink">{o.label}</span>
+              {o.description && <span className="block text-xs text-ink-muted">{o.description}</span>}
             </li>
           ))}
         </ul>

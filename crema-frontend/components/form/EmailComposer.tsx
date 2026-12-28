@@ -21,7 +21,7 @@ import {
 import type { DocTypeMeta } from "@/lib/frappe/types";
 
 const input =
-  "h-9 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm dark:text-zinc-100";
 
 /** Comma list input with contact suggestions (frappe.email.get_contact_list) for the last entry */
 function Recipients({
@@ -80,7 +80,7 @@ function Recipients({
       {items.length > 0 && last && (
         <ul
           role="listbox"
-          className="absolute z-30 mt-1 w-full rounded-lg border border-zinc-200 bg-white py-1 text-sm shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+          className="absolute z-30 mt-1 w-full rounded-lg border border-outline-strong bg-surface-raised py-1 text-sm shadow-lg"
         >
           {items.map((c) => (
             <li
@@ -91,10 +91,10 @@ function Recipients({
                 e.preventDefault();
                 pick(c.value);
               }}
-              className="cursor-pointer px-3 py-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+              className="cursor-pointer px-3 py-1.5 hover:bg-surface-hover"
             >
               {c.value}
-              {c.description && <span className="ml-2 text-xs text-zinc-500">{c.description}</span>}
+              {c.description && <span className="ml-2 text-xs text-ink-muted">{c.description}</span>}
             </li>
           ))}
         </ul>
@@ -211,7 +211,7 @@ export default function EmailComposer({
             <button
               type="button"
               onClick={() => setShowCc(true)}
-              className="text-xs text-zinc-500 hover:underline"
+              className="text-xs text-ink-muted hover:underline"
             >
               Add CC / BCC
             </button>
@@ -242,7 +242,7 @@ export default function EmailComposer({
               value={body}
               onChange={(e) => setBody(e.target.value)}
               rows={8}
-              className="w-full rounded-md border border-zinc-200 bg-white px-2.5 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 py-2 text-sm dark:text-zinc-100"
             />
           </div>
           <div className="flex flex-wrap items-center gap-4 text-sm text-zinc-700 dark:text-zinc-300">
@@ -261,7 +261,7 @@ export default function EmailComposer({
                 aria-label="Print format"
                 value={printFormat}
                 onChange={(e) => setPrintFormat(e.target.value)}
-                className="h-8 rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+                className="h-8 rounded-md border border-outline-strong bg-surface-raised px-2 text-sm"
               >
                 <option>Standard</option>
                 {formats.map((f) => (
@@ -279,7 +279,7 @@ export default function EmailComposer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200"
+            className="rounded-lg border border-outline-strong px-4 py-2 text-sm dark:text-zinc-200"
           >
             Discard
           </button>

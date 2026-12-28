@@ -29,27 +29,33 @@ LIT = re.compile(r'"[^"\n]*zinc-[^"\n]*"|`[^`\n]*zinc-[^`\n]*`|\'[^\'\n]*zinc-[^
 
 def convert(lit, stats):
     q, body = lit[0], lit[1:-1]
-    parts = re.split(r'(\s+|\$\{[^}]*\})', body)  # keep whitespace and ${...} untouched
-    toks = [p for p in parts]
+    toks = re.split(r'(\s+|\$\{[^}]*\})', body)  # whitespace and ${...} are kept as their own parts, untouched
     def idx(c):
         return [i for i, t in enumerate(toks) if t == c]
+    removed = []
+    changed = False
     for light, darks, token in PAIRS:
         for i in idx(light):
             for d in darks:
                 j = idx(d)
                 if j:
-                    toks[i] = token; toks[j[0]] = ""; stats[f"{light} {d}"] += 1
+                    toks[i] = token; toks[j[0]] = None; removed.append(j[0]); stats[f"{light} {d}"] += 1; changed = True
                     break
     for light, token in SINGLES.items():
         for i in idx(light):
             # alone: no dark:text-* in the same string that would fight the token
-            if not any(t.startswith("dark:text-") for t in toks):
-                toks[i] = token; stats[f"{light} (alone)"] += 1
-    out = "".join(toks)
-    # only the gaps a removed class left: one class was dropped from "a b c", so collapse runs of spaces it made
-    out = re.sub(r'(?<=\S) {2,}(?=\S)', " ", out)
-    out = re.sub(r'^ +| +$', "", out) if q != "`" else out
-    return q + out + q
+            if not any(t and t.startswith("dark:text-") for t in toks):
+                toks[i] = token; stats[f"{light} (alone)"] += 1; changed = True
+    if not changed:
+        return lit
+    # a dropped class takes one neighbouring space with it (the one before it, else the one after), nothing more:
+    # the literal's own leading / trailing spaces (string concatenation) stay as they were
+    for j in removed:
+        if j > 0 and toks[j - 1] is not None and toks[j - 1].isspace():
+            toks[j - 1] = None
+        elif j + 1 < len(toks) and toks[j + 1] is not None and toks[j + 1].isspace():
+            toks[j + 1] = None
+    return q + "".join(t for t in toks if t is not None) + q
 
 write = "--write" in sys.argv
 stats = collections.Counter()
