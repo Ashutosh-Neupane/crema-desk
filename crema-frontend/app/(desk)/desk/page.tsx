@@ -52,8 +52,13 @@ function readRecent(): RecentDoc[] {
 export default function DeskHomePage() {
   const newLayout = useNewLayout();
   const { api, ready } = useHomeApi();
+  // The server renders this page before the desk context exists (nothing). The page sits in the route's Suspense
+  // boundary (loading.tsx), which React hydrates after the shell; on a slow phone the shell's desk-context request
+  // can finish first, and the cached answer then rendered a home here during hydration, unlike the server HTML
+  // (React #418, critique F43). Until hydration is over this renders what the server did; the home follows at once.
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const own = newLayout ? <DynamicHome /> : <ClassicHome />;
-  if (!ready) return null;
+  if (!hydrated || !ready) return null;
   return api ? <ProviderHome api={api} fallback={own} /> : own;
 }
 
