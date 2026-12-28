@@ -89,7 +89,13 @@ export default function MultiSelectFilter({ id, f, value, onChange }: { id: stri
             setActive(0);
           }}
           onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          // typed text that wasn't picked is not a filter: clear it so the box doesn't look applied
+          onBlur={() =>
+            setTimeout(() => {
+              setOpen(false);
+              setText("");
+            }, 150)
+          }
           onKeyDown={onKeyDown}
           className="min-w-16 flex-1 bg-transparent text-sm outline-none"
           placeholder={selected.length ? "" : String(f.label ?? "")}

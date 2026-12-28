@@ -79,6 +79,30 @@ check(true, "routes to /desk/todo?q=crema");
 await page.waitForFunction(() => [...document.querySelectorAll("input")].some((i) => i.placeholder?.startsWith("Search") && i.value === "crema"), null, { timeout: 30000 }).then(() => check(true, "the list's search box holds \"crema\""), () => check(false, "the list's search box holds \"crema\""));
 await shot("awesomebar_find");
 
+step("an exact ID → Open <ID> first, then the document");
+const so = await page.evaluate(async () => (await (await fetch("/api/frappe/api/resource/Sales%20Order?limit_page_length=1&fields=%5B%22name%22%5D")).json()).data?.[0]?.name ?? null);
+const hasFind = await page.evaluate(async () => (await fetch("/api/frappe/api/method/crema.api.search.find_by_name?name=x1")).ok);
+if (so && hasFind) {
+  await openPalette();
+  await input().fill(so);
+  const openRow = page.getByRole("option").filter({ hasText: `Open ${so}` }).first();
+  await openRow.waitFor({ timeout: 15000 });
+  check(/^Open /.test((await page.getByRole("option").first().textContent()) ?? ""), "Open <ID> is the first result");
+  await openRow.click();
+  await page.waitForURL(new RegExp(`/desk/sales-order/${encodeURIComponent(so)}$`), { timeout: 60000 });
+  check(true, `opens ${so}`);
+  step("empty palette lists it under Recent");
+  // the form records it once it has loaded
+  await page.waitForFunction((n) => (localStorage.getItem("crema:recent-docs") ?? "").includes(`"name":"${n}","title"`), so, { timeout: 60000 });
+  await openPalette();
+  const recent = page.locator("[cmdk-group]", { hasText: "Recent" }).getByRole("option").first();
+  await recent.waitFor({ timeout: 10000 });
+  const text = (await recent.textContent()) ?? "";
+  check(text.includes(so), "the document just opened is first in Recent");
+  check(/ · /.test(text), `Recent shows its title as well as the ID (${text})`);
+  await page.keyboard.press("Escape");
+} else check(true, "no Sales Order or no crema.api.search on this site (skipped)");
+
 console.log(`\n${failures ? "FAILED" : "ALL PASSED"} (${failures} failures)`);
 errors.forEach((e) => console.log(e));
 await browser.close();

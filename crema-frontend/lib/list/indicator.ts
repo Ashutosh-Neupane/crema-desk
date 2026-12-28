@@ -58,11 +58,28 @@ export const INDICATOR_PILL: Record<string, string> = {
   black: "bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-900",
 };
 
-/** Parse Desk's indicator filter "a,=,1|b,<,100" into filter tuples */
-export function indicatorFilters(doctype: string, f?: string): Array<[string, string, string, unknown]> {
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+/**
+ * Parse Desk's indicator filter "a,=,1|b,<,Today" into filter tuples. As list_view.js setup_filterable does, the
+ * words Today and User stand for today's date and the session user (ERPNext's Overdue: "delivery_date,<,Today").
+ */
+export function indicatorFilters(doctype: string, f?: string, user?: string): Array<[string, string, string, unknown]> {
   if (!f) return [];
   return f.split("|").map((part) => {
     const [field, op, ...rest] = part.split(",");
-    return [doctype, field, op, rest.join(",")];
+    let value: string = rest.join(",");
+    if (value === "Today") value = today();
+    else if (value === "User" && user) value = user;
+    return [doctype, field, op, value];
   });
+}
+
+/** apply an indicator's filters the way Desk does: each replaces any filter already on its field */
+export function withIndicatorFilters<F extends unknown[]>(current: F[], added: F[]): F[] {
+  const fields = new Set(added.map((f) => f[1]));
+  return [...current.filter((f) => !fields.has(f[1])), ...added];
 }

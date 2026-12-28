@@ -13,12 +13,15 @@ import { useState, useCallback, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { Command } from "cmdk";
-import { Search, FileText, Plus, List, BarChart3, LayoutGrid, Settings2, Moon, Sun, Monitor, Calculator, Sparkles, Inbox, UserCog } from "lucide-react";
+import { Search, FileText, Plus, List, BarChart3, LayoutGrid, Settings2, Moon, Sun, Monitor, Calculator, Sparkles, Inbox, UserCog, ArrowRight, History } from "lucide-react";
 import { useGlobalSearch } from "@/lib/hooks/useSearch";
+import { frappeMethod } from "@/lib/frappe/client";
+import { getRecentDocs, type RecentDoc } from "@/lib/utils/recentDocs";
 import { useDeskContext } from "@/lib/hooks/useDeskContext";
 import { useUIStore } from "@/lib/stores/ui.store";
 import type { AwesomebarIndex } from "@/app/api/awesomebar/route";
 import { calculate } from "@/lib/search/calculator";
+import { contentHint } from "@/lib/search/contentHint";
 import { newDoctypeQuery, score, searchInQuery } from "@/lib/search/awesomebar";
 import { doctypeUrl, workspaceUrl } from "@/lib/navigation/deskUrl";
 
@@ -119,7 +122,7 @@ function buildGroups(index: AwesomebarIndex | undefined, canCreate: Set<string>,
   const reportEntries: Entry[] = (index?.reports ?? []).map((r) => ({
     id: `report:${r.name}`,
     label: r.name,
-    hint: [r.report_type, r.ref_doctype].filter(Boolean).join(" · "),
+    hint: r.ref_doctype, // the DocType it reports on; "Script Report" / "Query Report" is how it was built, not what it shows
     href: `/desk/query-report/${enc(r.name)}`,
     icon: BarChart3,
     key: r.name,
@@ -157,6 +160,35 @@ function useAwesomebarIndex() {
     },
     staleTime: 5 * 60 * 1000,
   }).data;
+}
+
+/** an ID as Frappe names documents: a letter first, a digit somewhere, no spaces (SAL-ORD-2026-00010) */
+const ID_SHAPE = /^[A-Za-z][\w./-]*\d[\w./-]*$/;
+
+interface NamedDoc {
+  doctype: string;
+  name: string;
+  title?: string;
+}
+
+/**
+ * The document with exactly this ID (the Crema app's crema.api.search.find_by_name): Frappe's full-text search
+ * splits an ID on its hyphens and finds documents that mention it instead. Sites without the method get nothing.
+ */
+function useIdLookup(search: string, enabled: boolean) {
+  const [debounced, setDebounced] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(search.trim()), 200);
+    return () => clearTimeout(t);
+  }, [search]);
+  return (
+    useQuery<NamedDoc[]>({
+      queryKey: ["find_by_name", debounced],
+      queryFn: () => frappeMethod<NamedDoc[]>("crema.api.search.find_by_name", { name: debounced }).catch(() => []),
+      enabled: enabled && ID_SHAPE.test(debounced),
+      staleTime: 30 * 1000,
+    }).data ?? []
+  );
 }
 
 /** full-text document search, debounced so typing doesn't fire a request per keystroke */
@@ -222,7 +254,7 @@ function DocsGroup({ docs, search, onGo }: { docs: DocResult[]; search: string; 
             <div className="truncate text-zinc-800 dark:text-zinc-200">{r.title || r.name}</div>
             <div className="truncate text-xs text-zinc-500">
               {r.doctype}
-              {r.content ? ` · ${r.content.replace(/<[^>]+>/g, "").slice(0, 90)}` : ""}
+              {r.content ? ` · ${contentHint(r.content).slice(0, 90)}` : ""}
             </div>
           </div>
         </Command.Item>
@@ -230,6 +262,46 @@ function DocsGroup({ docs, search, onGo }: { docs: DocResult[]; search: string; 
     </Command.Group>
   );
 }
+
+/** documents opened by exact ID, first: typing an order number goes straight to the order */
+function OpenGroup({ docs, onGo }: { docs: NamedDoc[]; onGo: (href: string) => void }) {
+  if (!docs.length) return null;
+  return (
+    <Command.Group heading="Open" className={GROUP_CLASS}>
+      {docs.map((d) => (
+        <Command.Item key={`open:${d.doctype}:${d.name}`} value={`open:${d.doctype}:${d.name}`} onSelect={() => onGo(`${doctypeUrl(d.doctype)}/${enc(d.name)}`)} className={ITEM_CLASS}>
+          <ArrowRight className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+          <span className="min-w-0 truncate">
+            Open {d.name}
+            {d.title && d.title !== d.name ? <span className="text-zinc-500"> · {d.title}</span> : null}
+          </span>
+          <span className="ml-auto shrink-0 text-xs text-zinc-500">{d.doctype}</span>
+        </Command.Item>
+      ))}
+    </Command.Group>
+  );
+}
+
+/** what the palette offers before anything is typed: the documents last opened in this browser */
+function RecentGroup({ docs, onGo }: { docs: RecentDoc[]; onGo: (href: string) => void }) {
+  if (!docs.length) return null;
+  return (
+    <Command.Group heading="Recent" className={GROUP_CLASS}>
+      {docs.map((d) => (
+        <Command.Item key={`recent:${d.doctype}:${d.name}`} value={`recent:${d.doctype}:${d.name}`} onSelect={() => onGo(`${doctypeUrl(d.doctype)}/${enc(d.name)}`)} className={ITEM_CLASS}>
+          <History className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
+          <span className="min-w-0 truncate">
+            {d.title && d.title !== d.name ? `${d.title} · ` : ""}
+            <span className="tabular-nums">{d.name}</span>
+          </span>
+          <span className="ml-auto shrink-0 text-xs text-zinc-500">{d.doctype}</span>
+        </Command.Item>
+      ))}
+    </Command.Group>
+  );
+}
+
+const RECENT_SHOWN = 5;
 
 /** hands what was typed to the Claude button in the top bar (components/ai/AskClaude.tsx) */
 function AskClaudeGroup({ search, onDone }: { search: string; onDone: () => void }) {
@@ -297,7 +369,8 @@ function PaletteTrigger({ onOpen }: { onOpen: () => void }) {
 }
 
 /** the palette's result list; mounted only while the palette is open */
-function PaletteResults({ search, onGo, onClose }: { search: string; onGo: (href: string) => void; onClose: () => void }) {
+/** everything the result list shows for what was typed */
+function usePaletteData(search: string) {
   const q = search.trim().toLowerCase();
   const { data: ctx } = useDeskContext();
   const canCreate = useMemo(() => new Set(ctx?.perms?.can_create ?? []), [ctx]);
@@ -307,11 +380,22 @@ function PaletteResults({ search, onGo, onClose }: { search: string; onGo: (href
   const groups = useMemo(() => buildGroups(index, canCreate, q, search), [index, q, search, canCreate]);
   const cremaApp = "crema" in ((ctx?.boot?.versions ?? {}) as Record<string, unknown>);
   const pages = useMemo(() => (q ? rank(pageEntries(cremaApp), q) : []), [q, cremaApp]);
-  const nothing = q && !calc && groupsEmpty(groups) && !docs.length && !pages.length;
+  const byId = useIdLookup(search, cremaApp);
+  // read once per opening (the palette mounts this list only while it is open)
+  const [recent] = useState(() => getRecentDocs().slice(0, RECENT_SHOWN));
+  const found = !!calc || !groupsEmpty(groups) || docs.length > 0 || pages.length > 0 || byId.length > 0;
+  return { q, calc, docs, groups, cremaApp, pages, byId, recent, nothing: !!q && !found && !searching };
+}
+
+/** the palette's result list; mounted only while the palette is open */
+function PaletteResults({ search, onGo, onClose }: { search: string; onGo: (href: string) => void; onClose: () => void }) {
+  const { q, calc, docs, groups, cremaApp, pages, byId, recent, nothing } = usePaletteData(search);
 
   return (
     <Command.List className="max-h-[60vh] overflow-y-auto overscroll-contain p-2">
       {calc && <CalcGroup calc={calc} onDone={onClose} />}
+      {q && <OpenGroup docs={byId} onGo={onGo} />}
+      {!q && <RecentGroup docs={recent} onGo={onGo} />}
       <EntryGroup heading="Pages" entries={pages} onGo={onGo} />
       <EntryGroup heading="Lists" entries={groups.lists} onGo={onGo} />
       <EntryGroup heading="Create" entries={groups.creates} onGo={onGo} />
@@ -321,7 +405,7 @@ function PaletteResults({ search, onGo, onClose }: { search: string; onGo: (href
       {q.length >= 2 && docs.length > 0 && <DocsGroup docs={docs} search={search} onGo={onGo} />}
       {cremaApp && <AskClaudeGroup search={search} onDone={onClose} />}
       {!q && <ThemeGroup onDone={onClose} />}
-      {nothing && !searching && <div className="px-3 py-8 text-center text-sm text-zinc-500">No results for “{search.trim()}”</div>}
+      {nothing && <div className="px-3 py-8 text-center text-sm text-zinc-500">No results for “{search.trim()}”</div>}
     </Command.List>
   );
 }

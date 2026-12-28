@@ -280,7 +280,7 @@ function ListPage({
             />
           </div>
         </div>
-        <ActiveFilters meta={meta} filters={filters} setFilters={setFilters} inline={phone ? [] : standardFiltersOf(meta).map((f) => f.fieldname)} />
+        <ActiveFilters meta={meta} filters={filters} setFilters={setFilters} inline={phone ? [] : standardFiltersOf(meta).map((f) => f.fieldname)} fromLastVisit={state.fromLastVisit} />
         <ListBody
           phone={phone}
           list={list}

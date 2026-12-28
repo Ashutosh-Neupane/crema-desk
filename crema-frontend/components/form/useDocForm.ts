@@ -64,7 +64,6 @@ export function useDocForm(doctype: string, name: string | undefined, metas: Met
     if (!name) return;
     try {
       const r = await getDoc(doctype, name);
-      addRecentDoc({ doctype, name: r.doc.name, title: typeof r.doc.title === "string" ? r.doc.title : undefined });
       setLoaded(r);
       setLoadError(null);
     } catch (e) {
@@ -76,6 +75,14 @@ export function useDocForm(doctype: string, name: string | undefined, metas: Met
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch; state is set after the await
     void load();
   }, [load]);
+
+  // remembered for ⌘K Recent and the home, with the title the list shows (the DocType's title field)
+  useEffect(() => {
+    if (!loaded || !metas) return;
+    const tf = typeof metas.meta.title_field === "string" ? metas.meta.title_field : "";
+    const t = tf ? loaded.doc[tf] : loaded.doc.title;
+    addRecentDoc({ doctype, name: loaded.doc.name, title: typeof t === "string" && t ? t : undefined });
+  }, [loaded, metas, doctype]);
 
   // One controller per form instance, created once meta, context and the doc are known
   const ctlRef = useRef<FormController | null>(null);

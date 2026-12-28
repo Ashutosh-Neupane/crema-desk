@@ -4,7 +4,7 @@
  * The list's filter row (list_view.js + ui/filters/filter_area.js): ID / title search, inline standard filters,
  * the filter editor, group-by counts, sidebar stats and sort; then the removable filter chips.
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowDownNarrowWide,
   ArrowUpNarrowWide,
@@ -22,7 +22,7 @@ import FilterEditor from "@/components/list/FilterEditor";
 import GroupBy from "@/components/list/GroupBy";
 import ListSidebar from "@/components/list/ListSidebar";
 import DatePicker from "@/components/form/DatePicker";
-import { OPERATORS, describeValue, fieldLabel } from "@/components/list/filterModel";
+import { OPERATORS, chipValue, fieldLabel } from "@/components/list/filterModel";
 import { sortableFields, type Sort } from "@/components/list/listModel";
 
 const controlCls =
@@ -31,6 +31,20 @@ const triggerCls =
   "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 /** one in_standard_filter field shown inline (an equality filter) */
+/** once a standard filter holds a value its placeholder is gone, so its label sits on the outline (a notch) */
+function Notched({ label, filled, children }: { label: string; filled: boolean; children: ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      {filled && (
+        <span aria-hidden="true" className="pointer-events-none absolute -top-1.5 left-2 max-w-[calc(100%-1rem)] truncate bg-surface-raised px-1 text-[10px] leading-3 text-ink-muted">
+          {label}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function StandardFilter({
   f,
   value,
@@ -43,13 +57,9 @@ function StandardFilter({
   const label = f.label ?? f.fieldname;
   if (f.fieldtype === "Link")
     return (
-      <LinkInput
-        doctype={String(f.options)}
-        value={value}
-        onChange={onChange}
-        placeholder={label}
-        className="w-40"
-      />
+      <Notched label={label} filled={!!value}>
+        <LinkInput doctype={String(f.options)} value={value} onChange={onChange} placeholder={label} className="w-40" />
+      </Notched>
     );
   if (f.fieldtype === "Select")
     return (
@@ -65,7 +75,7 @@ function StandardFilter({
           .filter(Boolean)
           .map((o) => (
             <option key={o} value={o}>
-              {o}
+              {o === value ? `${label}: ${o}` : o}
             </option>
           ))}
       </select>
@@ -79,13 +89,14 @@ function StandardFilter({
         className={`w-36 px-2 ${controlCls}`}
       >
         <option value="">{f.label}</option>
-        <option value="1">Yes</option>
-        <option value="0">No</option>
+        <option value="1">{value === "1" ? `${label}: Yes` : "Yes"}</option>
+        <option value="0">{value === "0" ? `${label}: No` : "No"}</option>
       </select>
     );
   if (f.fieldtype === "Date")
     return (
-      <div className="w-40">
+      <Notched label={label} filled={!!value}>
+        <div className="w-40">
         <DatePicker
           compact
           outlined
@@ -94,9 +105,11 @@ function StandardFilter({
           onChange={(v) => onChange(v ?? "")}
           ariaLabel={label}
         />
-      </div>
+        </div>
+      </Notched>
     );
   return (
+    <Notched label={label} filled={!!value}>
     <input
       type="text"
       defaultValue={value}
@@ -107,6 +120,7 @@ function StandardFilter({
       placeholder={label}
       className="h-8 w-40 rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm dark:text-zinc-100"
     />
+    </Notched>
   );
 }
 
@@ -280,17 +294,21 @@ export function ActiveFilters({
   filters,
   setFilters,
   inline = [],
+  fromLastVisit = false,
 }: {
   meta: DocTypeMeta;
   filters: Filter[];
   setFilters: (f: Filter[]) => void;
   /** fields shown as inline standard filters: their "=" filter is already visible there, so no chip */
   inline?: string[];
+  /** the filters were restored from the user's last visit: say so, so an emptier list isn't a surprise */
+  fromLastVisit?: boolean;
 }) {
   const shown = filters.map((f, i) => ({ f, i })).filter(({ f }) => !isInline(f, inline.map((fieldname) => ({ fieldname }))));
-  if (!shown.length) return null;
+  if (!shown.length && !fromLastVisit) return null;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
+      {fromLastVisit && <span className="text-xs text-ink-muted">Filters from your last visit</span>}
       {shown.map(({ f, i }) => (
         <span
           key={`${f[1]}|${f[2]}|${JSON.stringify(f[3])}`}
@@ -301,7 +319,7 @@ export function ActiveFilters({
           <span className="text-ink-muted">
             {OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}
           </span>
-          <span>{describeValue(f[3]).replace(/^%|%$/g, "")}</span>
+          <span>{chipValue(meta, f[1], f[3]).replace(/^%|%$/g, "")}</span>
           <button
             type="button"
             onClick={() => setFilters(filters.filter((_, j) => j !== i))}
