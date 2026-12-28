@@ -66,7 +66,7 @@ export default function CalendarView({ doctype }: { doctype: string }) {
   if (!meta || !settings)
     return <div className="m-4 h-64 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />;
   if (!fm?.start)
-    return <p className="p-6 text-sm text-zinc-500">{doctype} has no date field to show on a calendar.</p>;
+    return <p className="p-6 text-sm text-ink-muted">{doctype} has no date field to show on a calendar.</p>;
 
   const heading = mode === "month" ? monthYear(cursor) : `${monthDay(days[0])} – ${monthDayYear(days[6])}`;
 
@@ -111,13 +111,13 @@ function CalendarTitle({ doctype, heading, meta }: { doctype: string; heading: s
   return (
     <>
       <div className="min-w-0 flex-1">
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-ink-muted">
           <Link href={`${doctypeUrl(doctype)}`} className="hover:underline">
             {doctype}
           </Link>
           {" / Calendar"}
         </div>
-        <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{heading}</h1>
+        <h1 className="text-lg font-semibold text-ink">{heading}</h1>
       </div>
       <ViewMenu meta={meta} doctype={doctype} current="calendar" />
     </>
@@ -127,7 +127,7 @@ function CalendarTitle({ doctype, heading, meta }: { doctype: string; heading: s
 function ModeSwitch({ mode, setMode }: { mode: CalendarMode; setMode: (m: CalendarMode) => void }) {
   return (
     <div
-      className="flex rounded-md border border-zinc-200 p-0.5 text-sm dark:border-zinc-700"
+      className="flex rounded-md border border-outline-strong p-0.5 text-sm"
       role="group"
       aria-label="Calendar range"
     >

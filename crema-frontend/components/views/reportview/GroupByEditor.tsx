@@ -23,7 +23,7 @@ export default function GroupByEditor({ meta, childMetas, value, onChange }: { m
     setPending(complete ? null : g);
     if (complete) onChange(g);
   };
-  const sel = "h-8 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  const sel = "h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100";
   const label = (dt: string, f: DocField) => `${f.label || f.fieldname}${dt === meta.name ? "" : ` (${dt})`}`;
   return (
     <div className="space-y-2">
@@ -83,7 +83,7 @@ export default function GroupByEditor({ meta, childMetas, value, onChange }: { m
           setPending(null);
           setError("");
           onChange(null);
-        }} className="w-full rounded-md border border-zinc-200 py-1.5 text-sm dark:border-zinc-700">
+        }} className="w-full rounded-md border border-outline-strong py-1.5 text-sm">
           Remove
         </button>
       )}

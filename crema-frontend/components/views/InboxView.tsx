@@ -18,7 +18,7 @@ import { timeAgo } from "@/lib/list/format";
 import EmailComposer from "@/components/form/EmailComposer";
 
 const enc = encodeURIComponent;
-const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover disabled:opacity-50 dark:text-zinc-200";
 
 export default function InboxView() {
   const qc = useQueryClient();
@@ -114,12 +114,12 @@ export default function InboxView() {
             <n.icon className="h-4 w-4 shrink-0" aria-hidden /> <span className="truncate">{n.label}</span>
           </button>
         ))}
-        {!accounts.length && <p className="px-2.5 pt-2 text-xs text-zinc-500">No email account is set up. Add one in Email Account to receive mail here.</p>}
+        {!accounts.length && <p className="px-2.5 pt-2 text-xs text-ink-muted">No email account is set up. Add one in Email Account to receive mail here.</p>}
       </aside>
 
       <section className="flex min-w-0 flex-1 flex-col gap-2" aria-label={current}>
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="mr-auto text-lg font-semibold text-zinc-900 dark:text-zinc-100">{current}</h1>
+          <h1 className="mr-auto text-lg font-semibold text-ink">{current}</h1>
           {selected.size > 0 && (
             <>
               <button type="button" className={btn} onClick={() => void flag("Read")}>
@@ -137,12 +137,12 @@ export default function InboxView() {
             </>
           )}
         </div>
-        <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-outline bg-surface-raised">
           <ul aria-label="Messages">
             {rows.map((r) => {
               const seen = isSeen(r);
               return (
-                <li key={r.name} className={`flex items-center gap-3 border-b border-zinc-100 px-3 py-2 text-sm dark:border-zinc-800 ${seen ? "" : "bg-blue-50/40 dark:bg-blue-950/20"}`}>
+                <li key={r.name} className={`flex items-center gap-3 border-b border-outline px-3 py-2 text-sm ${seen ? "" : "bg-blue-50/40 dark:bg-blue-950/20"}`}>
                   <input
                     type="checkbox"
                     aria-label={`Select ${String(r.subject || r.name)}`}
@@ -159,15 +159,15 @@ export default function InboxView() {
                   <Link href={`/desk/communication/${enc(r.name)}`} onClick={() => !seen && void flag("Read", [r.name])} className="flex min-w-0 flex-1 items-center gap-3">
                     <span className={`w-48 shrink-0 truncate ${seen ? "text-zinc-600 dark:text-zinc-400" : "font-semibold text-zinc-900 dark:text-zinc-100"}`}>{String(current === "Sent" ? r.recipients : r.sender_full_name || r.sender || "")}</span>
                     <span className={`min-w-0 flex-1 truncate ${seen ? "text-zinc-700 dark:text-zinc-300" : "font-semibold text-zinc-900 dark:text-zinc-100"}`}>{String(r.subject || "(no subject)")}</span>
-                    {!!Number(r.has_attachment) && <Paperclip className="h-3.5 w-3.5 shrink-0 text-zinc-500" aria-label="Has attachment" />}
-                    {r.reference_doctype ? <span className="hidden shrink-0 rounded bg-zinc-100 px-1.5 text-xs text-zinc-600 md:inline dark:bg-zinc-800 dark:text-zinc-300">{String(r.reference_doctype)}</span> : null}
-                    <span className="w-12 shrink-0 text-right text-xs text-zinc-500">{timeAgo(r.communication_date)}</span>
+                    {!!Number(r.has_attachment) && <Paperclip className="h-3.5 w-3.5 shrink-0 text-ink-muted" aria-label="Has attachment" />}
+                    {r.reference_doctype ? <span className="hidden shrink-0 rounded bg-zinc-100 px-1.5 text-xs text-ink-muted md:inline dark:bg-zinc-800">{String(r.reference_doctype)}</span> : null}
+                    <span className="w-12 shrink-0 text-right text-xs text-ink-muted">{timeAgo(r.communication_date)}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
-          {!listQ.isLoading && !rows.length && <p className="p-10 text-center text-sm text-zinc-500">No mail in {current}</p>}
+          {!listQ.isLoading && !rows.length && <p className="p-10 text-center text-sm text-ink-muted">No mail in {current}</p>}
           {rows.length >= limit && (
             <div className="p-3 text-center">
               <button type="button" className={btn} onClick={() => setLimit((l) => l + 30)}>

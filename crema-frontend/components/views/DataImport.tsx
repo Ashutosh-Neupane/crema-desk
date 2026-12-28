@@ -29,16 +29,16 @@ export default function DataImport() {
   return (
     <div className="mx-auto max-w-5xl space-y-5 p-6">
       <div>
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-ink-muted">
           <Link href="/desk/data-import" className="hover:underline">
             Data Import
           </Link>
         </div>
-        <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Import data</h1>
+        <h1 className="text-lg font-semibold text-ink">Import data</h1>
       </div>
 
       {/* step 1 + 2 */}
-      <section className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="space-y-4 rounded-xl border border-outline bg-surface-raised p-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="di-doctype" className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -64,7 +64,7 @@ export default function DataImport() {
                 setImportType(e.target.value);
                 reset();
               }}
-              className="mt-1 h-9 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm font-normal dark:border-zinc-700 dark:bg-zinc-900"
+              className="mt-1 h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm font-normal"
             >
               {TYPES.map((t) => (
                 <option key={t}>{t}</option>
@@ -73,7 +73,7 @@ export default function DataImport() {
           </label>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-zinc-300 px-4 py-2.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-outline-strong px-4 py-2.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-300">
             <FileUp className="h-4 w-4" aria-hidden />
             {file ? file.name : "Choose CSV or Excel file"}
             <input
@@ -87,7 +87,7 @@ export default function DataImport() {
               }}
             />
           </label>
-          <button type="button" disabled={!doctype} onClick={() => setTemplate(true)} className="inline-flex items-center gap-1.5 text-sm text-zinc-600 hover:underline disabled:opacity-50 dark:text-zinc-400">
+          <button type="button" disabled={!doctype} onClick={() => setTemplate(true)} className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:underline disabled:opacity-50">
             <Download className="h-4 w-4" aria-hidden /> Download template
           </button>
           <label className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">

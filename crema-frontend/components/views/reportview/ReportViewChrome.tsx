@@ -48,13 +48,13 @@ export function ReportViewHeader({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <div className="min-w-0 flex-1">
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-ink-muted">
           <Link href={`${doctypeUrl(doctype)}`} className="hover:underline">
             {doctype}
           </Link>
           {" / Report"}
         </div>
-        <h1 className="truncate text-lg font-semibold text-zinc-900 dark:text-zinc-100">{reportName ?? `${doctype} Report`}</h1>
+        <h1 className="truncate text-lg font-semibold text-ink">{reportName ?? `${doctype} Report`}</h1>
       </div>
       <ViewMenu meta={meta} doctype={doctype} current="report" />
       <button type="button" className={btn} onClick={onRefresh} aria-label="Refresh">
@@ -140,7 +140,7 @@ export function ReportViewToolbar({
       <button type="button" className={btn} aria-pressed={totalsOn} onClick={onToggleTotals}>
         <Sigma className="h-3.5 w-3.5" aria-hidden /> Totals
       </button>
-      <span className="ml-auto text-xs text-zinc-500">{countText}</span>
+      <span className="ml-auto text-xs text-ink-muted">{countText}</span>
     </div>
   );
 }
@@ -154,10 +154,10 @@ export function ReportFilterPills({ meta, filters, metaOf, onChange }: { meta: D
       {filters.map((f) => {
         const k = filterKey(f);
         return (
-          <span key={k} className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 py-0.5 pl-2.5 pr-1 text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-            <ListFilter className="h-3 w-3 text-zinc-500" aria-hidden />
+          <span key={k} className="inline-flex items-center gap-1 rounded-full border border-outline-strong bg-zinc-50 py-0.5 pl-2.5 pr-1 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+            <ListFilter className="h-3 w-3 text-ink-muted" aria-hidden />
             <span className="font-medium">{fieldLabel(metaOf(f[0]) ?? meta, f[1])}</span>
-            <span className="text-zinc-500">{OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}</span>
+            <span className="text-ink-muted">{OPERATORS.find((o) => o.op === f[2])?.label ?? f[2]}</span>
             <span>{describeValue(f[3]).replace(/^%|%$/g, "")}</span>
             <button type="button" onClick={() => onChange(filters.filter((x) => filterKey(x) !== k))} aria-label={`Remove ${fieldLabel(meta, f[1])} filter`} className="rounded-full p-0.5 hover:bg-zinc-200 dark:hover:bg-zinc-700">
               <X className="h-3 w-3" aria-hidden />
@@ -165,7 +165,7 @@ export function ReportFilterPills({ meta, filters, metaOf, onChange }: { meta: D
           </span>
         );
       })}
-      <button type="button" onClick={() => onChange([])} className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">
+      <button type="button" onClick={() => onChange([])} className="text-xs text-ink-muted hover:text-zinc-800 dark:hover:text-zinc-200">
         Clear all
       </button>
     </div>
@@ -181,7 +181,7 @@ export function PageSizes({ pageLength, canLoadMore, onChange }: { pageLength?: 
         </button>
       ))}
       {canLoadMore && (
-        <button type="button" className="ml-2 text-zinc-600 hover:underline dark:text-zinc-300" onClick={() => onChange((pageLength ?? 20) + 20)}>
+        <button type="button" className="ml-2 text-ink-muted hover:underline" onClick={() => onChange((pageLength ?? 20) + 20)}>
           Load more
         </button>
       )}
@@ -205,7 +205,7 @@ export function SaveAsDialog({ value, onChange, onSave }: { value: string | null
           value={value ?? ""}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && value?.trim() && onSave(value.trim())}
-          className="h-9 w-full rounded-md border border-zinc-200 bg-white px-2.5 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+          className="h-9 w-full rounded-md border border-outline-strong bg-surface-raised px-2.5 text-sm"
         />
         <DialogFooter>
           <button type="button" className={btn} onClick={() => onChange(null)}>

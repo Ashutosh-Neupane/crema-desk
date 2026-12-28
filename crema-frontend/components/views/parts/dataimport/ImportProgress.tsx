@@ -25,7 +25,7 @@ function logMessages(l: LogRow): string[] {
 }
 
 function StatusIcon({ status }: { status: string }) {
-  if (!DONE.has(status)) return <Loader2 className="h-4 w-4 animate-spin text-zinc-500" aria-hidden />;
+  if (!DONE.has(status)) return <Loader2 className="h-4 w-4 animate-spin text-ink-muted" aria-hidden />;
   if (status === "Success") return <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />;
   return <XCircle className="h-4 w-4 text-red-600" aria-hidden />;
 }
@@ -38,16 +38,16 @@ export function ImportProgress({ status, logs, doctype, di }: { status: Status; 
   const failedKeys = contentKeys(failedLogs, (l) => l.row_indexes ?? "");
   const created = logs.filter((l) => l.success && l.docname).slice(0, 10);
   return (
-    <section className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900" aria-live="polite">
+    <section className="space-y-3 rounded-xl border border-outline bg-surface-raised p-5" aria-live="polite">
       <div className="flex items-center gap-2 text-sm">
         <StatusIcon status={status.status} />
-        <span className="font-medium text-zinc-900 dark:text-zinc-100">Import status: {status.status}</span>
-        <span className="text-zinc-500">
+        <span className="font-medium text-ink">Import status: {status.status}</span>
+        <span className="text-ink-muted">
           {status.success ?? 0} imported{status.failed ? `, ${status.failed} failed` : ""}
           {status.total_records ? ` of ${status.total_records}` : ""}
         </span>
         {done && doctype && (
-          <Link href={`${doctypeUrl(doctype)}`} className="ml-auto text-sm font-medium text-zinc-900 underline dark:text-zinc-100">
+          <Link href={`${doctypeUrl(doctype)}`} className="ml-auto text-sm font-medium text-ink underline">
             Open {doctype} list
           </Link>
         )}
@@ -65,7 +65,7 @@ export function ImportProgress({ status, logs, doctype, di }: { status: Status; 
         </ul>
       )}
       {logs.some((l) => l.success) && (
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-ink-muted">
           Created:{" "}
           {created.map((l, i) => (
             <span key={l.docname}>
@@ -78,7 +78,7 @@ export function ImportProgress({ status, logs, doctype, di }: { status: Status; 
         </p>
       )}
       {di && (
-        <Link href={`/desk/data-import/${enc(di)}`} className="text-xs text-zinc-500 underline">
+        <Link href={`/desk/data-import/${enc(di)}`} className="text-xs text-ink-muted underline">
           View Data Import record
         </Link>
       )}

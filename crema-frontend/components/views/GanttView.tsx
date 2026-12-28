@@ -31,7 +31,7 @@ const day0 = (v: unknown) => {
   const d = new Date(String(v).slice(0, 10) + "T00:00:00");
   return Number.isNaN(d.getTime()) ? null : d;
 };
-const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800";
+const btn = "inline-flex h-8 items-center gap-1.5 rounded-md border border-outline-strong px-2.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200";
 
 interface Bar {
   id: string;
@@ -146,7 +146,7 @@ export default function GanttView({ doctype }: { doctype: string }) {
 
   if (error) return <p className="p-6 text-sm text-red-600">{(error as Error).message}</p>;
   if (!meta || !settings) return <div className="m-4 h-64 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />;
-  if (!fm?.start) return <p className="p-6 text-sm text-zinc-500">{doctype} has no date field for a Gantt chart.</p>;
+  if (!fm?.start) return <p className="p-6 text-sm text-ink-muted">{doctype} has no date field for a Gantt chart.</p>;
 
   const width = span.days * px;
   const todayX = x(day0(ymd(new Date()))!);
@@ -155,16 +155,16 @@ export default function GanttView({ doctype }: { doctype: string }) {
     <div className="flex h-[calc(100vh-3rem)] flex-col gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1">
-          <div className="text-xs text-zinc-500">
+          <div className="text-xs text-ink-muted">
             <Link href={`${doctypeUrl(doctype)}`} className="hover:underline">
               {doctype}
             </Link>
             {" / Gantt"}
           </div>
-          <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{doctype} Gantt</h1>
+          <h1 className="text-lg font-semibold text-ink">{doctype} Gantt</h1>
         </div>
         <ViewMenu meta={meta} doctype={doctype} current="gantt" />
-        <div className="flex rounded-md border border-zinc-200 p-0.5 text-sm dark:border-zinc-700" role="group" aria-label="Gantt scale">
+        <div className="flex rounded-md border border-outline-strong p-0.5 text-sm" role="group" aria-label="Gantt scale">
           {(["Day", "Week", "Month"] as const).map((s) => (
             <button key={s} type="button" aria-pressed={scale === s} onClick={() => setScale(s)} className={`rounded px-2.5 py-1 ${scale === s ? "bg-zinc-100 font-medium text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100" : "text-zinc-600 dark:text-zinc-300"}`}>
               {s}
@@ -179,25 +179,25 @@ export default function GanttView({ doctype }: { doctype: string }) {
 
       <FilterPills meta={meta} filters={filters} setFilters={setFilters} />
 
-      <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-outline bg-white dark:bg-zinc-950">
         {/* names */}
-        <div className="w-64 shrink-0 overflow-hidden border-r border-zinc-200 dark:border-zinc-800">
-          <div className="flex h-9 items-center border-b border-zinc-200 px-3 text-xs font-medium text-zinc-500 dark:border-zinc-800">{fieldLabel(meta, fm.title ?? "name")}</div>
+        <div className="w-64 shrink-0 overflow-hidden border-r border-outline">
+          <div className="flex h-9 items-center border-b border-outline px-3 text-xs font-medium text-ink-muted">{fieldLabel(meta, fm.title ?? "name")}</div>
           {bars.map((b) => (
             <div key={b.id} className="flex h-9 items-center border-b border-zinc-100 px-3 text-sm dark:border-zinc-800/60">
-              <Link href={`${doctypeUrl(doctype)}/${enc(b.id)}`} className="truncate text-zinc-800 hover:underline dark:text-zinc-200" title={b.title}>
+              <Link href={`${doctypeUrl(doctype)}/${enc(b.id)}`} className="truncate text-ink hover:underline" title={b.title}>
                 {b.title}
               </Link>
             </div>
           ))}
-          {!rowsQ.isLoading && !bars.length && <p className="p-4 text-sm text-zinc-500">No {doctype} with dates</p>}
+          {!rowsQ.isLoading && !bars.length && <p className="p-4 text-sm text-ink-muted">No {doctype} with dates</p>}
         </div>
         {/* timeline */}
         <div ref={timelineRef} className="min-w-0 flex-1 overflow-auto" onPointerMove={moveDrag} onPointerUp={() => void endDrag()}>
           <div className="relative" style={{ width }}>
-            <div className="sticky top-0 z-10 h-9 border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="sticky top-0 z-10 h-9 border-b border-outline bg-surface-base">
               {ticks.map((t) => (
-                <span key={t.left} className="absolute top-0 flex h-9 items-center border-l border-zinc-200 pl-1 text-[11px] text-zinc-500 dark:border-zinc-800" style={{ left: t.left }}>
+                <span key={t.left} className="absolute top-0 flex h-9 items-center border-l border-outline pl-1 text-[11px] text-ink-muted" style={{ left: t.left }}>
                   {t.label}
                 </span>
               ))}

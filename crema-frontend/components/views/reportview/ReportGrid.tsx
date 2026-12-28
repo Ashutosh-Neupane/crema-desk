@@ -35,9 +35,9 @@ function HeaderCell({ vc, doctype, sorted, grouped, p }: { vc: ViewCol; doctype:
   const { col, df } = vc;
   const label = df.label ?? col[0];
   return (
-    <th scope="col" className={`group whitespace-nowrap border-b border-r border-zinc-200 px-2 py-1.5 text-xs font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400 ${NUMERIC.has(df.fieldtype) ? "text-right" : "text-left"}`} style={{ minWidth: 120 }} aria-sort={sorted ? (sorted === "asc" ? "ascending" : "descending") : undefined}>
+    <th scope="col" className={`group whitespace-nowrap border-b border-r border-outline px-2 py-1.5 text-xs font-medium text-ink-muted ${NUMERIC.has(df.fieldtype) ? "text-right" : "text-left"}`} style={{ minWidth: 120 }} aria-sort={sorted ? (sorted === "asc" ? "ascending" : "descending") : undefined}>
       <span className="inline-flex items-center gap-1">
-        {col[1] !== doctype && <span className="text-zinc-500">{col[1]}:</span>}
+        {col[1] !== doctype && <span className="text-ink-muted">{col[1]}:</span>}
         {label}
         {sorted === "asc" && <ArrowUp className="h-3 w-3" aria-hidden />}
         {sorted === "desc" && <ArrowDown className="h-3 w-3" aria-hidden />}
@@ -73,7 +73,7 @@ function CellContent({ vc, v, text, r, p }: { vc: ViewCol; v: unknown; text: str
   const { col, k } = vc;
   if (col[0] === "name" && col[1] === p.doctype && !p.groupBy) {
     return (
-      <Link href={`${doctypeUrl(p.doctype)}/${enc(r.name)}`} className="whitespace-nowrap font-medium text-zinc-900 hover:underline dark:text-zinc-100">
+      <Link href={`${doctypeUrl(p.doctype)}/${enc(r.name)}`} className="whitespace-nowrap font-medium text-ink hover:underline">
         {String(v)}
       </Link>
     );
@@ -99,7 +99,7 @@ function Cell({ vc, r, i, editing, setEditing, p }: { vc: ViewCol; r: Row; i: nu
   const text = cellText(vc, v, r, p.doctype, p.currency, p.dateFormat);
   return (
     <td
-      className={`max-w-xs border-b border-r border-zinc-100 px-2 py-1 dark:border-zinc-800 ${numCls(df.fieldtype)} ${editable ? "cursor-text" : ""} ${editing ? "p-0 ring-2 ring-inset ring-blue-500" : ""}`}
+      className={`max-w-xs border-b border-r border-outline px-2 py-1 ${numCls(df.fieldtype)} ${editable ? "cursor-text" : ""} ${editing ? "p-0 ring-2 ring-inset ring-blue-500" : ""}`}
       onDoubleClick={() => editable && setEditing({ i, k })}
       onKeyDown={(e) => editable && !editing && e.key === "Enter" && setEditing({ i, k })}
       tabIndex={editable ? 0 : undefined}
@@ -124,11 +124,11 @@ function Cell({ vc, r, i, editing, setEditing, p }: { vc: ViewCol; r: Row; i: nu
 
 function TotalsRow({ totals, viewCols, currency, dateFormat }: { totals: Record<string, number>; viewCols: ViewCol[]; currency?: string; dateFormat: string }) {
   return (
-    <tfoot className="sticky bottom-0 bg-zinc-50 font-semibold dark:bg-zinc-900">
+    <tfoot className="sticky bottom-0 bg-surface-base font-semibold">
       <tr>
-        <td className="border-t border-zinc-200 dark:border-zinc-800" />
+        <td className="border-t border-outline" />
         {viewCols.map(({ df, k }, ci) => (
-          <td key={k} className={`whitespace-nowrap border-t border-zinc-200 px-2 py-1.5 dark:border-zinc-800 ${numCls(df.fieldtype)}`}>
+          <td key={k} className={`whitespace-nowrap border-t border-outline px-2 py-1.5 ${numCls(df.fieldtype)}`}>
             {k in totals ? formatCell(totals[k], { ...df, options: "" }, {}, { currency, dateFormat }) : ci === 0 ? "Total" : ""}
           </td>
         ))}
@@ -145,11 +145,11 @@ export default function ReportGrid(p: GridProps) {
   const sortedOf = (col: Col) => (sortState && sortState[1] === col[1] && sortState[2] === col[0] ? (sortState[3].toLowerCase() as SortDir) : null);
 
   return (
-    <div className="overflow-auto rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900" style={{ maxHeight: "calc(100vh - 260px)" }}>
+    <div className="overflow-auto rounded-lg border border-outline bg-surface-raised" style={{ maxHeight: "calc(100vh - 260px)" }}>
       <table className="w-full border-collapse text-sm" aria-label={`${doctype} report`}>
-        <thead className="sticky top-0 z-10 bg-zinc-50 dark:bg-zinc-900">
+        <thead className="sticky top-0 z-10 bg-surface-base">
           <tr>
-            <th className="w-10 border-b border-r border-zinc-200 px-2 py-2 text-right text-xs font-medium text-zinc-500 dark:border-zinc-800">#</th>
+            <th className="w-10 border-b border-r border-outline px-2 py-2 text-right text-xs font-medium text-ink-muted">#</th>
             {viewCols.map((vc) => (
               <HeaderCell key={vc.k} vc={vc} doctype={doctype} sorted={sortedOf(vc.col)} grouped={!!p.groupBy} p={p} />
             ))}
@@ -158,7 +158,7 @@ export default function ReportGrid(p: GridProps) {
         <tbody>
           {rows.map((r, i) => (
             <tr key={`${r.name}|${childDts.map((c) => r[`${c}:name`]).join("|")}|${i}`} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
-              <td className="border-b border-r border-zinc-100 px-2 py-1 text-right text-xs tabular-nums text-zinc-500 dark:border-zinc-800">{i + 1}</td>
+              <td className="border-b border-r border-outline px-2 py-1 text-right text-xs tabular-nums text-ink-muted">{i + 1}</td>
               {viewCols.map((vc) => (
                 <Cell key={vc.k} vc={vc} r={r} i={i} editing={editing?.i === i && editing.k === vc.k} setEditing={setEditing} p={p} />
               ))}
@@ -166,7 +166,7 @@ export default function ReportGrid(p: GridProps) {
           ))}
           {!rows.length && !data.loading && (
             <tr>
-              <td colSpan={viewCols.length + 1} className="p-10 text-center text-sm text-zinc-500">
+              <td colSpan={viewCols.length + 1} className="p-10 text-center text-sm text-ink-muted">
                 Nothing to show
               </td>
             </tr>

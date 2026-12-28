@@ -17,7 +17,7 @@ interface ControlProps {
   onChange: (v: unknown) => void;
 }
 
-const inputCls = "h-8 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900";
+const inputCls = "h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm outline-none focus:border-blue-500";
 const linkCls = "[&_input]:h-8 [&_input]:w-full";
 const str = (v: unknown) => String(v ?? "");
 
@@ -134,7 +134,7 @@ export default function FilterControl({ f, value, values, onChange }: { f: Repor
   const { Control, wide } = CONTROLS[f.fieldtype] ?? { Control: TextControl };
   return (
     <div className={wide ? "min-w-56" : "w-44"}>
-      <label htmlFor={id} className="mb-1 block text-xs font-medium text-zinc-600 dark:text-zinc-400">
+      <label htmlFor={id} className="mb-1 block text-xs font-medium text-ink-muted">
         {label}
         {f.reqd ? (
           <span className="text-red-500" aria-hidden>

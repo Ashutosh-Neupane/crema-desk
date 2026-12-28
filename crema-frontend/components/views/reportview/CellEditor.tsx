@@ -12,7 +12,7 @@ export default function CellEditor({ df, value, onCommit, onCancel }: { df: DocF
   const [v, setV] = useState(value == null ? "" : String(value));
   // the editor opens on the user's Enter / double-click, so it takes focus at once (like Desk's grid editor)
   const focusOnMount = useCallback((el: HTMLElement | null) => el?.focus(), []);
-  const cls = "h-8 w-full bg-white px-2 text-sm outline-none dark:bg-zinc-900";
+  const cls = "h-8 w-full bg-surface-raised px-2 text-sm outline-none";
   const keys = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") onCancel();
     if (e.key === "Enter") onCommit(NUMERIC.has(df.fieldtype) ? Number(v) || 0 : v);
