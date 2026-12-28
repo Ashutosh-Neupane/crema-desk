@@ -99,8 +99,10 @@ export default function DeskChartView({
   const type = data.type;
 
   if (type === "donut" || type === "pie" || type === "percentage") {
-    const values = data.datasets[0].values;
-    const slices = data.labels.map((l, i) => ({ name: l, value: values[i] ?? 0 })).filter((s) => s.value);
+    // frappe-charts AggregationChart: each label's slice is the sum over every dataset (ERPNext's Accounts
+    // Receivable sends one dataset per party), not just the first one
+    const values = data.labels.map((_, i) => data.datasets.reduce((sum, d) => sum + (Number(d.values[i]) || 0), 0));
+    const slices = data.labels.map((l, i) => ({ name: l, value: values[i] ?? 0 })).filter((s) => s.value > 0); // a slice can't be negative
     const total = slices.reduce((a, s) => a + s.value, 0);
     if (type === "percentage") {
       return (
