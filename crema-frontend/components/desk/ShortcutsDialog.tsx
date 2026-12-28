@@ -17,12 +17,12 @@ export default function ShortcutsDialog({ open, onOpenChange }: { open: boolean;
         <div className="max-h-[70vh] space-y-5 overflow-y-auto pr-1">
           {groups.map(({ g, items }) => (
             <section key={g}>
-              <h3 className="mb-2 text-xs font-medium text-zinc-500">{g}</h3>
-              <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
+              <h3 className="mb-2 text-xs font-medium text-ink-muted">{g}</h3>
+              <ul className="divide-y divide-outline">
                 {items.map((s) => (
                   <li key={`${s.keys}:${s.description}`} className="flex items-center gap-3 py-1.5 text-sm">
                     <span className="flex-1 text-zinc-700 dark:text-zinc-200">{s.description}</span>
-                    <kbd className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-sans text-xs text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">{formatKeys(s.keys)}</kbd>
+                    <kbd className="rounded border border-outline-strong bg-zinc-50 px-1.5 py-0.5 font-sans text-xs text-ink-muted dark:bg-zinc-800">{formatKeys(s.keys)}</kbd>
                   </li>
                 ))}
               </ul>

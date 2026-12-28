@@ -28,7 +28,7 @@ export default function DialogTable({ d, df: shown }: { d: DeskDialog; df: Dialo
   };
 
   return (
-    <div data-dialog-table={name} className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700">
+    <div data-dialog-table={name} className="overflow-hidden rounded-lg border border-outline-strong">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-zinc-100 dark:bg-zinc-800">
@@ -37,19 +37,19 @@ export default function DialogTable({ d, df: shown }: { d: DeskDialog; df: Dialo
               <th className="w-8 px-2 py-2">
                 <input type="checkbox" aria-label="Select all rows" checked={rows.length > 0 && selected.length === rows.length} onChange={(e) => toggleAll(e.target.checked)} />
               </th>
-              <th className="w-8 px-2 py-2 text-left text-xs font-medium text-zinc-500">No.</th>
+              <th className="w-8 px-2 py-2 text-left text-xs font-medium text-ink-muted">No.</th>
               {cols.map((c) => (
-                <th key={c.fieldname} className="px-2 py-2 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <th key={c.fieldname} className="px-2 py-2 text-left text-xs font-medium text-ink-muted">
                   {c.label ?? c.fieldname}
                   {!!c.reqd && <span className="ml-0.5 text-red-500">*</span>}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200 bg-white dark:divide-zinc-700 dark:bg-zinc-900">
+          <tbody className="divide-y divide-zinc-200 bg-surface-raised dark:divide-zinc-700">
             {rows.length === 0 && (
               <tr>
-                <td colSpan={cols.length + 2} className="px-3 py-6 text-center text-sm text-zinc-500">No Data</td>
+                <td colSpan={cols.length + 2} className="px-3 py-6 text-center text-sm text-ink-muted">No Data</td>
               </tr>
             )}
             {rows.map((row: DialogRow) => (
@@ -66,7 +66,7 @@ export default function DialogTable({ d, df: shown }: { d: DeskDialog; df: Dialo
                     }}
                   />
                 </td>
-                <td className="px-2 py-1.5 text-xs text-zinc-500">{row.idx}</td>
+                <td className="px-2 py-1.5 text-xs text-ink-muted">{row.idx}</td>
                 {cols.map((c) => (
                   <td key={c.fieldname} className="min-w-28 px-1.5 py-1 align-top [&_label]:sr-only">
                     <FormControl
@@ -86,14 +86,14 @@ export default function DialogTable({ d, df: shown }: { d: DeskDialog; df: Dialo
         </table>
       </div>
       {(canAdd || (canDelete && selected.length > 0)) && (
-        <div className="flex items-center gap-2 border-t border-zinc-200 bg-zinc-50 px-2 py-1.5 dark:border-zinc-700 dark:bg-zinc-800">
+        <div className="flex items-center gap-2 border-t border-outline-strong bg-zinc-50 px-2 py-1.5 dark:bg-zinc-800">
           {canDelete && selected.length > 0 && (
-            <button type="button" onClick={() => grid?.delete_rows()} className="inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2 py-1 text-xs text-zinc-800 hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100">
+            <button type="button" onClick={() => grid?.delete_rows()} className="inline-flex items-center gap-1 rounded-md border border-outline-strong bg-surface-raised px-2 py-1 text-xs text-ink hover:bg-zinc-100">
               <Trash2 className="h-3.5 w-3.5" /> Delete
             </button>
           )}
           {canAdd && (
-            <button type="button" onClick={() => grid?.add_new_row()} className="ml-auto inline-flex items-center gap-1 rounded-md border border-zinc-300 bg-white px-2 py-1 text-xs text-zinc-800 hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100">
+            <button type="button" onClick={() => grid?.add_new_row()} className="ml-auto inline-flex items-center gap-1 rounded-md border border-outline-strong bg-surface-raised px-2 py-1 text-xs text-ink hover:bg-zinc-100">
               <Plus className="h-3.5 w-3.5" /> Add Row
             </button>
           )}

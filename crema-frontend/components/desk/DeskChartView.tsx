@@ -51,14 +51,14 @@ function ChartTooltip({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
-      {label != null && <div className="mb-1 font-medium text-zinc-900 dark:text-zinc-100">{label}</div>}
+    <div className="rounded-lg border border-outline-strong bg-surface-raised px-3 py-2 text-xs shadow-lg">
+      {label != null && <div className="mb-1 font-medium text-ink">{label}</div>}
       {payload.map((p) => (
         // one entry per series: its dataKey (s0, s1 … or "value" for a pie slice) is unique within the tooltip
         <div key={`${String(p.dataKey)}-${p.name}`} className="flex items-center gap-2 text-muted-foreground">
           <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
           <span>{p.name}</span>
-          <span className="ml-auto pl-4 font-medium tabular-nums text-zinc-900 dark:text-zinc-100">
+          <span className="ml-auto pl-4 font-medium tabular-nums text-ink">
             {formatValue(p.value ?? 0, fieldtype, currency)}
           </span>
         </div>
@@ -92,7 +92,7 @@ export default function DeskChartView({
   const empty = !data.labels.length || !data.datasets.length || data.datasets.every((d) => d.values.every((v) => !v));
   if (empty) {
     return (
-      <div className="flex items-center justify-center text-sm text-zinc-500" style={{ height }}>
+      <div className="flex items-center justify-center text-sm text-ink-muted" style={{ height }}>
         No data for this period
       </div>
     );
@@ -122,7 +122,7 @@ export default function DeskChartView({
               <li key={s.name} className="flex min-w-0 max-w-full items-center gap-1.5 text-muted-foreground">
                 <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SERIES[i % 8] }} />
                 <span className="truncate">{s.name}</span>
-                <span className="shrink-0 font-medium tabular-nums text-zinc-900 dark:text-zinc-100">{Math.round((s.value / total) * 100)}%</span>
+                <span className="shrink-0 font-medium tabular-nums text-ink">{Math.round((s.value / total) * 100)}%</span>
                 {money && <span className="shrink-0 tabular-nums">· {formatMoney(s.value, currency)}</span>}
               </li>
             ))}
@@ -147,7 +147,7 @@ export default function DeskChartView({
             <li key={s.name} className="flex items-center gap-2 text-muted-foreground">
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SERIES[i % 8] }} />
               <span className="truncate">{s.name}</span>
-              <span className="ml-auto pl-2 tabular-nums text-zinc-900 dark:text-zinc-100">{money ? formatMoney(s.value, currency) : formatCompact(s.value)}</span>
+              <span className="ml-auto pl-2 tabular-nums text-ink">{money ? formatMoney(s.value, currency) : formatCompact(s.value)}</span>
             </li>
           ))}
         </ul>

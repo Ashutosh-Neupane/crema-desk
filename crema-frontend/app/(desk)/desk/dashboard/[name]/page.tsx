@@ -48,14 +48,14 @@ export default function DashboardPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{doc.dashboard_name ?? doc.name}</h1>
-          {doc.module && <p className="text-xs text-zinc-500">{doc.module} dashboard</p>}
+          <h1 className="text-xl font-semibold text-ink">{doc.dashboard_name ?? doc.name}</h1>
+          {doc.module && <p className="text-xs text-ink-muted">{doc.module} dashboard</p>}
         </div>
         <div className="ml-auto flex gap-2">
-          <button type="button" onClick={refresh} className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+          <button type="button" onClick={refresh} className="inline-flex items-center gap-1.5 rounded-lg border border-outline-strong px-3 py-1.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200">
             <RefreshCw className="h-3.5 w-3.5" /> Refresh
           </button>
-          <Link href={`/desk/dashboard/${encodeURIComponent(doc.name)}`} className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800">
+          <Link href={`/desk/dashboard/${encodeURIComponent(doc.name)}`} className="inline-flex items-center gap-1.5 rounded-lg border border-outline-strong px-3 py-1.5 text-sm text-zinc-700 hover:bg-surface-hover dark:text-zinc-200">
             <Pencil className="h-3.5 w-3.5" /> Edit
           </Link>
         </div>
@@ -74,9 +74,9 @@ export default function DashboardPage() {
       </div>
 
       {!doc.cards?.length && !doc.charts?.length && (
-        <div className="rounded-xl border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-700">
+        <div className="rounded-xl border border-dashed border-outline-strong p-10 text-center text-sm text-ink-muted">
           This dashboard has no charts or number cards yet.{" "}
-          <Link href={`/desk/dashboard/${encodeURIComponent(doc.name)}`} className="font-medium text-zinc-900 underline dark:text-zinc-100">Add some</Link>
+          <Link href={`/desk/dashboard/${encodeURIComponent(doc.name)}`} className="font-medium text-ink underline">Add some</Link>
         </div>
       )}
     </div>

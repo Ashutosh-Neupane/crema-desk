@@ -16,7 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import LinkInput from "@/components/list/LinkInput";
 import type { DocField } from "@/lib/frappe/types";
 
-const input = "h-8 w-full rounded-md border border-zinc-200 bg-white px-2 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+const input = "h-8 w-full rounded-md border border-outline-strong bg-surface-raised px-2 text-sm dark:text-zinc-100";
 
 export default function MultiSelectHost() {
   const d = useSyncExternalStore(multiSelectStore.subscribe, multiSelectStore.get, () => null);
@@ -115,7 +115,7 @@ function MultiSelect({ d }: { d: MultiSelectDialog }) {
         </DialogHeader>
         <div className="grid gap-2 sm:grid-cols-3">
           <div className="relative sm:col-span-1">
-            <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" aria-hidden />
+            <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" aria-hidden />
             <input aria-label="Search" placeholder="Search" value={txt} onChange={(e) => setTxt(e.target.value)} className={`${input} pl-7`} />
           </div>
           {setters.map((s) => {
@@ -136,15 +136,15 @@ function MultiSelect({ d }: { d: MultiSelectDialog }) {
             );
           })}
         </div>
-        <div className="max-h-[50vh] overflow-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+        <div className="max-h-[50vh] overflow-auto rounded-lg border border-outline">
           <table className="w-full text-sm" aria-label={`${opts.doctype} results`}>
-            <thead className="sticky top-0 bg-zinc-50 dark:bg-zinc-900">
+            <thead className="sticky top-0 bg-surface-base">
               <tr>
                 <th className="w-8 px-2 py-2">
                   <input type="checkbox" aria-label="Select all" checked={allOn} onChange={() => setSelected(allOn ? new Set() : new Set(results.map((r) => String(r.name))))} />
                 </th>
                 {columns.map((c) => (
-                  <th key={c} scope="col" className="px-3 py-2 text-left text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                  <th key={c} scope="col" className="px-3 py-2 text-left text-xs font-medium text-ink-muted">
                     {label(c)}
                   </th>
                 ))}
@@ -157,7 +157,7 @@ function MultiSelect({ d }: { d: MultiSelectDialog }) {
               })}
               {!loading && !results.length && (
                 <tr>
-                  <td colSpan={columns.length + 1} className="p-6 text-center text-sm text-zinc-500">
+                  <td colSpan={columns.length + 1} className="p-6 text-center text-sm text-ink-muted">
                     {error ?? `No ${opts.doctype} found`}
                   </td>
                 </tr>
@@ -166,8 +166,8 @@ function MultiSelect({ d }: { d: MultiSelectDialog }) {
           </table>
         </div>
         <DialogFooter>
-          {loading && <Loader2 className="mr-auto h-4 w-4 animate-spin text-zinc-500" aria-hidden />}
-          <button type="button" onClick={() => d.dialog.hide()} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-600 dark:text-zinc-200">
+          {loading && <Loader2 className="mr-auto h-4 w-4 animate-spin text-ink-muted" aria-hidden />}
+          <button type="button" onClick={() => d.dialog.hide()} className="rounded-lg border border-outline-strong px-4 py-2 text-sm dark:text-zinc-200">
             Cancel
           </button>
           <button
@@ -209,14 +209,14 @@ function ResultRow({
 }) {
   const id = useId();
   return (
-    <tr className={`cursor-pointer border-t border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/40 ${checked ? "bg-blue-50/60 dark:bg-blue-950/30" : ""}`}>
+    <tr className={`cursor-pointer border-t border-outline hover:bg-zinc-50 dark:hover:bg-zinc-800/40 ${checked ? "bg-blue-50/60 dark:bg-blue-950/30" : ""}`}>
       <td className="px-2 py-1.5 text-center">
         <input id={id} type="checkbox" aria-label={`Select ${name}`} checked={checked} onChange={() => onToggle(name)} />
       </td>
       {columns.map((c) => {
         const df = fields.get(c);
         return (
-          <td key={c} className="whitespace-nowrap p-0 text-zinc-800 dark:text-zinc-200">
+          <td key={c} className="whitespace-nowrap p-0 text-ink">
             <label htmlFor={id} className="block cursor-pointer px-3 py-1.5">
               {df ? formatCell(row[c], df, row) : String(row[c] ?? "")}
             </label>
