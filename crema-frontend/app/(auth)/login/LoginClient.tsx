@@ -5,7 +5,7 @@
  * site's own users (app/api/auth/login → Frappe login), so every account and permission is the site's.
  */
 import CremaMark from "@/components/CremaMark";
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { Command, Eye, EyeOff, Loader2, Sparkles, Workflow } from "lucide-react";
 import { useAuth } from "@/lib/frappe/auth";
@@ -14,8 +14,8 @@ import { loginTarget } from "@/lib/navigation/loginRedirect";
 const noopSubscribe = () => () => {};
 
 const POINTS = [
-  { icon: Workflow, title: "Everything your site already has", text: "Every DocType, report, workflow and app on your Frappe site, with nothing to migrate." },
-  { icon: Command, title: "Built for the keyboard", text: "⌘K jumps to any document, list or report. Forms save with ⌘S." },
+  { icon: Workflow, title: "Everything you already use", text: "Every form, list, report and approval your team works with, with nothing to move." },
+  { icon: Command, title: "Built for the keyboard", text: "⌘K opens any order, invoice, list or report by name. ⌘S saves." },
   { icon: Sparkles, title: "Claude, when you want it", text: "Connect Claude and ask about the page you're on." },
 ];
 
@@ -38,9 +38,9 @@ function AboutPanel() {
       <div className="relative mt-auto max-w-md">
         {/* colour set inline: the global heading colour would otherwise win over a utility class */}
         <h2 className="text-3xl leading-tight font-semibold tracking-tight" style={{ color: "#fafaf9" }}>
-          Your Frappe site, at the <span style={{ color: "#fcd34d" }}>speed you work.</span>
+          Your business, at the <span style={{ color: "#fcd34d" }}>speed you work.</span>
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-stone-400">Crema is a faster, calmer desk for the business you already run on Frappe and ERPNext.</p>
+        <p className="mt-3 text-sm leading-relaxed text-stone-400">Crema is a faster, calmer way into the system your business already runs on.</p>
         <ul className="mt-10 space-y-6">
           {POINTS.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex gap-4">
@@ -55,7 +55,7 @@ function AboutPanel() {
           ))}
         </ul>
       </div>
-      <p className="relative mt-12 text-xs text-stone-400">Runs on your Frappe site · your data stays there</p>
+      <p className="relative mt-12 text-xs text-stone-400">Runs on your own site · your data stays there</p>
     </section>
   );
 }
@@ -67,6 +67,69 @@ function signInError(message?: string): string {
   return message;
 }
 
+const RESET_METHOD = "/api/frappe/api/method/frappe.core.doctype.user.user.reset_password";
+
+/**
+ * "Forgot password?": Frappe's own reset (user.py reset_password), which emails a link to the site's
+ * /update-password page. Its answer is the same whether or not the account exists, and so is this one.
+ */
+function ResetPassword({ initial, inputClass, onBack }: { initial: string; inputClass: string; onBack: () => void }) {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  // a second Enter while the first request is out would send a second email
+  const sending = useRef(false);
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const user = (e.currentTarget.elements.namedItem("reset-usr") as HTMLInputElement).value.trim();
+    if (!user || sending.current) return;
+    sending.current = true;
+    setState("sending");
+    try {
+      const res = await fetch(RESET_METHOD, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user }) });
+      setState(res.ok ? "sent" : "failed");
+    } catch {
+      setState("failed");
+    } finally {
+      sending.current = false;
+    }
+  }
+  return (
+    <>
+      <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink-default)]">Reset your password</h1>
+      <p className="mt-1.5 text-sm text-[var(--ink-muted)]">We&apos;ll email you a link to choose a new one.</p>
+      {state === "sent" ? (
+        <p role="status" className="mt-8 rounded-lg border border-[var(--outline-default)] bg-[var(--surface-raised)] px-3 py-3 text-sm text-[var(--ink-default)]">
+          If that account exists, a reset link is on its way. Check your inbox, and your spam folder if it doesn&apos;t arrive in a few minutes.
+        </p>
+      ) : (
+        <form className="mt-8 space-y-5" onSubmit={onSubmit}>
+          <div>
+            <label htmlFor="reset-usr" className="text-sm font-medium text-[var(--ink-default)]">
+              Email
+            </label>
+            <input id="reset-usr" name="reset-usr" type="email" autoComplete="email" defaultValue={initial.includes("@") ? initial : ""} placeholder="you@company.com" className={inputClass} required autoFocus />
+          </div>
+          {state === "failed" && (
+            <p role="alert" className="rounded-lg border border-[var(--status-danger-fg)]/30 bg-[var(--status-danger-bg)] px-3 py-2 text-sm text-[var(--status-danger-fg)]">
+              The link couldn&apos;t be sent. Try again in a minute, or ask your administrator to reset it.
+            </p>
+          )}
+          <button
+            type="submit"
+            disabled={state === "sending"}
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-3 text-sm font-medium text-[var(--accent-fg)] shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
+          >
+            {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {state === "sending" ? "Sending…" : "Send reset link"}
+          </button>
+        </form>
+      )}
+      <button type="button" onClick={onBack} className="mt-6 text-sm font-medium text-[var(--ink-link,var(--accent))] underline-offset-2 hover:underline">
+        Back to sign in
+      </button>
+    </>
+  );
+}
+
 export function LoginClient() {
   const router = useRouter();
   const { login } = useAuth();
@@ -74,6 +137,8 @@ export function LoginClient() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [showPwd, setShowPwd] = useState(false);
+  // the reset form, prefilled with what was typed in "Email or username"
+  const [reset, setReset] = useState<string | null>(null);
   // Until hydration, a submit would be a native form submit that reloads the page
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
@@ -108,6 +173,10 @@ export function LoginClient() {
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-sm">
           <Brand className="mb-10 text-[var(--ink-default)] lg:hidden" />
+          {reset !== null ? (
+            <ResetPassword initial={reset} inputClass={input} onBack={() => setReset(null)} />
+          ) : (
+          <>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink-default)]">Sign in</h1>
           <p className="mt-1.5 text-sm text-[var(--ink-muted)]">Use your account on this site.</p>
 
@@ -119,9 +188,18 @@ export function LoginClient() {
               <input id="login-usr" name="usr" autoComplete="username" placeholder="you@company.com" className={input} required />
             </div>
             <div>
-              <label htmlFor="login-pwd" className="text-sm font-medium text-[var(--ink-default)]">
-                Password
-              </label>
+              <div className="flex items-baseline justify-between">
+                <label htmlFor="login-pwd" className="text-sm font-medium text-[var(--ink-default)]">
+                  Password
+                </label>
+                <button
+                  type="button"
+                  onClick={(e) => setReset((e.currentTarget.form?.elements.namedItem("usr") as HTMLInputElement | null)?.value ?? "")}
+                  className="text-xs font-medium text-[var(--ink-link,var(--accent))] underline-offset-2 hover:underline"
+                >
+                  Forgot password?
+                </button>
+              </div>
               <div className="relative">
                 <input id="login-pwd" name="pwd" autoComplete="current-password" type={showPwd ? "text" : "password"} className={`${input} pr-10`} required />
                 <button
@@ -151,6 +229,8 @@ export function LoginClient() {
               {submitting ? "Signing in…" : "Sign in"}
             </button>
           </form>
+          </>
+          )}
         </div>
       </div>
     </main>

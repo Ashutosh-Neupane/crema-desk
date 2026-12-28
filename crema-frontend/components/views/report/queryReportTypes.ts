@@ -70,6 +70,8 @@ export interface ReportDocInfo {
   ref_doctype?: string;
   reference_report?: string;
   is_standard?: string;
+  module?: string;
+  documentation_url?: string;
 }
 
 export type FilterValues = Record<string, unknown>;
