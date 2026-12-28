@@ -71,4 +71,18 @@ await open("Stock Balance");
 await page.getByRole("button", { name: /Generate New Report|Rebuild/ }).waitFor({ timeout: 60000 });
 check(true, "prepared report action shown");
 
+step("General Ledger: options wait behind More filters");
+await open("General Ledger");
+const more = page.getByRole("button", { name: /^More filters \(\d+\)$/ });
+await more.waitFor({ timeout: 60000 });
+check(await page.locator("#qr-filter-company").isVisible(), "Company shown");
+const option = page.getByLabel("Show Cancelled Entries", { exact: true });
+check((await option.count()) === 0, "an unticked option is behind the toggle");
+await more.click();
+await option.waitFor({ timeout: 10000 });
+check(await option.isVisible(), "More filters shows it");
+await option.check();
+await page.getByRole("button", { name: "Fewer filters" }).click();
+check(await option.isVisible(), "a ticked option stays in view");
+
 await t.finish();

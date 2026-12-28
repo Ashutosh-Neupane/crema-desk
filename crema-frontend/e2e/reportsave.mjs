@@ -19,11 +19,12 @@ try {
   step(`open ${BASE_REPORT}, set a filter`);
   await page.goto(`${BASE}/desk/query-report/${enc(BASE_REPORT)}`, { waitUntil: "domcontentloaded", timeout: 180000 });
   await page.getByRole("heading", { name: BASE_REPORT, exact: true }).waitFor({ timeout: 90000 });
-  await page.locator("tbody tr").first().waitFor({ timeout: 90000 });
+  // the default range is the last month, which may hold no orders: wait for the filters, widen, then the rows
   const from = page.getByLabel("From Date").first();
+  await from.waitFor({ timeout: 90000 });
   await from.fill("2026-01-01");
   await from.press("Enter");
-  await page.waitForTimeout(2500);
+  await page.locator("tbody tr").first().waitFor({ timeout: 90000 });
 
   step("Save As");
   await page.getByRole("button", { name: "Save As" }).click();
