@@ -366,6 +366,7 @@ function DocFormMain({
             canWrite={view.can("write")}
             trackChanges={!!meta.track_changes}
             onChanged={load}
+            userActions={snap.userActions}
           />
         </div>
       )}
