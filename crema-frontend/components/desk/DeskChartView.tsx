@@ -110,7 +110,7 @@ export default function DeskChartView({
     // two slices or fewer read better as one split bar than as a ring (critique F27)
     if (type === "percentage" || slices.length <= 2) {
       return (
-        <div className="flex flex-col justify-center gap-3" style={{ minHeight: height / 2 }}>
+        <div data-chart="split" className="flex flex-col justify-center gap-3" style={{ minHeight: height / 2 }}>
           <div className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full">
             {slices.map((s, i) => (
               <div key={s.name} title={`${s.name}: ${formatValue(s.value, data.fieldtype, currency)}`} style={{ width: `${(s.value / total) * 100}%`, background: SERIES[i % 8] }} />

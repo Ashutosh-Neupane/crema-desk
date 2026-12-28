@@ -29,7 +29,8 @@ const rows = await page.locator("tbody tr").count();
 check(rows > 0, `rows rendered (${rows})`);
 check(await page.locator("tbody a[href^='/desk/sales-order/']").first().isVisible(), "Link column renders form links");
 // the chart paints after the rows (the run's chart data, then the lazy chart chunk)
-const chart = page.locator(".recharts-wrapper, .recharts-responsive-container").first();
+// (two slices or fewer are drawn as one split bar, not a ring)
+const chart = page.locator(".recharts-wrapper, .recharts-responsive-container, [data-chart=split]").first();
 check(await chart.waitFor({ timeout: 15000 }).then(() => true, () => false), "chart rendered");
 check(await page.locator("tfoot").getByText("Total").isVisible(), "total row");
 await shot("report_so_analysis");
