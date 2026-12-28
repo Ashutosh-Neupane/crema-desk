@@ -936,12 +936,20 @@ export class FormController {
         callback?: (r: unknown) => void,
       ) => {
         const o = typeof method === "string" ? { method, args, callback, doc: self.doc as Doc } : method;
+        // request.js: a failed call shows the server's message and the chain stops (a failed deferred), never an
+        // unhandled rejection (Leave Control Panel: "New Leaves Allocated (In Days) is required")
+        const stop = (err: unknown) => {
+          toast.error(err instanceof Error ? err.message : String(err), { duration: 8000 });
+          return new Promise<never>(() => {});
+        };
         if (o.doc) {
-          const { env } = await deskCall("frappe.handler.run_doc_method", {
+          const res = await deskCall("frappe.handler.run_doc_method", {
             docs: JSON.stringify(o.doc),
             method: o.method,
             args: JSON.stringify(o.args ?? {}),
-          });
+          }).catch((err: unknown) => err as Error);
+          if (res instanceof Error) return stop(res);
+          const { env } = res;
           const updated = (env.docs as Doc[] | undefined)?.[0];
           if (updated && updated.doctype === self.meta.name) self.load(updated);
           showServerMessages(env._server_messages);
@@ -955,7 +963,9 @@ export class FormController {
           const app = (self.ctx.boot?.module_app as Record<string, string> | undefined)?.[mod] ?? "frappe";
           m = `${app}.${mod}.doctype.${scrub(self.meta.name)}.${scrub(self.meta.name)}.${m}`;
         }
-        const { env } = await deskCall(m, o.args ?? {});
+        const res = await deskCall(m, o.args ?? {}).catch((err: unknown) => err as Error);
+        if (res instanceof Error) return stop(res);
+        const { env } = res;
         showServerMessages(env._server_messages);
         const msg = env.message;
         if (msg && typeof msg === "object" && !Array.isArray(msg)) {
