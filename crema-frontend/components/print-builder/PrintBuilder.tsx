@@ -61,8 +61,18 @@ function InspectorPanel({ layout, selection, settings, meta, readOnly, actions }
 }
 
 function Workspace({ b, layout, name, deskHref }: { b: Builder; layout: PFLayout; name: string; deskHref: string }) {
-  const { undo, redo, previewDoc } = b;
+  const { previewDoc, undo: undoEdit, redo: redoEdit } = b;
   const [selection, setSelection] = useState<Selection>(null);
+  // the selection names a place in the layout (section, column, field index); after undo or redo that place may
+  // hold another field or none, and Delete would remove the wrong one
+  const undo = useCallback(() => {
+    undoEdit();
+    setSelection(null);
+  }, [undoEdit]);
+  const redo = useCallback(() => {
+    redoEdit();
+    setSelection(null);
+  }, [redoEdit]);
   const [mode, setMode] = useState<Mode>("edit");
   const { prefs, setPref, paper } = usePrefs(name);
   const doctype = String(b.doc?.doc_type ?? "");
@@ -101,8 +111,8 @@ function Workspace({ b, layout, name, deskHref }: { b: Builder; layout: PFLayout
         status={b.status}
         canUndo={b.canUndo}
         canRedo={b.canRedo}
-        onUndo={b.undo}
-        onRedo={b.redo}
+        onUndo={undo}
+        onRedo={redo}
         onDiscard={() => void b.discard()}
         onApply={() => void b.apply()}
         mode={mode}

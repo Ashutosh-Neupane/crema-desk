@@ -21,6 +21,7 @@ export type SaveStatus = "saved" | "draft" | "unsaved" | "saving" | "failed";
 
 export function useBuilder(name: string) {
   const [doc, setDoc] = useState<Doc | null>(null);
+  const standard = doc?.standard === "Yes";
   const [error, setError] = useState<string | null>(null);
   /** format_data is a classic (array) layout: only Desk can convert it */
   const [classic, setClassic] = useState(false);
@@ -117,7 +118,8 @@ export function useBuilder(name: string) {
   const edit = useCallback(
     (fn: (s: Snapshot) => Snapshot) => {
       const cur = latest.current;
-      if (!cur) return;
+      // a standard format is read only (Desk: only in developer mode, from its files): no edit, no draft
+      if (!cur || standard) return;
       const next = fn(cur);
       if (next === cur) return;
       past.current = [...past.current.slice(-99), cur];
@@ -127,7 +129,7 @@ export function useBuilder(name: string) {
       setState(next);
       scheduleSave();
     },
-    [scheduleSave],
+    [scheduleSave, standard],
   );
 
   const travel = useCallback(
@@ -136,7 +138,7 @@ export function useBuilder(name: string) {
       const from = dir === "undo" ? past : future;
       const to = dir === "undo" ? future : past;
       const target = from.current[from.current.length - 1];
-      if (!cur || !target) return;
+      if (!cur || !target || standard) return;
       from.current = from.current.slice(0, -1);
       to.current = [...to.current, cur];
       latest.current = target;
@@ -144,7 +146,7 @@ export function useBuilder(name: string) {
       syncHist();
       scheduleSave();
     },
-    [scheduleSave],
+    [scheduleSave, standard],
   );
 
   const flush = useCallback(async () => {
