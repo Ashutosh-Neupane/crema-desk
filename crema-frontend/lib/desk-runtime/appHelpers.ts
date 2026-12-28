@@ -62,8 +62,12 @@ function appBundle(app: string): Promise<HelperScript[]> {
 
 /** the helper scripts of the apps a script names (hrms.…), from each app's `<app>.bundle.js` imports, in order */
 export async function appBundleHelpers(script: string, installedApps: string[]): Promise<HelperScript[]> {
-  const apps = installedApps.filter((a) => !NATIVE_BUNDLES.has(a) && /^[a-z][a-z0-9_]*$/.test(a) && new RegExp(`\\b${a}\\.`).test(script));
-  return (await Promise.all(apps.map(appBundle))).flat();
+  return (await Promise.all(appsNamedBy(script, installedApps).map(appBundle))).flat();
+}
+
+/** the installed apps (with a bundle Crema runs) whose namespace the script uses: `hrms.` */
+export function appsNamedBy(script: string, installedApps: string[]): string[] {
+  return installedApps.filter((a) => !NATIVE_BUNDLES.has(a) && /^[a-z][a-z0-9_]*$/.test(a) && new RegExp(`\\b${a}\\.`).test(script));
 }
 
 /** the helper scripts a report script needs, in load order */
