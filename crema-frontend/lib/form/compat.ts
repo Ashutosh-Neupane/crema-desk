@@ -289,7 +289,8 @@ export function installFormCompat(rt: Runtime, opts: { frm: Record<string, unkno
   };
   g.cur_frm = opts.frm;
   // Desk keeps the open form at window.cur_frm too (people inspect it from the browser console)
-  if (typeof window !== "undefined") (window as unknown as { cur_frm?: unknown }).cur_frm = opts.frm;
+  // … and `frappe` itself: the open form's runtime, so `frappe.get_route()` or `frappe.model.get_value` work there as in Desk
+  if (typeof window !== "undefined") Object.assign(window as unknown as Record<string, unknown>, { cur_frm: opts.frm, frappe });
 
   frappe.model.open_mapped_doc = async (o: { method: string; frm?: { doc: Record<string, unknown> }; source_name?: string; args?: Record<string, unknown> }) => {
     const source = o.source_name ?? (o.frm ?? opts.frm as { doc: Record<string, unknown> }).doc?.name;

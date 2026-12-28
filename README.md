@@ -53,6 +53,8 @@ About 100 end-to-end suites (`crema-frontend/e2e/`) drive a real browser against
 
 ## How it runs Frappe's JavaScript
 
+**Measured:** ERPNext, HRMS and Frappe's form scripts make 8,733 calls to Desk's client API; Crema implements the APIs behind 93.8 % of them ([`docs/FRAPPE_API.md`](docs/FRAPPE_API.md), reproducible with `e2e/apicoverage.mjs`).
+
 Crema doesn't fork app code. It provides the APIs that app code expects, in layers:
 
 | Layer | What it covers | How |
