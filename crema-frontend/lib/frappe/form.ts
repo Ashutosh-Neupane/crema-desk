@@ -79,6 +79,32 @@ export async function deskCall(
   return { env, messages };
 }
 
+/**
+ * deskCall, synchronously: Desk's request.js sends `frappe.call({ async: false })` as a blocking XHR and runs the
+ * callback before the call returns (leave_application.js make_dashboard reads what its callback set on the next
+ * line). Browsers still allow a synchronous XHR on the main thread; Desk relies on the same.
+ */
+export function deskCallSync(method: string, args: Record<string, unknown> = {}): { env: Envelope; messages: string[] } {
+  const xhr = new XMLHttpRequest();
+  // react-doctor-disable-next-line no-sync-xhr -- Desk's own frappe.call({ async: false }) semantics; scripts depend on them
+  xhr.open("POST", `/api/frappe/api/method/${method}`, false);
+  xhr.withCredentials = true;
+  xhr.setRequestHeader("Accept", "application/json");
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.send(JSON.stringify(args));
+  let env: Envelope = {};
+  try {
+    env = (JSON.parse(xhr.responseText || "{}") ?? {}) as Envelope;
+  } catch {
+    env = {};
+  }
+  const messages = parseServerMessages(env._server_messages);
+  if (xhr.status < 200 || xhr.status >= 300 || env.exc_type) {
+    throw new DeskError(frappeErrorMessage(env, messages, xhr.status), { excType: env.exc_type, serverMessages: messages, status: xhr.status, traceback: frappeTraceback(env) });
+  }
+  return { env, messages };
+}
+
 export async function getDoc(doctype: string, name: string): Promise<{ doc: Doc; docinfo: DocInfo }> {
   const { env } = await deskCall("frappe.desk.form.load.getdoc", { doctype, name }, { get: true });
   const doc = env.docs?.[0];
