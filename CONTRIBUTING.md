@@ -17,7 +17,7 @@ runs the site's own form, list and report scripts. Two repositories:
 
 ## Set up
 
-Requirements: Node.js 20+, a Frappe v16 site (ERPNext optional) you can test against, never a production site.
+Requirements: Node.js 24 (22.12 or newer works), a Frappe v16 site (ERPNext optional) you can test against, never a production site.
 
 ```bash
 cd crema-frontend
