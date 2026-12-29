@@ -81,7 +81,7 @@ as a React package: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Getting started
 
-Requirements: Node.js 20+, and a Frappe v16 site (ERPNext optional) with `developer_mode` and `server_script_enabled` on for the full test suite.
+Requirements: Node.js 24 (22.12 or newer works), and a Frappe v16 site (ERPNext optional) with `developer_mode` and `server_script_enabled` on for the full test suite.
 
 ```bash
 cd crema-frontend

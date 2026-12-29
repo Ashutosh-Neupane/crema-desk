@@ -23,6 +23,8 @@ if (frappeUrl?.includes(":8080")) {
 // Next.js config
 // ---------------------------------------------------------------------------
 const nextConfig: NextConfig = {
+  // The Docker image copies .next/standalone, so its build sets NEXT_OUTPUT=standalone.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   reactStrictMode: true,
   experimental: {
     // the persistent dev cache grew to ~19 GB and stalled the machine for minutes while flushing;
